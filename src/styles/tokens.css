@@ -1,0 +1,34 @@
+:root {
+  /* Brand palette (sampled from the approved home-page design) */
+  --yellow: #fec902;
+  --green: #0f6546;
+  --green-light: #30815f;
+  --green-bright: #279a72;
+  --cream: #fbedce;
+  --cream-dark: #f7e7c6;
+  --parchment: #fbe9c8;
+  --ivory: #fffae5;
+  --ink: #171717;
+  --charcoal: #2b2a27;
+  --white: #ffffff;
+
+  --border: 2px solid var(--ink);
+  --shadow-hard: 4px 4px 0 0 var(--ink);
+  --space: 8px;
+  --page-max: 1280px;
+
+  /* Layout system */
+  --frame-max: 1440px; /* design artboard width */
+  --header-h: 64px;
+  --gutter: clamp(20px, 6.8vw, 98px); /* 98px at the 1440 artboard */
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 80px;
+  }
+}

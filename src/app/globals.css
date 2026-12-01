@@ -1,26 +1,124 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-yellow: #fec902;
+  --color-green: #0f6546;
+  --color-green-light: #30815f;
+  --color-green-bright: #279a72;
+  --color-cream: #fbedce;
+  --color-cream-dark: #f7e7c6;
+  --color-parchment: #fbe9c8;
+  --color-ivory: #fffae5;
+  --color-ink: #171717;
+  --color-charcoal: #2b2a27;
+  --color-success: #1e8e5a;
+  --color-danger: #c62828;
+  --color-warning: #e59a00;
+  --color-info: #2563eb;
+
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-body: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-poster: var(--font-fjalla), "Arial Narrow", sans-serif;
+
+  --text-h1: clamp(3rem, 8vw, 6rem);
+  --text-h1--line-height: 1.02;
+  --text-h2: clamp(2.25rem, 5vw, 4rem);
+  --text-h2--line-height: 1.05;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.1;
+  --text-tagline: 1.5rem;
+  --text-body: 1.0625rem;
+  --text-caption: 0.875rem;
+
+  --shadow-hard: 4px 4px 0 0 #171717;
+  --shadow-hard-sm: 2px 2px 0 0 #171717;
+  --container-page: 1280px;
+  --container-frame: 1440px;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-h);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    /* Keeps anchor jumps clear of the sticky header. */
+    scroll-padding-top: var(--header-h);
+  }
+  body {
+    @apply bg-cream font-body text-body text-ink antialiased;
+    background-image: url("/textures/paper.png");
+    overflow-x: clip;
+  }
+  h1, h2, h3 { @apply font-display font-extrabold italic uppercase; }
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.outline-text { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.section-pad { @apply px-5 py-16 md:px-10 md:py-24; }
+.container-page { @apply mx-auto w-full max-w-page; }
+
+@layer components {
+/* Full design-artboard container: 1440px max with the 98px artboard gutter. */
+.container-frame {
+  width: 100%;
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
+
+/* Paper grain overlay, reused by the header, hero and menu. */
+.paper-texture {
+  background-image: url("/textures/paper-cream.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Animated underline: grows from the left on hover/focus, leaves to the right. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 100% 100%;
+  transition: background-size 0.45s var(--ease-out-expo);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 2px;
+  background-position: 0% 100%;
+}
+}
+
+/* Lenis (https://github.com/darkroomengineering/lenis) required styles */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/*
+ * Pre-hydration animation states.
+ * `html.js` is set by an inline script before first paint, so server-rendered
+ * content never flashes before GSAP takes over. Elements are only hidden when
+ * motion is allowed; GSAP adds `is-anim-ready` to the scope once it owns the
+ * initial state. The fallback keyframe reveals content if scripts never run.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-anim-scope]:not(.is-anim-ready) [data-anim-hide] {
+    opacity: 0;
+    animation: anim-fallback-reveal 0.6s 3.5s forwards;
+  }
+}
+@keyframes anim-fallback-reveal { to { opacity: 1; } }
