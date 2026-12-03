@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
-import { Heartbeat, HomeHero } from '@/components/sections/home';
-import { MaddysBanner } from '@/components/sections/MaddysBanner';
+import { AdvertisingStory, Education, Heartbeat, HomeHero, IndustryGrowth } from '@/components/sections/home';
 import { EventsStrip } from '@/components/sections/EventsStrip';
 import { getUpcomingEvents } from '@/lib/api/events';
 import type { EventSummary } from '@/types';
@@ -25,12 +24,14 @@ export default async function HomePage() {
   const content = await getHomepageContent();
   return (
     <>
-      {/* One continuous sheet of paper behind the hero and Heartbeat, so the hand-off has no seam. */}
-      <div className="paper-texture">
+      {/* One continuous sheet of paper from the hero through Grow with the Industry, so no hand-off has a seam. */}
+      <div className="paper-tile">
         <HomeHero content={content.hero} />
         <Heartbeat content={content.heartbeat} />
+        <AdvertisingStory content={content.advertisingStory} />
+        <Education content={content.education} />
+        <IndustryGrowth content={content.industryGrowth} />
       </div>
-      <MaddysBanner />
       <Suspense fallback={null}>
         <UpcomingEvents />
       </Suspense>

@@ -83,6 +83,15 @@
   background-position: center;
 }
 
+/* Same paper as one seamless sheet for long runs of sections (hero -> MADDYS):
+   the tile is the texture stacked with its mirror image, repeated at the artboard width. */
+.paper-tile {
+  background-image: url("/textures/paper-sheet.webp");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
 /* Animated underline: grows from the left on hover/focus, leaves to the right. */
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);

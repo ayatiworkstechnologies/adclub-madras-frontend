@@ -60,10 +60,14 @@ export interface HeaderContent {
  * A run of text inside a heading line.
  * `outline-tab` renders the word outlined with the yellow tilted tab
  * (the "YEARS" treatment from the design).
+ * `outline-highlight` renders the word as a hollow outline with a yellow
+ * block behind it (the "DNA." / "CREATIVITY" treatment).
  */
+export type HeadingEmphasis = 'outline-tab' | 'outline-highlight';
+
 export interface HeadingSegment {
   text: string;
-  emphasis?: 'outline-tab';
+  emphasis?: HeadingEmphasis;
 }
 
 export interface HeadingLine {
@@ -134,10 +138,156 @@ export interface HeartbeatContent {
 }
 
 /* ------------------------------------------------------------------ */
+/* Advertising DNA + MADDYS Recognition (one continuous story)          */
+/* ------------------------------------------------------------------ */
+
+export interface AdvertisingDnaContent {
+  /** Plain-text heading for accessibility/metadata. */
+  headingText: string;
+  /** e.g. "ADVERTISING" + "DNA." (outline-highlight). Outline words render 1.5x. */
+  headingLines: HeadingLine[];
+  highlightedWords: string[];
+  /** Body copy, one entry per paragraph. */
+  paragraphs: string[];
+  /** Large framed archival photograph. */
+  primaryImage: ImageAsset;
+  /** Smaller torn-edge photograph under the main one. */
+  secondaryImage: ImageAsset;
+  /** Handwritten caption beside the smaller photograph. */
+  handwrittenCaption: string;
+  /** Megaphone mascot, lower right. */
+  mascotImage: ImageAsset;
+  decorativeAssets: {
+    /** Torn yellow paper behind the photographs (top-left edge). */
+    yellowShape: ImageAsset;
+  };
+}
+
+export interface MaddysContent {
+  headingText: string;
+  /** "WHERE CREATIVITY / EARNS / RECOGNITION." with CREATIVITY as outline-highlight. */
+  headingLines: HeadingLine[];
+  highlightedWords: string[];
+  paragraphs: string[];
+  cta: CtaLink;
+  /** Golden MADDYS award pencil (transparent, already in its diagonal final orientation). */
+  pencilImage: ImageAsset;
+  /** Peeking eye mascot holding the pencil (transparent). */
+  mascotImage: ImageAsset;
+  /** Curved outlined lettering under the pencil (decorative; the original vector lettering is used for "MADDYS"). */
+  curvedText: string;
+}
+
+export interface AdvertisingStoryContent {
+  /** Shared background for both sections. */
+  decorativeAssets: {
+    /** Green torn-paper band that flows from Advertising DNA into MADDYS. */
+    greenBand: ImageAsset;
+  };
+  advertisingDna: AdvertisingDnaContent;
+  maddys: MaddysContent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Advertising Education (PGDAM)                                       */
+/* ------------------------------------------------------------------ */
+
+/** Image file without its own alt text (alt is supplied separately). */
+export type ImageSource = Omit<ImageAsset, 'alt'>;
+
+export interface EducationSection {
+  /** Anchor id of the section (also prefixes the heading id). */
+  sectionId: string;
+  /** Plain-text heading for accessibility/metadata. */
+  headingText: string;
+  /** "ADVERTISING EDUCATION / FOR TOMORROW'S / TRAILBLAZERS."; the highlighted word uses `outline-highlight`. */
+  headingLines: HeadingLine[];
+  /** Hollow word with the yellow block behind it (e.g. "EDUCATION"). */
+  highlightedWord: string;
+  /** Handwritten line on the green strip. */
+  supportingStatement: string;
+  /**
+   * Programme description, one entry per paragraph. A `\n` marks a designed
+   * line break, honoured on desktop only (copy reflows on smaller screens).
+   */
+  paragraphs: string[];
+  /** Graduate mascot (transparent, single layer). */
+  mascotImage: ImageAsset;
+  /** Archival programme photograph shown in the vintage frame. */
+  programmeImage: ImageSource;
+  /** Alt text for `programmeImage`. */
+  imageAlt: string;
+  decorativeAssets: {
+    /** Rough-edged green paper strip behind the statement and mascot. */
+    greenStrip: ImageAsset;
+    /** Cream torn border of the photo frame (vector). */
+    photoFrame: ImageAsset;
+    /** Brush stroke under the handwritten statement. */
+    brushStroke: ImageAsset;
+    /**
+     * Original hand-lettered artwork of the statement. Used only while
+     * `supportingStatement` equals `text`; edited copy falls back to the
+     * handwriting font so the line stays editable.
+     */
+    statementLettering?: ImageAsset & { text: string };
+  };
+  ctaLabel: string;
+  ctaUrl: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Grow with the Advertising Industry                                  */
+/* ------------------------------------------------------------------ */
+
+/** One printed photograph in the programme collage. */
+export interface ProgrammePhoto {
+  id: string;
+  /** Handwritten-style label under the photo (e.g. "PGDAM"). */
+  title: string;
+  imageUrl: string;
+  imageAlt: string;
+  /** Only when the programme page is confirmed; the photo then becomes a link. */
+  linkUrl?: string;
+}
+
+export interface IndustryGrowthSection {
+  sectionId: string;
+  /** Plain-text heading for accessibility/metadata. */
+  headingText: string;
+  /** "GROW WITH / THE ADVERTISING / INDUSTRY." with the highlighted word as `outline-highlight`. */
+  headingLines: HeadingLine[];
+  highlightedWord: string;
+  /** Community description (reflows naturally). */
+  description: string;
+  ctaLabel: string;
+  ctaUrl: string;
+  /** Handwritten line beside the collage. */
+  decorativeCaption: string;
+  decorativeAssets: {
+    /** Diagonal rough-edged green paper strip. */
+    greenStrip: ImageAsset;
+    /** Lounging eye mascot above the collage. */
+    mascot: ImageAsset;
+    /** White dotted path linking the photographs. */
+    dottedPath: ImageAsset;
+    /**
+     * Original hand-lettered caption. Used only while `decorativeCaption`
+     * equals `text`; edited copy falls back to live text.
+     */
+    captionLettering?: ImageAsset & { text: string };
+  };
+  /** Rendered in collage order (top-left, right, bottom); the layout has three slots. */
+  programmes: ProgrammePhoto[];
+}
+
+/* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
 export interface HomepageContent {
   hero: HeroContent;
   heartbeat: HeartbeatContent;
+  advertisingStory: AdvertisingStoryContent;
+  education: EducationSection;
+  industryGrowth: IndustryGrowthSection;
 }

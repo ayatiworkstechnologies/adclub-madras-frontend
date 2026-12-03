@@ -35,7 +35,9 @@ const image = z.object({
 const headingLines = z
   .array(
     z.object({
-      segments: z.array(z.object({ text: z.string(), emphasis: z.literal('outline-tab').optional() })).min(1),
+      segments: z
+        .array(z.object({ text: z.string(), emphasis: z.enum(['outline-tab', 'outline-highlight']).optional() }))
+        .min(1),
       size: z.enum(['lg', 'md']).optional(),
     }),
   )
@@ -66,6 +68,76 @@ const homepageSchema = z.object({
       mascot: image,
       cardTexture: image,
     }),
+  }),
+  advertisingStory: z.object({
+    decorativeAssets: z.object({ greenBand: image }),
+    advertisingDna: z.object({
+      headingText: z.string(),
+      headingLines,
+      highlightedWords: z.array(z.string()),
+      paragraphs: z.array(z.string()).min(1),
+      primaryImage: image,
+      secondaryImage: image,
+      handwrittenCaption: z.string(),
+      mascotImage: image,
+      decorativeAssets: z.object({ yellowShape: image }),
+    }),
+    maddys: z.object({
+      headingText: z.string(),
+      headingLines,
+      highlightedWords: z.array(z.string()),
+      paragraphs: z.array(z.string()).min(1),
+      cta,
+      pencilImage: image,
+      mascotImage: image,
+      curvedText: z.string(),
+    }),
+  }),
+  education: z.object({
+    sectionId: z.string().regex(/^[a-z][\w-]*$/),
+    headingText: z.string(),
+    headingLines,
+    highlightedWord: z.string(),
+    supportingStatement: z.string(),
+    paragraphs: z.array(z.string()).min(1),
+    mascotImage: image,
+    programmeImage: image.omit({ alt: true }),
+    imageAlt: z.string().min(1),
+    decorativeAssets: z.object({
+      greenStrip: image,
+      photoFrame: image,
+      brushStroke: image,
+      statementLettering: image.extend({ text: z.string() }).optional(),
+    }),
+    ctaLabel: z.string().min(1),
+    ctaUrl: z.string().min(1),
+  }),
+  industryGrowth: z.object({
+    sectionId: z.string().regex(/^[a-z][\w-]*$/),
+    headingText: z.string(),
+    headingLines,
+    highlightedWord: z.string(),
+    description: z.string(),
+    ctaLabel: z.string().min(1),
+    ctaUrl: z.string().min(1),
+    decorativeCaption: z.string(),
+    decorativeAssets: z.object({
+      greenStrip: image,
+      mascot: image,
+      dottedPath: image,
+      captionLettering: image.extend({ text: z.string() }).optional(),
+    }),
+    programmes: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          title: z.string().min(1),
+          imageUrl: z.string().min(1),
+          imageAlt: z.string().min(1),
+          linkUrl: z.string().min(1).optional(),
+        }),
+      )
+      .min(1),
   }),
 }) satisfies z.ZodType<HomepageContent>;
 

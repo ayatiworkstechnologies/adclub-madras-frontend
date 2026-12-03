@@ -38,7 +38,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
         <div
           aria-hidden
           data-hb-parallax="green"
-          className="pointer-events-none absolute left-0 top-10 -z-10 w-[clamp(4rem,15vw,7rem)] sm:top-14 lg:top-[calc(var(--dp)*18.5)] lg:w-[calc(var(--dp)*158.5)]"
+          className="pointer-events-none absolute left-0 top-10 -z-10 -translate-x-[34%] w-[clamp(4rem,15vw,7rem)] sm:top-14 lg:top-[calc(var(--dp)*18.5)] lg:w-[calc(var(--dp)*158.5)]"
         >
           <Image
             data-hb-green
