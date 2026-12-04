@@ -2,7 +2,6 @@
 
 import type { RefObject } from 'react';
 import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
-import { deckSlot } from './HighlightDeck';
 
 /**
  * Heartbeat of Creativity choreography (scroll-driven, Lenis-synced through
@@ -14,12 +13,14 @@ import { deckSlot } from './HighlightDeck';
  *     stagger; "HEARTBEAT" is wiped in separately and its tab snaps on; the
  *     starburst bursts in.
  *  3. Editorial: left intro + CTA rise in, the handwritten column is "written"
- *     left to right, then the deck deals in and the mascot walks on.
+ *     left to right and the mascot walks on.
  *  4. Decorative "SINCE 1956." inks itself in as you scroll.
- *  5. Layered parallax, slow star rotation and a scroll-scrubbed card shuffle
- *     (tablet/desktop only; mobile keeps the static deck and lighter motion).
+ *  5. Layered parallax and slow star rotation.
+ *  6. Scroll stacking: the black cards drop onto the deck one by one as you
+ *     scroll (Bold Ideas, then Visionary Minds, then Career Growth on top),
+ *     ending in the designed stack. Scrubbed, so scrolling back lifts them off.
  */
-export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, cardCount: number, fillRatio: number) {
+export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, fillRatio: number) {
   useGSAP(
     () => {
       const root = scope.current;
@@ -58,7 +59,8 @@ export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, card
           gsap.set(star, { scale: 0, rotate: -140, autoAlpha: 1 });
           gsap.set(reveal, { y: 32, autoAlpha: 0 });
           gsap.set(editorial, { clipPath: 'inset(-10% 100% -10% 0%)', autoAlpha: 1 });
-          gsap.set(cardsInner, { y: 90, rotate: 10, autoAlpha: 0, transformOrigin: '50% 100%' });
+          // Each card waits below-right of the deck, tilted and hidden, until it is stacked.
+          gsap.set(cardsInner, { xPercent: 28, yPercent: 95, rotation: 16, scale: 0.9, autoAlpha: 0, transformOrigin: '50% 50%' });
           gsap.set(mascot, { xPercent: -70, rotate: -10, autoAlpha: 0, transformOrigin: '50% 100%' });
           gsap.set(deco, { y: 24, autoAlpha: 0 });
           root.classList.add('is-anim-ready');
@@ -88,7 +90,6 @@ export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, card
             .to(star, { scale: 1, rotate: 0, duration: 1.1, ease: 'back.out(1.8)' }, 0.55)
             .to(editorial, { clipPath: 'inset(-10% 0% -10% 0%)', duration: 1.8, ease: 'power2.inOut' }, 0.3)
             .to(reveal, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.12 }, 0.6)
-            .to(cardsInner, { y: 0, rotate: 0, autoAlpha: 1, duration: 1.1, stagger: 0.12, ease: 'back.out(1.3)' }, 0.7)
             .to(deco, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.9)
             .to(mascot, { xPercent: 0, rotate: 0, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.4)' }, 1.0);
 
@@ -119,55 +120,28 @@ export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, card
             .fromTo(q('[data-hb-parallax="yellow"]'), { yPercent: 14 * k, rotate: -5 * k }, { yPercent: -14 * k, rotate: 5 * k }, 0)
             .fromTo(q('[data-hb-parallax="star"]'), { y: 30 * k, rotate: 0 }, { y: -40 * k, rotate: desktop ? 75 : 30 }, 0)
             .fromTo(q('[data-hb-parallax="deco"]'), { xPercent: 6 * k }, { xPercent: -3 * k }, 0);
-          if (tablet) {
-            parallax.fromTo(q('[data-hb-parallax="deck"]'), { y: 60 * k }, { y: -60 * k }, 0);
+          if (desktop) {
+            parallax.fromTo(q('[data-hb-parallax="deck"]'), { y: 24 }, { y: -24 }, 0);
           }
 
-          /* ---- 5b. Card shuffle (tablet + desktop) ---- */
-          const cards = q('[data-hb-card]');
-          if (tablet && cards.length > 1) {
-            const n = cardCount;
-            const order = cards.map((_, i) => i); // order[slot] = card index; last slot = top
-            cards.forEach((card, i) => gsap.set(card, { ...deckSlot(i, n), transformOrigin: '0% 0%', zIndex: i + 1 }));
-
-            const shuffle = gsap.timeline({
-              defaults: { ease: EASE.inOut, duration: 1 },
-              scrollTrigger: {
-                trigger: q('[data-hb-deck]')[0],
-                start: 'top 62%',
-                end: () => `+=${Math.round(window.innerHeight * 0.85)}`,
-                scrub: 0.8,
-                invalidateOnRefresh: true,
-              },
-            });
-
-            for (let step = 0; step < n - 1; step++) {
-              const at = step * 1.25;
-              const topCard = cards[order[n - 1]];
-              const bottom = deckSlot(0, n);
-              // Top card flicks off to the left...
-              shuffle.to(
-                topCard,
-                { xPercent: -58, yPercent: bottom.yPercent + 18, rotation: -38, scale: 0.9, duration: 0.5, ease: EASE.in },
-                at,
-              );
-              // ...slides under the deck...
-              order.forEach((cardIndex, slot) => {
-                if (slot === n - 1) return;
-                shuffle.set(cards[cardIndex], { zIndex: slot + 2 }, at + 0.5);
-              });
-              shuffle.set(topCard, { zIndex: 1 }, at + 0.5);
-              // ...and settles in the bottom slot while the rest step up.
-              shuffle.to(topCard, { ...bottom, duration: 0.5, ease: EASE.out }, at + 0.5);
-              order.forEach((cardIndex, slot) => {
-                if (slot === n - 1) return;
-                shuffle.to(cards[cardIndex], { ...deckSlot(slot + 1, n), duration: 0.8 }, at + 0.2);
-              });
-              order.unshift(order.pop() as number);
-            }
-            // Hold the final arrangement briefly before the trigger ends.
-            shuffle.to({}, { duration: 0.35 });
-          }
+          /* ---- 6. Scroll stacking: cards land on the deck one after another ---- */
+          const stack = gsap.timeline({
+            defaults: { duration: 1 },
+            scrollTrigger: {
+              trigger: q('[data-hb-deck]')[0],
+              start: desktop ? 'top 85%' : 'top 92%',
+              end: desktop ? 'top 30%' : 'top 40%',
+              scrub: 0.7,
+            },
+          });
+          cardsInner.forEach((card, i) => {
+            const at = i * 0.85;
+            stack
+              .to(card, { autoAlpha: 1, duration: 0.25, ease: 'none' }, at)
+              // Rise and swing in, overshooting a little before it settles on the pile.
+              .to(card, { xPercent: 0, yPercent: -6, rotation: -3, scale: 1.03, duration: 0.6, ease: 'power2.out' }, at)
+              .to(card, { yPercent: 0, rotation: 0, scale: 1, duration: 0.4, ease: 'power2.in' }, at + 0.6);
+          });
         },
       );
 

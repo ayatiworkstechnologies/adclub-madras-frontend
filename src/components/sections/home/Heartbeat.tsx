@@ -22,7 +22,7 @@ import { useHeartbeatAnimation } from './useHeartbeatAnimation';
  */
 export function Heartbeat({ content }: { content: HeartbeatContent }) {
   const ref = useRef<HTMLElement>(null);
-  useHeartbeatAnimation(ref, content.highlightCards.length, content.decorativeText.filledRatio);
+  useHeartbeatAnimation(ref, content.decorativeText.filledRatio);
   const { artwork } = content;
   const fill = `${Math.round(content.decorativeText.filledRatio * 1000) / 10}%`;
 
@@ -38,7 +38,8 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
         <div
           aria-hidden
           data-hb-parallax="green"
-          className="pointer-events-none absolute left-0 top-10 -z-10 -translate-x-[34%] w-[clamp(4rem,15vw,7rem)] sm:top-14 lg:top-[calc(var(--dp)*18.5)] lg:w-[calc(var(--dp)*158.5)]"
+          // Only a sliver shows (to x 67 at 1440) so it never runs under the headline.
+          className="pointer-events-none absolute left-0 top-10 -z-10 w-[clamp(4rem,15vw,7rem)] -translate-x-[62%] sm:top-14 lg:top-[calc(var(--dp)*18.5)] lg:w-[calc(var(--dp)*158.5)] lg:-translate-x-[57.4%]"
         >
           <Image
             data-hb-green
@@ -70,7 +71,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
         {/* ---------- 1440 frame ---------- */}
         <div className="container-frame relative md:grid md:grid-cols-2 md:items-center md:gap-x-10 lg:block lg:min-h-[calc(var(--dp)*625)] lg:px-0">
           {/* Left: headline, intro, CTA */}
-          <div className="relative md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*102)] lg:top-[calc(var(--dp)*51)] lg:w-[calc(var(--dp)*600)]">
+          <div className="relative md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*89)] lg:top-[calc(var(--dp)*51)] lg:w-[calc(var(--dp)*615)]">
             <h2
               id="heartbeat-title"
               aria-label={content.headingText}
@@ -104,7 +105,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
             <div
               aria-hidden
               data-hb-parallax="star"
-              className="pointer-events-none absolute right-0 top-[26%] w-[clamp(3rem,12vw,4.75rem)] lg:left-[calc(var(--dp)*396.7)] lg:right-auto lg:top-[calc(var(--dp)*126)] lg:w-[calc(var(--dp)*87.4)]"
+              className="pointer-events-none absolute right-0 top-[26%] w-[clamp(3rem,12vw,4.75rem)] lg:left-[calc(var(--dp)*420)] lg:right-auto lg:top-[calc(var(--dp)*126)] lg:w-[calc(var(--dp)*87.4)]"
             >
               <div data-hb-star data-anim-hide>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 2KB decorative SVG */}
@@ -121,12 +122,12 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
             <p
               data-hb-reveal
               data-anim-hide
-              className="mt-6 max-w-[36rem] font-display text-[1.0625rem] leading-[1.3] text-[#474746] lg:mt-[calc(var(--dp)*8)] lg:max-w-none lg:text-[calc(var(--dp)*18)] lg:leading-[1.22]"
+              className="mt-6 max-w-[36rem] font-display text-[1.125rem] font-semibold leading-[1.3] text-[#474746] lg:mt-[calc(var(--dp)*18.5)] lg:max-w-none lg:text-[max(14px,calc(var(--dp)*20))] lg:leading-[1.275]"
             >
               {content.description}
             </p>
 
-            <div data-hb-reveal data-anim-hide className="mt-8 lg:mt-[calc(var(--dp)*28)]">
+            <div data-hb-reveal data-anim-hide className="mt-8 lg:mt-[calc(var(--dp)*33)]">
               <ArrowCta cta={content.cta} />
             </div>
           </div>
@@ -135,13 +136,13 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
           <p
             data-hb-editorial
             data-anim-hide
-            className="mt-12 max-w-[34rem] font-hand text-[clamp(1.3rem,4.8vw,1.6rem)] font-medium leading-[1.25] tracking-[0.065em] lg:absolute lg:left-[calc(var(--dp)*702)] lg:top-[calc(var(--dp)*62)] lg:mt-0 lg:w-[calc(var(--dp)*645)] lg:max-w-none lg:text-[calc(var(--dp)*24)]"
+            className="mt-12 max-w-[34rem] font-hand text-[clamp(1.3rem,4.8vw,1.6rem)] font-medium leading-[1.25] tracking-[0.065em] lg:absolute lg:left-[calc(var(--dp)*720)] lg:top-[calc(var(--dp)*62)] lg:mt-0 lg:w-[calc(var(--dp)*645)] lg:max-w-none lg:text-[calc(var(--dp)*24)]"
           >
             {content.editorialText}
           </p>
 
-          {/* Shuffling highlight deck */}
-          <div className="relative mx-auto mt-14 w-[min(23rem,80vw)] sm:mt-16 md:mt-12 md:w-full md:max-w-[23rem] lg:absolute lg:left-[calc(var(--dp)*822)] lg:top-[calc(var(--dp)*219)] lg:mx-0 lg:mt-0 lg:w-[calc(var(--dp)*370)]">
+          {/* Highlight cards: stack up one by one with the scroll */}
+          <div className="relative mx-auto mt-14 w-[min(23rem,80vw)] sm:mt-16 md:mt-12 md:w-full md:max-w-[23rem] lg:absolute lg:left-[calc(var(--dp)*847)] lg:top-[calc(var(--dp)*219)] lg:mx-0 lg:mt-0 lg:w-[calc(var(--dp)*370)]">
             <div data-hb-parallax="deck">
               <div data-hb-deck>
                 <HighlightDeck cards={content.highlightCards} texture={artwork.cardTexture} />
@@ -150,7 +151,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
           </div>
 
           {/* Decorative "SINCE 1956." with mascot */}
-          <div className="mt-14 md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*437)] lg:top-[calc(var(--dp)*466)] lg:mt-0">
+          <div className="mt-14 md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*400)] lg:top-[calc(var(--dp)*466)] lg:mt-0">
             <div
               data-hb-parallax="deco"
               className="pl-[0.72em] text-[clamp(3rem,15vw,5.4rem)] lg:pl-0 lg:text-[calc(var(--dp)*86)]"

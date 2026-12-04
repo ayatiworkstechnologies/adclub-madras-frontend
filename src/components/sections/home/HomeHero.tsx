@@ -59,19 +59,7 @@ export function HomeHero({ content }: { content: HeroContent }) {
               >
                 {content.description}
               </p>
-              <div data-mouse="swash" className="mt-3 w-[clamp(9rem,40vw,11rem)] lg:mt-[calc(var(--dp)*10)] lg:w-[calc(var(--dp)*172)]">
-                {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative SVG, no optimisation needed */}
-                <img
-                  data-hero-swash
-                  data-anim-hide
-                  src={content.artwork.brushStroke.src}
-                  alt=""
-                  aria-hidden
-                  width={content.artwork.brushStroke.width}
-                  height={content.artwork.brushStroke.height}
-                  className="block h-auto w-full"
-                />
-              </div>
+              
             </div>
           </div>
         </div>

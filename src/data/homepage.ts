@@ -243,4 +243,104 @@ export const homepageContent: HomepageContent = {
       },
     ],
   },
+  membership: {
+    sectionId: 'membership',
+    headingText: 'Don’t Just Disrupt, Do It With Distinction.',
+    headingLines: [
+      { segments: [{ text: 'DON’T JUST' }, { text: 'DISRUPT,', emphasis: 'outline-highlight' }] },
+      { segments: [{ text: 'DO IT WITH' }] },
+      { segments: [{ text: 'DISTINCTION.' }] },
+    ],
+    highlightedWord: 'DISRUPT,',
+    artworkHeading: 'INSPIRE. EDUCATE. ENGAGE.',
+    supportingStatement: 'Join us to Inspire. Educate. Engage. And be the heartbeat of India’s advertising community.',
+    paragraphs: [
+      'Because this is where Chennai’s advertising story is written every day. At Ad Club Madras, you don’t just watch the industry evolve, you’re part of the movement that drives it. From the iconic MADDYs that celebrates creativity, to PGDAM that shapes tomorrow’s leaders, we’ve set the stage, and the spotlight is on you.',
+    ],
+    mascotImage: { imageUrl: '/images/home/membership/mascot-sticker.webp', alt: '', width: 520, height: 637 },
+    decorativeIllustration: {
+      imageUrl: '/images/home/membership/event-crowd.webp',
+      alt: 'Guests mingling in a ballroom at an awards evening, trophies displayed beside the stage',
+      width: 710,
+      height: 448,
+    },
+    decorativeAssets: {
+      yellowShape: { src: '/images/home/membership/yellow-disc.webp', alt: '', width: 520, height: 637 },
+      photoFrame: { src: '/images/home/membership/photo-frame.svg', alt: '', width: 284, height: 180 },
+      photoMask: { src: '/images/home/membership/photo-mask.svg', alt: '', width: 237, height: 149 },
+      artworkHeadingLettering: {
+        src: '/images/home/membership/motto.svg',
+        alt: '',
+        width: 234,
+        height: 31,
+        text: 'INSPIRE. EDUCATE. ENGAGE.',
+      },
+      statementLettering: {
+        src: '/images/home/membership/statement.svg',
+        alt: '',
+        width: 240,
+        height: 114,
+        text: 'Join us to Inspire. Educate. Engage. And be the heartbeat of India’s advertising community.',
+      },
+    },
+    primaryCta: { label: 'Explore Membership', href: '/membership' },
+    // No public application/registration route exists yet; points at the membership page until it does.
+    secondaryCta: { label: 'Join Ad Club Madras', href: '/membership' },
+  },
+  upcomingEvents: {
+    sectionId: 'upcoming-events',
+    heading: 'Upcoming Events.',
+    headingLines: [{ segments: [{ text: 'UPCOMING' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
+    highlightedWord: 'EVENTS.',
+    description: 'Discover upcoming talks, creative sessions, and industry conversations that inspire, connect, and engage.',
+    // Sample content from the approved design, for layout review only (`isSample`).
+    // Replace with published events from the CMS before launch.
+    events: [
+      { id: 'sample-special-talk-1', title: 'Special Talk', slug: 'special-talk', startDate: '2026-01-09', category: 'Special Talk', isSample: true },
+      { id: 'sample-adtalks-1', title: '#ADTALKS', slug: 'adtalks', startDate: '2026-01-23', category: '#AdTalks', isSample: true },
+      { id: 'sample-special-talk-2', title: 'Special Talk', slug: 'special-talk-2', startDate: '2026-01-09', category: 'Special Talk', isSample: true },
+      { id: 'sample-adtalks-2', title: '#ADTALKS', slug: 'adtalks-2', startDate: '2026-08-08', category: '#AdTalks', isSample: true },
+    ],
+    emptyMessage: 'New talks and sessions are being scheduled. See the full calendar for what’s coming up.',
+    ctaLabel: 'View All Events',
+    ctaUrl: '/events',
+    decorativeAssets: {
+      mascot: { src: '/images/home/events/mascot-hanging.webp', alt: '', width: 330, height: 458 },
+      label: { src: '/images/home/events/label.webp', alt: '', width: 560, height: 392 },
+      pushpin: { src: '/images/home/events/pushpin.webp', alt: '', width: 145, height: 138 },
+    },
+  },
+  gallery: {
+    sectionId: 'gallery',
+    heading: 'Discover Our Gallery Moments.',
+    headingLines: [
+      { segments: [{ text: 'DISCOVER OUR' }, { text: 'GALLERY', emphasis: 'outline-highlight' }] },
+      { segments: [{ text: 'MOMENTS.' }] },
+    ],
+    highlightedWord: 'GALLERY',
+    description: 'Explore photographs and memorable moments from AdClub Madras events, industry gatherings, workshops, and advertising award celebrations.',
+    // Sample photographs from the approved design, for layout review only.
+    // Replace with published gallery photos (and their album links) from the CMS before launch.
+    images: [
+      { id: 'sample-gallery-1', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room archive', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-2', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, wide view', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-3', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, members’ table', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-4', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, reading corner', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-5', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, poster wall', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-6', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, lamp-lit desk', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-7', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, after hours', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-8', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, entrance', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-9', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, trophy shelf', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-10', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, bookshelves', albumId: 'sample-club-room' },
+      { id: 'sample-gallery-11', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, window seat', albumId: 'sample-club-room' },
+    ],
+    ctaLabel: 'View All',
+    ctaUrl: '/gallery',
+    decorativeAssets: {
+      backdrop: { src: '/images/home/gallery/green-oval.webp', alt: '', width: 2160, height: 1428 },
+      mascot: { src: '/images/home/gallery/mascot-camera.webp', alt: '', width: 312, height: 341 },
+      squiggleLeft: { src: '/images/home/gallery/squiggle-left.svg', alt: '', width: 465, height: 252 },
+      squiggleRight: { src: '/images/home/gallery/squiggle-right.svg', alt: '', width: 280, height: 444 },
+    },
+  },
 };

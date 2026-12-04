@@ -5,3 +5,6 @@ export { AdvertisingDNA } from './AdvertisingDNA';
 export { Maddys } from './Maddys';
 export { Education } from './Education';
 export { IndustryGrowth } from './IndustryGrowth';
+export { Membership } from './Membership';
+export { UpcomingEvents } from './UpcomingEvents';
+export { Gallery } from './Gallery';

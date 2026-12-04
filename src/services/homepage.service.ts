@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { z } from 'zod';
 import { headerContent, homepageContent } from '@/data/homepage';
+import { selectFeaturedEvents } from '@/lib/utils/events';
 import type { HeaderContent, HomepageContent } from '@/types/homepage';
 
 /**
@@ -31,6 +32,14 @@ const image = z.object({
   width: z.number().positive(),
   height: z.number().positive(),
 });
+const editableImage = z.object({
+  imageUrl: z.string().min(1),
+  alt: z.string(),
+  width: z.number().positive(),
+  height: z.number().positive(),
+});
+const lettering = image.extend({ text: z.string() });
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const headingLines = z
   .array(
@@ -139,6 +148,70 @@ const homepageSchema = z.object({
       )
       .min(1),
   }),
+  membership: z.object({
+    sectionId: z.string().regex(/^[a-z][\w-]*$/),
+    headingText: z.string(),
+    headingLines,
+    highlightedWord: z.string(),
+    artworkHeading: z.string(),
+    supportingStatement: z.string(),
+    paragraphs: z.array(z.string()).min(1),
+    mascotImage: editableImage,
+    decorativeIllustration: editableImage,
+    decorativeAssets: z.object({
+      yellowShape: image,
+      photoFrame: image,
+      photoMask: image,
+      artworkHeadingLettering: lettering.optional(),
+      statementLettering: lettering.optional(),
+    }),
+    primaryCta: cta,
+    secondaryCta: cta,
+  }),
+  upcomingEvents: z.object({
+    sectionId: z.string().regex(/^[a-z][\w-]*$/),
+    heading: z.string(),
+    headingLines,
+    highlightedWord: z.string(),
+    description: z.string(),
+    events: z.array(
+      z.object({
+        id: z.string().min(1),
+        title: z.string().min(1),
+        slug: z.string().min(1),
+        startDate: isoDate,
+        endDate: isoDate.optional(),
+        category: z.string(),
+        location: z.string().optional(),
+        href: z.string().min(1).optional(),
+        isSample: z.boolean().optional(),
+      }),
+    ),
+    emptyMessage: z.string(),
+    ctaLabel: z.string().min(1),
+    ctaUrl: z.string().min(1),
+    decorativeAssets: z.object({ mascot: image, label: image, pushpin: image }),
+  }),
+  gallery: z.object({
+    sectionId: z.string().regex(/^[a-z][\w-]*$/),
+    heading: z.string(),
+    headingLines,
+    highlightedWord: z.string(),
+    description: z.string(),
+    images: z.array(
+      z.object({
+        id: z.string().min(1),
+        imageUrl: z.string().min(1),
+        alt: z.string(),
+        title: z.string(),
+        albumId: z.string().optional(),
+        href: z.string().min(1).optional(),
+      }),
+    ),
+    ctaLabel: z.string().min(1),
+    ctaUrl: z.string().min(1),
+    decorativeAssets: z.object({ backdrop: image, mascot: image, squiggleLeft: image, squiggleRight: image }),
+  }),
 }) satisfies z.ZodType<HomepageContent>;
 
 const headerSchema = z.object({
@@ -175,7 +248,12 @@ export async function getHomepageContent(): Promise<HomepageContent> {
   'use cache';
   cacheTag('homepage');
   cacheLife('hours');
-  return fetchFromCms('/homepage', homepageSchema, homepageContent);
+  const content = await fetchFromCms('/homepage', homepageSchema, homepageContent);
+  const today = new Date().toISOString().slice(0, 10);
+  return {
+    ...content,
+    upcomingEvents: { ...content.upcomingEvents, events: selectFeaturedEvents(content.upcomingEvents.events, today) },
+  };
 }
 
 export async function getHeaderContent(): Promise<HeaderContent> {

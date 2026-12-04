@@ -7,8 +7,8 @@ import type { HighlightCard, ImageAsset } from '@/types/homepage';
  * top-left corner, tilt and scale, expressed in % of the card so the deck
  * scales with its container. The last card is on top.
  *
- * The shuffle animation (useHeartbeatAnimation) moves cards between these
- * slots; this component only renders the resting state.
+ * This component renders the resting deck; useHeartbeatAnimation stacks the
+ * cards onto it one by one as the section scrolls (`[data-hb-card-inner]`).
  */
 
 export interface DeckSlot {
@@ -36,8 +36,7 @@ export function deckSlot(i: number, n: number): DeckSlot {
   return { xPercent: lerp('xPercent'), yPercent: lerp('yPercent'), rotation: lerp('rotation'), scale: lerp('scale') };
 }
 
-const slotTransform = (s: DeckSlot) =>
-  `translate(${s.xPercent}%, ${s.yPercent}%) rotate(${s.rotation}deg) scale(${s.scale})`;
+const slotTransform = (s: DeckSlot) => `translate(${s.xPercent}%, ${s.yPercent}%) rotate(${s.rotation}deg) scale(${s.scale})`;
 
 export function HighlightDeck({ cards, texture }: { cards: HighlightCard[]; texture: ImageAsset }) {
   return (

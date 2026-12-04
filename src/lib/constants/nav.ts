@@ -1,6 +1,9 @@
 export const SITE = {
   name: 'Advertising Club Madras',
+  tagline: 'The Advertising & Marketing Community Of Chennai',
   address: '57, Bazullah Road, T. Nagar, Chennai 600 017',
+  /** Address as set in the footer design. */
+  addressLines: ['57, Bazullah Road,', 'T. Nagar, Chennai – 600 017'],
   phone: ['044 42694778', '8248717152'],
   email: 'advertisingclubmadras@gmail.com',
   year: 2026,
@@ -29,6 +32,17 @@ export const FOOTER_EVENTS = [
   { label: 'Event registration', href: '/events/register' },
   { label: 'Gallery', href: '/gallery' },
 ];
+
+/** Footer "Quick Links": the primary pages, Gallery lives under Events. */
+export const FOOTER_QUICK_LINKS = NAV.filter((l) => l.href !== '/gallery');
+
+/**
+ * Official social profiles. Add the confirmed profile URLs here; until then the
+ * footer shows the icons without links.
+ */
+export const SOCIAL: { label: 'LinkedIn' | 'Instagram'; href?: string }[] = [{ label: 'LinkedIn' }, { label: 'Instagram' }];
+
+export const FOOTER_CREDIT = 'Design & Development by Ayatiworks';
 
 export const LEGAL = [
   { label: 'Privacy Policy', href: '/privacy-policy' },

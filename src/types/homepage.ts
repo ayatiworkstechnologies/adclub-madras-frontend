@@ -281,6 +281,139 @@ export interface IndustryGrowthSection {
 }
 
 /* ------------------------------------------------------------------ */
+/* Membership / Inspire, Educate, Engage                               */
+/* ------------------------------------------------------------------ */
+
+/** CMS-editable image. `width`/`height` are the intrinsic size (reserves layout space). */
+export interface EditableImage {
+  imageUrl: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** Original hand-made lettering, used only while the editable copy still equals `text`. */
+export type LetteringAsset = ImageAsset & { text: string };
+
+export interface MembershipSection {
+  sectionId: string;
+  /** Plain-text heading for accessibility/metadata. */
+  headingText: string;
+  /** "DON'T JUST DISRUPT, / DO IT WITH / DISTINCTION." with the highlighted word as `outline-highlight`. */
+  headingLines: HeadingLine[];
+  highlightedWord: string;
+  /** Hollow lettering on the paper artwork ("INSPIRE. EDUCATE. ENGAGE."). */
+  artworkHeading: string;
+  /** Handwritten line on the green speech-bubble paper. */
+  supportingStatement: string;
+  /** Membership description, one entry per paragraph (reflows naturally). */
+  paragraphs: string[];
+  /** Sticker mascot sitting on the yellow disc (transparent). */
+  mascotImage: EditableImage;
+  /** Photograph shown inside the green blob frame beside the heading. */
+  decorativeIllustration: EditableImage;
+  decorativeAssets: {
+    /** Yellow paper disc behind the mascot (transparent). */
+    yellowShape: ImageAsset;
+    /** Green blob frame with its light inner ring (vector). */
+    photoFrame: ImageAsset;
+    /** Blob-shaped mask for the photograph window (vector). */
+    photoMask: ImageAsset;
+    artworkHeadingLettering?: LetteringAsset;
+    statementLettering?: LetteringAsset;
+  };
+  /** Yellow button. */
+  primaryCta: CtaLink;
+  /** Dark button. */
+  secondaryCta: CtaLink;
+}
+
+/* ------------------------------------------------------------------ */
+/* Upcoming Events                                                     */
+/* ------------------------------------------------------------------ */
+
+export interface EventItem {
+  /** Stable id (React key). */
+  id: string;
+  title: string;
+  slug: string;
+  /** ISO date, `YYYY-MM-DD`. */
+  startDate: string;
+  /** ISO date, only for multi-day events. */
+  endDate?: string;
+  category: string;
+  location?: string;
+  /** Event details page, only once that route is confirmed; the paper then becomes a link. */
+  href?: string;
+  /**
+   * Design-preview content copied from the approved homepage PDF. Sample
+   * entries are shown regardless of date so the layout can be reviewed, and
+   * must be replaced by published CMS events before launch.
+   */
+  isSample?: boolean;
+}
+
+export interface UpcomingEventsSection {
+  sectionId: string;
+  /** Plain-text heading ("Upcoming Events."). */
+  heading: string;
+  /** "UPCOMING EVENTS." with the highlighted word as `outline-highlight`. */
+  headingLines: HeadingLine[];
+  highlightedWord: string;
+  description: string;
+  /** Featured events; the homepage composition shows at most four, in this order. */
+  events: EventItem[];
+  /** Shown when no upcoming event is published. */
+  emptyMessage: string;
+  ctaLabel: string;
+  ctaUrl: string;
+  decorativeAssets: {
+    /** Crowned mascot hanging from the "U" of UPCOMING. */
+    mascot: ImageAsset;
+    /** Cream torn label every event is printed on. */
+    label: ImageAsset;
+    pushpin: ImageAsset;
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Gallery moments                                                     */
+/* ------------------------------------------------------------------ */
+
+/** One CMS gallery photograph. Placement, frame, and motion live in `gallery-artwork.ts`. */
+export interface GalleryImage {
+  id: string;
+  imageUrl: string;
+  alt: string;
+  title: string;
+  albumId?: string;
+  /** Album or photo page; omitted -> the photo is not a link. */
+  href?: string;
+}
+
+export interface GallerySection {
+  sectionId: string;
+  /** Plain-text heading ("Discover Our Gallery Moments."). */
+  heading: string;
+  /** "DISCOVER OUR GALLERY / MOMENTS." with the highlighted word as `outline-highlight`. */
+  headingLines: HeadingLine[];
+  highlightedWord: string;
+  description: string;
+  /** Photographs in collage order; the homepage composition shows at most eleven. */
+  images: GalleryImage[];
+  ctaLabel: string;
+  ctaUrl: string;
+  decorativeAssets: {
+    /** Green ink oval the whole section sits on. */
+    backdrop: ImageAsset;
+    /** Camera-carrying mascot beside the headline. */
+    mascot: ImageAsset;
+    squiggleLeft: ImageAsset;
+    squiggleRight: ImageAsset;
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -290,4 +423,7 @@ export interface HomepageContent {
   advertisingStory: AdvertisingStoryContent;
   education: EducationSection;
   industryGrowth: IndustryGrowthSection;
+  membership: MembershipSection;
+  upcomingEvents: UpcomingEventsSection;
+  gallery: GallerySection;
 }

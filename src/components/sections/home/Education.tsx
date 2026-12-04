@@ -101,14 +101,7 @@ export function Education({ content }: { content: EducationSection }) {
                 </p>
               )}
             </div>
-            <div
-              aria-hidden
-              data-edu-brush
-              data-anim-hide
-              className="pointer-events-none absolute left-(--gutter) top-[85%] w-[38%] md:top-[79%] md:w-[17%] lg:left-[13.206%] lg:top-[80.987%] lg:w-[22.49%]"
-            >
-              <Image src={art.brushStroke.src} alt="" width={art.brushStroke.width} height={art.brushStroke.height} className="h-auto w-full" />
-            </div>
+          x
           </div>
 
           {/* ---------------- Photograph + programme copy ---------------- */}
