@@ -59,7 +59,7 @@ export function HomeHero({ content }: { content: HeroContent }) {
               >
                 {content.description}
               </p>
-              
+            
             </div>
           </div>
         </div>
@@ -67,7 +67,7 @@ export function HomeHero({ content }: { content: HeroContent }) {
         {/* Collage */}
         <div
           data-parallax="collage"
-          className="relative ml-auto mt-6 w-[112%] max-w-none translate-x-[6%] sm:mt-2 sm:w-[96%] sm:translate-x-0 lg:absolute lg:right-0 lg:top-[calc(var(--dp)*95.6)] lg:mt-0 lg:w-[calc(var(--dp)*993.3)]"
+          className="relative ml-auto mt-6 w-full max-w-none sm:mt-2 sm:w-[96%] lg:absolute lg:right-0 lg:top-[calc(var(--dp)*95.6)] lg:mt-0 lg:w-[calc(var(--dp)*993.3)]"
         >
           <div data-mouse="collage">
             <div data-hero-collage>

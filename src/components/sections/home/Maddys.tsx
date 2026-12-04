@@ -25,7 +25,7 @@ export function Maddys({ content, greenBand }: { content: MaddysContent; greenBa
   useMaddysCopyAnimation(ref);
 
   return (
-    <section ref={ref} data-anim-scope aria-labelledby="maddys-title" className="relative pb-12 pt-14 sm:pt-16 lg:h-[calc(var(--dp)*628)] lg:p-0">
+    <section ref={ref} data-anim-scope aria-labelledby="maddys-title" className="relative pb-2 pt-10 sm:pb-12 sm:pt-14 lg:h-[calc(var(--dp)*628)] lg:p-0">
       {/* Shared green torn-paper band: flows up behind Advertising DNA and down behind this headline. */}
       <div
         aria-hidden
@@ -51,7 +51,7 @@ export function Maddys({ content, greenBand }: { content: MaddysContent; greenBa
             shape={CREATIVITY_SHAPE}
             className="text-[clamp(2.3rem,9.6vw,4rem)] lg:text-[calc(var(--dp)*64)]"
           />
-          <div className="mt-10 max-w-[38rem] space-y-[1.3em] font-display text-[1.0625rem] leading-[1.3] tracking-[0.011em] text-[#474746] lg:mt-[calc(var(--dp)*17)] lg:max-w-none lg:space-y-[calc(var(--dp)*22)] lg:text-[max(13px,calc(var(--dp)*18))] lg:leading-[1.222]">
+          <div className="mt-14 max-w-[38rem] space-y-[1.3em] sm:mt-10 font-display text-[1.0625rem] leading-[1.3] tracking-[0.011em] text-[#474746] lg:mt-[calc(var(--dp)*17)] lg:max-w-none lg:space-y-[calc(var(--dp)*22)] lg:text-[max(13px,calc(var(--dp)*18))] lg:leading-[1.222]">
             {content.paragraphs.map((p) => (
               <p key={p} data-maddys-reveal data-anim-hide>
                 {p}
@@ -67,7 +67,7 @@ export function Maddys({ content, greenBand }: { content: MaddysContent; greenBa
           pencil={content.pencilImage}
           mascot={content.mascotImage}
           curvedText={content.curvedText}
-          className="-mx-(--gutter) mt-8 sm:mt-4 md:mx-auto md:w-[min(100%,46rem)] lg:absolute lg:left-[calc(var(--dp)*600)] lg:top-[calc(var(--dp)*-20)] lg:mx-0 lg:mt-0 lg:w-[calc(var(--dp)*840)]"
+          className="-mx-(--gutter) mt-0 sm:mt-4 md:mx-auto md:w-[min(100%,46rem)] lg:absolute lg:left-[calc(var(--dp)*600)] lg:top-[calc(var(--dp)*-20)] lg:mx-0 lg:mt-0 lg:w-[calc(var(--dp)*840)]"
         />
       </div>
     </section>
@@ -96,7 +96,7 @@ function useMaddysCopyAnimation(scope: RefObject<HTMLElement | null>) {
         const reveal = q('[data-maddys-reveal]');
 
         gsap.set(masks, { clipPath: LINE_MASK });
-        gsap.set(lines, { yPercent: 112, x: (i: number) => (i % 2 ? -1 : 1) * (desktop ? 24 : 12), rotate: 1.5, autoAlpha: 1 });
+        gsap.set(lines, { y: 0, yPercent: 112, x: (i: number) => (i % 2 ? -1 : 1) * (desktop ? 24 : 12), rotate: 1.5, autoAlpha: 1 });
         gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
         gsap.set(block, { rotate: 18, scale: 0.45, autoAlpha: 0, transformOrigin: '50% 60%' });
         gsap.set(reveal, { y: 28, autoAlpha: 0 });

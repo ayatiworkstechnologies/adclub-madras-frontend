@@ -49,7 +49,7 @@ export function useIndustryGrowthAnimation(scope: RefObject<HTMLElement | null>)
         const copy = q('[data-ig-reveal]');
 
         gsap.set(masks, { clipPath: LINE_MASK });
-        gsap.set(lines, { yPercent: 112, autoAlpha: 0 });
+        gsap.set(lines, { y: 0, yPercent: 112, autoAlpha: 0 });
         gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
         gsap.set(block, { rotate: -16, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' });
         gsap.set(strip, { clipPath: 'inset(-6% 100% -6% 0%)' });

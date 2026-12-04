@@ -3,14 +3,15 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils/cn';
 import type { GalleryImage } from '@/types/homepage';
-import { FRAMES, slotBox, windowInset, type GallerySlot } from './gallery-artwork';
+import { FRAMES, slotBox, slotBoxCompact, windowInset, type GallerySlot } from './gallery-artwork';
 
 /**
  * One printed photograph in a torn cream frame.
  *
  * Wrappers (outermost first), so CSS and GSAP never fight over a transform:
- *  - `li[data-gp-slot]`: static placement (artboard box on desktop, grid cell
- *    + scrapbook tilt below 1024px) and stacking order.
+ *  - `li[data-gp-slot]`: static placement and stacking order: artboard box on
+ *    desktop, the same collage scaled to the panel on tablets, a tilted print
+ *    in a two/three-column masonry on phones.
  *  - `[data-gp-enter]`: GSAP entrance (y, rotation, opacity, directional mask).
  *  - `[data-gp-lift]`: CSS hover/focus lift (translate, scale, straighten, shadow).
  *  - the photo inside its window zooms slightly on hover.
@@ -18,6 +19,7 @@ import { FRAMES, slotBox, windowInset, type GallerySlot } from './gallery-artwor
 export function GalleryPhoto({ image, slot, index }: { image: GalleryImage; slot: GallerySlot; index: number }) {
   const frame = FRAMES[slot.frame];
   const box = slotBox(slot);
+  const compact = slotBoxCompact(slot);
   const win = windowInset(slot);
   const vars = {
     '--gp-left': box.left,
@@ -26,14 +28,17 @@ export function GalleryPhoto({ image, slot, index }: { image: GalleryImage; slot
     '--gp-aspect': box.aspect,
     '--gp-z': slot.z,
     '--gp-tilt': `${slot.tilt}deg`,
-    '--gp-cw': frame.compact,
+    '--gp-pw': frame.phone,
+    '--gp-ml': compact.left,
+    '--gp-mt': compact.top,
+    '--gp-mw': compact.width,
   } as CSSProperties;
 
   const print = (
     <div
       data-gp-lift
       className={cn(
-        'relative aspect-(--gp-aspect) rotate-(--gp-tilt) lg:rotate-0',
+        'relative aspect-(--gp-aspect) rotate-(--gp-tilt) md:rotate-0',
         'transition-[translate,scale,rotate,filter] duration-500 ease-(--ease-out-expo)',
         'motion-safe:group-hover/gp:-translate-y-3 motion-safe:group-hover/gp:scale-105 group-hover/gp:rotate-0',
         'group-hover/gp:drop-shadow-[0_16px_14px_rgba(8,28,20,0.45)]',
@@ -60,11 +65,11 @@ export function GalleryPhoto({ image, slot, index }: { image: GalleryImage; slot
       style={vars}
       className={cn(
         'group/gp relative z-(--gp-z) [transition:z-index_0s_0.5s] hover:z-30 hover:[transition-delay:0s] has-[:focus-visible]:z-30 has-[:focus-visible]:[transition-delay:0s]',
-        // Compact scrapbook: prints sized by shape, alternately pushed to the cell edges; phones show the first eight.
-        'w-(--gp-cw) justify-self-center',
-        index % 2 ? 'max-sm:justify-self-end' : 'max-sm:justify-self-start',
+        // Phones: masonry print (first eight only below 640px). Tablet: scaled collage. Desktop: artboard box.
+        'mx-auto mb-3 w-(--gp-pw) break-inside-avoid sm:mb-4',
         index >= 8 && 'max-sm:hidden',
-        'lg:absolute lg:left-(--gp-left) lg:top-(--gp-top) lg:mt-0 lg:w-(--gp-w)',
+        'md:absolute md:left-(--gp-ml) md:top-(--gp-mt) md:m-0 md:w-(--gp-mw)',
+        'lg:left-(--gp-left) lg:top-(--gp-top) lg:w-(--gp-w)',
       )}
     >
       <div data-gp-enter data-reveal={slot.reveal} data-anim-hide>

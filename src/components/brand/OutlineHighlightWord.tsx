@@ -15,6 +15,7 @@ export interface HighlightShape {
  * Hollow italic word with a yellow graphic block behind it ("DNA.",
  * "CREATIVITY"). Unlike `OutlineTabWord`, the letters are transparent so the
  * block (and the paper or green behind it) shows through the counters.
+ * The block is yellow unless an ancestor sets `--outline-highlight-fill`.
  *
  * Hooks for animation: `[data-outline-word]` (letters) and
  * `[data-outline-highlight]` (the block wrapper).
@@ -46,7 +47,7 @@ export function OutlineHighlightWord({
         style={{ right: `${shape.right}em`, top: `${shape.top}em`, width: em(shape.width), height: em(shape.height) }}
       >
         <svg viewBox={`0 0 ${shape.width} ${shape.height}`} className="block size-full overflow-visible" focusable="false">
-          <polygon points={shape.points} fill="var(--yellow)" />
+          <polygon points={shape.points} fill="var(--outline-highlight-fill, var(--yellow))" />
         </svg>
       </span>
       <span

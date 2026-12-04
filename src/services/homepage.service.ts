@@ -210,7 +210,7 @@ const homepageSchema = z.object({
     ),
     ctaLabel: z.string().min(1),
     ctaUrl: z.string().min(1),
-    decorativeAssets: z.object({ backdrop: image, mascot: image, squiggleLeft: image, squiggleRight: image }),
+    decorativeAssets: z.object({ mascot: image }),
   }),
 }) satisfies z.ZodType<HomepageContent>;
 

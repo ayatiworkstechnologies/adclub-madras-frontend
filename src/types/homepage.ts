@@ -113,7 +113,7 @@ export interface HeartbeatArtwork {
   yellowShape: ImageAsset;
   /** Outlined starburst beside the headline. */
   starburst: ImageAsset;
-  /** Walking eye mascot leaning on the decorative "SINCE 1956." */
+  /** Eye mascot standing and leaning on the decorative "SINCE 1956." (its resting pose). */
   mascot: ImageAsset;
   /** Torn black paper used for every highlight card. */
   cardTexture: ImageAsset;
@@ -404,12 +404,8 @@ export interface GallerySection {
   ctaLabel: string;
   ctaUrl: string;
   decorativeAssets: {
-    /** Green ink oval the whole section sits on. */
-    backdrop: ImageAsset;
-    /** Camera-carrying mascot beside the headline. */
+    /** Camera-carrying mascot standing on the yellow panel. */
     mascot: ImageAsset;
-    squiggleLeft: ImageAsset;
-    squiggleRight: ImageAsset;
   };
 }
 

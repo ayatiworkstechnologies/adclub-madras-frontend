@@ -46,9 +46,9 @@ export function useMembershipAnimation(scope: RefObject<HTMLElement | null>) {
         const drift = q('[data-mb-illus-drift]');
 
         gsap.set(masks, { clipPath: LINE_MASK });
-        gsap.set(lines, { yPercent: 112, autoAlpha: 0 });
+        gsap.set(lines, { y: 0, yPercent: 112, autoAlpha: 0 });
         gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
-        gsap.set(block, { xPercent: -24, yPercent: 8, rotate: -14, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' });
+        gsap.set(block, { x: 0, y: 0, xPercent: -24, yPercent: 8, rotate: -14, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' });
         gsap.set([...copy, ...ctas], { y: 26, autoAlpha: 0 });
         gsap.set(illus, { clipPath: 'inset(0% 0% 0% 100%)', scale: 0.9, rotation: 6 * k, transformOrigin: '70% 50%' });
         gsap.set(photo, { scale: 1.16 });

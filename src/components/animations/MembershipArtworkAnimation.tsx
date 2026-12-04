@@ -89,8 +89,8 @@ export function MembershipArtworkAnimation({
         const mottoEl = q('[data-ma-motto]');
         const statementEl = q('[data-ma-statement]');
 
-        gsap.set(rear, { xPercent: -22 * k, yPercent: 3 * k, rotation: -7 * k, autoAlpha: 0, transformOrigin: '30% 60%' });
-        gsap.set(front, { xPercent: -8 * k, yPercent: 14 * k, rotation: 6 * k, autoAlpha: 0, transformOrigin: '45% 85%' });
+        gsap.set(rear, { x: 0, y: 0, xPercent: -22 * k, yPercent: 3 * k, rotation: -7 * k, autoAlpha: 0, transformOrigin: '30% 60%' });
+        gsap.set(front, { x: 0, y: 0, xPercent: -8 * k, yPercent: 14 * k, rotation: 6 * k, autoAlpha: 0, transformOrigin: '45% 85%' });
         gsap.set(dots, { scale: 0, transformOrigin: '50% 50%' });
         gsap.set(disc, { scale: 0.72, rotation: -14 * k, autoAlpha: 0, transformOrigin: '50% 70%' });
         gsap.set(mascotEl, {

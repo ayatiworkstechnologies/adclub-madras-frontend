@@ -45,7 +45,7 @@ export function Education({ content }: { content: EducationSection }) {
         id={content.sectionId}
         data-anim-scope
         aria-labelledby={titleId}
-        className="relative pb-16 pt-14 [--dp:calc(min(100cqw,1440px)/1440)] sm:pt-16 lg:h-[calc(var(--dp)*628)] lg:p-0"
+        className="relative pb-10 pt-10 [--dp:calc(min(100cqw,1440px)/1440)] sm:pb-14 sm:pt-14 lg:h-[calc(var(--dp)*628)] lg:p-0"
       >
         <div className="container-frame relative lg:h-full lg:px-0">
           {/* ---------------- Headline ---------------- */}
@@ -61,7 +61,7 @@ export function Education({ content }: { content: EducationSection }) {
           </div>
 
           {/* ---------------- Illustration board ---------------- */}
-          <div className="relative -mx-(--gutter) mt-6 aspect-[390/410] md:mt-8 md:aspect-[768/430] lg:absolute lg:left-0 lg:top-[calc(var(--dp)*194.31)] lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[calc(var(--dp)*414.5)] lg:w-[calc(var(--dp)*764.8)]">
+          <div className="relative -mx-(--gutter) mt-6 aspect-[390/360] md:mt-8 md:aspect-[768/430] lg:absolute lg:left-0 lg:top-[calc(var(--dp)*194.31)] lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[calc(var(--dp)*414.5)] lg:w-[calc(var(--dp)*764.8)]">
             {/* Rough-edged green strip; wider than 1440 it reaches the viewport's left edge. */}
             <div
               aria-hidden
@@ -81,7 +81,7 @@ export function Education({ content }: { content: EducationSection }) {
             <div
               data-edu-statement
               data-anim-hide
-              className="absolute left-(--gutter) top-[70%] w-[62%] md:top-[66%] md:w-[28%] lg:left-[13.206%] lg:top-[63.375%] lg:w-[36.611%]"
+              className="absolute left-(--gutter) top-[72%] w-[62%] md:top-[66%] md:w-[28%] lg:left-[13.206%] lg:top-[63.375%] lg:w-[36.611%]"
             >
               {lettering ? (
                 <>
@@ -101,11 +101,11 @@ export function Education({ content }: { content: EducationSection }) {
                 </p>
               )}
             </div>
-          x
+            
           </div>
 
           {/* ---------------- Photograph + programme copy ---------------- */}
-          <div className="mt-14 md:mt-12 md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:items-center md:gap-12 lg:contents">
+          <div className="mt-10 md:mt-12 md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:items-center md:gap-12 lg:contents">
             <div
               data-edu-photo
               className="relative mx-auto w-[min(84%,24rem)] md:w-full lg:absolute lg:left-[calc(var(--dp)*984.64)] lg:top-[calc(var(--dp)*43.76)] lg:mx-0 lg:w-[calc(var(--dp)*342.76)]"
@@ -172,7 +172,7 @@ export function Education({ content }: { content: EducationSection }) {
 
             <div
               data-edu-copy
-              className="mt-14 md:mt-0 lg:absolute lg:right-[calc(var(--dp)*101)] lg:top-[calc(var(--dp)*422)] lg:w-[calc(var(--dp)*600)]"
+              className="mt-10 md:mt-0 lg:absolute lg:right-[calc(var(--dp)*101)] lg:top-[calc(var(--dp)*398)] lg:w-[calc(var(--dp)*600)]"
             >
               <div className="max-w-[36rem] space-y-[1.3em] font-display text-[1.0625rem] font-medium leading-[1.3] tracking-[0.011em] text-[#474746] md:ml-auto md:text-right lg:max-w-none lg:space-y-[calc(var(--dp)*22)] lg:text-[max(13px,calc(var(--dp)*18))] lg:leading-[1.222]">
                 {content.paragraphs.map((p) => (

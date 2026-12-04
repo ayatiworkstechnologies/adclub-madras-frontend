@@ -1,7 +1,7 @@
 'use client';
 
 import type { RefObject } from 'react';
-import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
+import { EASE, MEDIA, ScrollTrigger, gsap, useGSAP } from '@/components/animations/gsap';
 import { LINE_MASK } from './useAdvertisingDnaAnimation';
 
 export function useUpcomingEventsAnimation(scope: RefObject<HTMLElement | null>) {
@@ -21,10 +21,10 @@ export function useUpcomingEventsAnimation(scope: RefObject<HTMLElement | null>)
       const copy = q('[data-ue-reveal]');
       const cta = q('[data-ue-cta]');
       gsap.set(masks, { clipPath: LINE_MASK });
-      gsap.set(lines, { yPercent: 112, autoAlpha: 0 });
+      gsap.set(lines, { y: 0, yPercent: 112, autoAlpha: 0 });
       gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
-      gsap.set(block, { xPercent: -24, yPercent: 8, rotate: -14, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' });
-      gsap.set(mascot, { rotation: 16, yPercent: -10, autoAlpha: 0, transformOrigin: '78% 4%' });
+      gsap.set(block, { x: 0, y: 0, xPercent: -24, yPercent: 8, rotate: -14, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' });
+      gsap.set(mascot, { y: 0, rotation: 16, yPercent: -10, autoAlpha: 0, transformOrigin: '82% 4%' });
       gsap.set(copy, { y: 22, autoAlpha: 0 });
       gsap.set(cta, { y: 16, autoAlpha: 0 });
       root.classList.add('is-anim-ready');
@@ -37,6 +37,22 @@ export function useUpcomingEventsAnimation(scope: RefObject<HTMLElement | null>)
         .to(copy, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.5)
         .set(masks, { clipPath: 'none' }, 1.4);
       gsap.to(cta, { y: 0, autoAlpha: 1, duration: 0.8, ease: EASE.outSoft, scrollTrigger: { trigger: cta[0] ?? root, start: 'top 96%', toggleActions: 'play none none reverse' } });
+
+      // Idle: the hanging mascot swings from its hand and jiggles, like it's dangling off the "U".
+      // A paused loop that only runs while the section is on screen.
+      const swing = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'sine.inOut' } });
+      swing
+        .to(q('[data-ue-swing]'), { rotation: 7, y: 2, duration: 0.9 })
+        .to(q('[data-ue-swing]'), { rotation: -5, y: -1, duration: 1.1 })
+        .to(q('[data-ue-swing]'), { rotation: 3, y: 1, duration: 0.6 })
+        .to(q('[data-ue-swing]'), { rotation: -2.5, y: 0, duration: 0.55 })
+        .to(q('[data-ue-swing]'), { rotation: 0, duration: 0.5 });
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (self) => (self.isActive ? swing.play() : swing.pause()),
+      });
     });
     return () => mm.revert();
   }, { scope });

@@ -73,7 +73,7 @@ export function Footer() {
     <footer className="@container paper-tile relative isolate overflow-x-clip text-ink">
       <div className="relative [--dp:calc(min(100cqw,1440px)/1440)] lg:h-[calc(var(--dp)*517)]">
         {/* ---------------- Brand: logo + tagline inside the yellow ring ---------------- */}
-        <div className="container-frame relative pt-14 lg:static lg:p-0">
+        <div className="container-frame relative pt-10 lg:static lg:p-0">
           <div className="relative w-fit py-[calc(1.75rem+26px)] pl-2 pr-20 sm:pr-28 lg:static lg:p-0">
             <span
               aria-hidden

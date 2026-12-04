@@ -58,9 +58,9 @@ export function useEducationAnimation(scope: RefObject<HTMLElement | null>) {
 
         /* ---- initial states ---- */
         gsap.set(masks, { clipPath: LINE_MASK });
-        gsap.set(lines, { yPercent: 112, rotate: 1.5, autoAlpha: 1 });
+        gsap.set(lines, { y: 0, yPercent: 112, rotate: 1.5, autoAlpha: 1 });
         gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
-        gsap.set(block, { rotate: -14, xPercent: -45, scale: 0.7, autoAlpha: 0, transformOrigin: '50% 60%' });
+        gsap.set(block, { x: 0, rotate: -14, xPercent: -45, scale: 0.7, autoAlpha: 0, transformOrigin: '50% 60%' });
         gsap.set(strip, { clipPath: 'inset(-4% 100% -4% 0%)', autoAlpha: 1 });
         gsap.set(statement, { clipPath: 'inset(-20% 100% -20% -4%)', autoAlpha: 1 });
         gsap.set(brush, { clipPath: 'inset(-40% 100% -40% 0%)', autoAlpha: 1 });

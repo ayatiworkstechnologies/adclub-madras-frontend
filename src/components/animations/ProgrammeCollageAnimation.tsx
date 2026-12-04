@@ -114,10 +114,10 @@ export function ProgrammeCollageAnimation({
 
         cardEls.forEach((el, i) => {
           const { from } = SLOTS[i];
-          gsap.set(el, { xPercent: from.x * k, yPercent: from.y * k, rotation: from.r * k, scale: from.s, autoAlpha: 0, force3D: true });
+          gsap.set(el, { x: 0, y: 0, xPercent: from.x * k, yPercent: from.y * k, rotation: from.r * k, scale: from.s, autoAlpha: 0, force3D: true });
         });
         masks.forEach((el, i) => gsap.set(el, { clipPath: SLOTS[i].mask }));
-        gsap.set(mascotEl, { xPercent: 45, rotation: 8, autoAlpha: 0, transformOrigin: '20% 100%' });
+        gsap.set(mascotEl, { x: 0, xPercent: 45, rotation: 8, autoAlpha: 0, transformOrigin: '20% 100%' });
         gsap.set(path, { clipPath: 'inset(0% 0% 100% 0%)' });
         gsap.set(ticks, { scale: 0, autoAlpha: 0, transformOrigin: '50% 100%' });
         gsap.set(captionEl, { clipPath: 'inset(-30% 100% -30% -2%)' });

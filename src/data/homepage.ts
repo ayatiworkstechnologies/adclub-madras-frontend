@@ -305,7 +305,7 @@ export const homepageContent: HomepageContent = {
     ctaLabel: 'View All Events',
     ctaUrl: '/events',
     decorativeAssets: {
-      mascot: { src: '/images/home/events/mascot-hanging.webp', alt: '', width: 330, height: 458 },
+      mascot: { src: '/images/home/events/mascot-raised-fist.webp', alt: '', width: 100, height: 210 },
       label: { src: '/images/home/events/label.webp', alt: '', width: 560, height: 392 },
       pushpin: { src: '/images/home/events/pushpin.webp', alt: '', width: 145, height: 138 },
     },
@@ -337,10 +337,7 @@ export const homepageContent: HomepageContent = {
     ctaLabel: 'View All',
     ctaUrl: '/gallery',
     decorativeAssets: {
-      backdrop: { src: '/images/home/gallery/green-oval.webp', alt: '', width: 2160, height: 1428 },
       mascot: { src: '/images/home/gallery/mascot-camera.webp', alt: '', width: 312, height: 341 },
-      squiggleLeft: { src: '/images/home/gallery/squiggle-left.svg', alt: '', width: 465, height: 252 },
-      squiggleRight: { src: '/images/home/gallery/squiggle-right.svg', alt: '', width: 280, height: 444 },
     },
   },
 };

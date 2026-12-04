@@ -58,9 +58,9 @@ export function EducationMascotAnimation({ mascot, className }: { mascot: ImageA
         const mask = q('[data-em-mask]');
         const art = q('[data-em-mascot]');
 
-        gsap.set(disc, { scale: 0.55, xPercent: -14 * k, autoAlpha: 0, transformOrigin: '30% 70%' });
+        gsap.set(disc, { x: 0, scale: 0.55, xPercent: -14 * k, autoAlpha: 0, transformOrigin: '30% 70%' });
         gsap.set(mask, { clipPath: MASK_HIDDEN });
-        gsap.set(art, { yPercent: 24 * k, rotation: -8, scale: 0.88, autoAlpha: 0, transformOrigin: '50% 100%', force3D: true });
+        gsap.set(art, { y: 0, yPercent: 24 * k, rotation: -8, scale: 0.88, autoAlpha: 0, transformOrigin: '50% 100%', force3D: true });
         root.classList.add('is-anim-ready');
 
         const section = root.closest('section') ?? root;

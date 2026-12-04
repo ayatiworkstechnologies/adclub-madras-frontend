@@ -41,7 +41,7 @@ export function Membership({ content }: { content: MembershipSection }) {
         id={content.sectionId}
         data-anim-scope
         aria-labelledby={titleId}
-        className="relative pb-20 pt-14 [--dp:calc(min(100cqw,1440px)/1440)] sm:pt-16 lg:h-[calc(var(--dp)*628)] lg:p-0"
+        className="relative pb-10 pt-10 [--dp:calc(min(100cqw,1440px)/1440)] sm:pb-14 sm:pt-14 lg:h-[calc(var(--dp)*628)] lg:p-0"
       >
         <div className="container-frame relative lg:h-full lg:px-0">
           {/* ---------------- Headline ---------------- */}
@@ -81,7 +81,7 @@ export function Membership({ content }: { content: MembershipSection }) {
           </div>
 
           {/* ---------------- Artwork + photograph ---------------- */}
-          <div className="relative mt-14 md:mt-16 lg:contents">
+          <div className="relative mt-10 md:mt-16 lg:contents">
             <MembershipArtworkAnimation
               mascot={content.mascotImage}
               yellowShape={art.yellowShape}

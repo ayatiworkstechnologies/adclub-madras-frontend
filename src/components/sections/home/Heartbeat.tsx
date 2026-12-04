@@ -33,13 +33,13 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
       aria-labelledby="heartbeat-title"
       className="@container relative isolate overflow-x-clip"
     >
-      <div className="relative pb-20 pt-14 [--dp:calc(min(100cqw,1440px)/1440)] sm:pb-24 sm:pt-20 lg:p-0">
+      <div className="relative pb-10 pt-10 [--dp:calc(min(100cqw,1440px)/1440)] sm:pb-14 sm:pt-14 lg:p-0">
         {/* ---------- Organic shapes (viewport edges) ---------- */}
         <div
           aria-hidden
           data-hb-parallax="green"
           // Only a sliver shows (to x 67 at 1440) so it never runs under the headline.
-          className="pointer-events-none absolute left-0 top-10 -z-10 w-[clamp(4rem,15vw,7rem)] -translate-x-[62%] sm:top-14 lg:top-[calc(var(--dp)*18.5)] lg:w-[calc(var(--dp)*158.5)] lg:-translate-x-[57.4%]"
+          className="pointer-events-none absolute left-0 top-10 -z-10 w-[clamp(4rem,15vw,7rem)] -translate-x-[72%] sm:top-14 sm:-translate-x-[62%] lg:top-[calc(var(--dp)*18.5)] lg:w-[calc(var(--dp)*158.5)] lg:-translate-x-[57.4%]"
         >
           <Image
             data-hb-green
@@ -71,7 +71,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
         {/* ---------- 1440 frame ---------- */}
         <div className="container-frame relative md:grid md:grid-cols-2 md:items-center md:gap-x-10 lg:block lg:min-h-[calc(var(--dp)*625)] lg:px-0">
           {/* Left: headline, intro, CTA */}
-          <div className="relative md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*89)] lg:top-[calc(var(--dp)*51)] lg:w-[calc(var(--dp)*615)]">
+          <div className="relative md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*102)] lg:top-[calc(var(--dp)*48)] lg:w-[calc(var(--dp)*602)]">
             <h2
               id="heartbeat-title"
               aria-label={content.headingText}
@@ -136,7 +136,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
           <p
             data-hb-editorial
             data-anim-hide
-            className="mt-12 max-w-[34rem] font-hand text-[clamp(1.3rem,4.8vw,1.6rem)] font-medium leading-[1.25] tracking-[0.065em] lg:absolute lg:left-[calc(var(--dp)*720)] lg:top-[calc(var(--dp)*62)] lg:mt-0 lg:w-[calc(var(--dp)*645)] lg:max-w-none lg:text-[calc(var(--dp)*24)]"
+            className="mt-12 max-w-[34rem] font-hand text-[clamp(1.3rem,4.8vw,1.6rem)] font-medium leading-[1.25] tracking-[0.065em] lg:absolute lg:left-[calc(var(--dp)*703)] lg:top-[calc(var(--dp)*50)] lg:mt-0 lg:w-[calc(var(--dp)*645)] lg:max-w-none lg:text-[calc(var(--dp)*24)]"
           >
             {content.editorialText}
           </p>
@@ -150,8 +150,8 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
             </div>
           </div>
 
-          {/* Decorative "SINCE 1956." with mascot */}
-          <div className="mt-14 md:col-span-2 lg:absolute lg:left-[calc(var(--dp)*400)] lg:top-[calc(var(--dp)*466)] lg:mt-0">
+          {/* Decorative "SINCE 1956." with mascot (kept clear of the fixed-size CTA on small desktops) */}
+          <div className="mt-14 md:col-span-2 lg:absolute lg:left-[max(calc(var(--dp)*400),340px)] lg:top-[calc(var(--dp)*466)] lg:mt-0">
             <div
               data-hb-parallax="deco"
               className="pl-[0.72em] text-[clamp(3rem,15vw,5.4rem)] lg:pl-0 lg:text-[calc(var(--dp)*86)]"
@@ -174,7 +174,7 @@ export function Heartbeat({ content }: { content: HeartbeatContent }) {
                 </span>
                 <span className="absolute left-[-0.701em] top-[-0.138em] w-[0.928em]">
                   <span data-hb-mascot className="block">
-                    <span data-hb-float className="block origin-bottom">
+                    <span data-hb-float className="relative block origin-bottom">
                       <Image
                         src={artwork.mascot.src}
                         alt=""

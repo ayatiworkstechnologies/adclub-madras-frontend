@@ -52,12 +52,13 @@ export function useHeroAnimation(scope: RefObject<HTMLElement | null>) {
           const collage = q('[data-hero-collage]');
           const base = q('[data-collage-base]');
 
-          gsap.set(lines, { yPercent: 118, rotate: 2.5, transformOrigin: '0% 100%', autoAlpha: 1 });
+          // `y: 0` clears a pixel offset GSAP can parse from a previous run (route restored on browser back/forward).
+          gsap.set(lines, { y: 0, yPercent: 118, rotate: 2.5, transformOrigin: '0% 100%', autoAlpha: 1 });
           gsap.set(tab, { scaleY: 0, transformOrigin: '50% 100%' });
-          gsap.set(circle, { scale: 0.2, yPercent: -30, autoAlpha: 1 });
+          gsap.set(circle, { y: 0, scale: 0.2, yPercent: -30, autoAlpha: 1 });
           gsap.set(desc, { clipPath: 'inset(-20% 100% -20% 0%)', autoAlpha: 1 });
           gsap.set(swash, { clipPath: 'inset(0% 100% 0% 0%)', autoAlpha: 1 });
-          gsap.set(collage, { scale: 1.08, yPercent: 4, transformOrigin: '60% 70%' });
+          gsap.set(collage, { y: 0, scale: 1.08, yPercent: 4, transformOrigin: '60% 70%' });
           root.classList.add('is-anim-ready');
 
           const tl = gsap.timeline({ defaults: { ease: EASE.out }, delay: 0.15 });
@@ -99,7 +100,8 @@ export function useHeroAnimation(scope: RefObject<HTMLElement | null>) {
           );
 
           /* ---------------- 2. Idle float ---------------- */
-          tl.add(() => {
+          // Created up front (inside the context, so they are reverted on unmount) and started by the intro.
+          const idle = [
             gsap.to(q('[data-float="circle"]'), {
               y: 10,
               rotate: 4,
@@ -107,9 +109,11 @@ export function useHeroAnimation(scope: RefObject<HTMLElement | null>) {
               ease: EASE.float,
               yoyo: true,
               repeat: -1,
-            });
-            gsap.to(tab, { rotate: 2.5, duration: 3.2, ease: EASE.float, yoyo: true, repeat: -1 });
-          });
+              paused: true,
+            }),
+            gsap.to(tab, { rotate: 2.5, duration: 3.2, ease: EASE.float, yoyo: true, repeat: -1, paused: true }),
+          ];
+          tl.add(() => idle.forEach((t) => t.play()));
 
           /* ---------------- 3. Pointer depth (desktop + fine pointer) ---------------- */
           let onMove: ((e: PointerEvent) => void) | null = null;

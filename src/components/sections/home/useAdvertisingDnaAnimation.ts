@@ -53,7 +53,7 @@ export function useAdvertisingDnaAnimation(scope: RefObject<HTMLElement | null>)
         gsap.set(photoImg, { scale: 1.08, transformOrigin: '50% 50%' });
         gsap.set(polaroid, { y: 46 * k, rotate: -9, autoAlpha: 0, transformOrigin: '30% 0%' });
         gsap.set(masks, { clipPath: LINE_MASK });
-        gsap.set(lines, { yPercent: 112, rotate: 1.5, autoAlpha: 1 });
+        gsap.set(lines, { y: 0, yPercent: 112, rotate: 1.5, autoAlpha: 1 });
         gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
         gsap.set(block, { rotate: -16, scale: 0.45, autoAlpha: 0, transformOrigin: '50% 60%' });
         gsap.set(copy, { y: 28, autoAlpha: 0 });

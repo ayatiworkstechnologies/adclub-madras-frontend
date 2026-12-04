@@ -13,7 +13,7 @@ import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
  *     stagger; "HEARTBEAT" is wiped in separately and its tab snaps on; the
  *     starburst bursts in.
  *  3. Editorial: left intro + CTA rise in, the handwritten column is "written"
- *     left to right and the mascot walks on.
+ *     left to right; "SINCE 1956." (with its static mascot) fades up.
  *  4. Decorative "SINCE 1956." inks itself in as you scroll.
  *  5. Layered parallax and slow star rotation.
  *  6. Scroll stacking: the black cards drop onto the deck one by one as you
@@ -48,20 +48,18 @@ export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, fill
           const reveal = q('[data-hb-reveal]');
           const editorial = q('[data-hb-editorial]');
           const cardsInner = q('[data-hb-card-inner]');
-          const mascot = q('[data-hb-mascot]');
           const deco = q('[data-hb-deco]');
           const decoText = q('[data-hb-deco-text]');
 
           /* ---- initial states (GSAP owns them from here) ---- */
-          gsap.set(lines, { yPercent: 115, x: (i: number) => (i % 2 ? -1 : 1) * (desktop ? 28 : 14), rotate: 2, autoAlpha: 1 });
+          gsap.set(lines, { y: 0, yPercent: 115, x: (i: number) => (i % 2 ? -1 : 1) * (desktop ? 28 : 14), rotate: 2, autoAlpha: 1 });
           gsap.set(word, { clipPath: 'inset(-25% 100% -25% -10%)', skewX: -8 });
           gsap.set(tab, { scaleY: 0, transformOrigin: '50% 100%' });
           gsap.set(star, { scale: 0, rotate: -140, autoAlpha: 1 });
           gsap.set(reveal, { y: 32, autoAlpha: 0 });
           gsap.set(editorial, { clipPath: 'inset(-10% 100% -10% 0%)', autoAlpha: 1 });
           // Each card waits below-right of the deck, tilted and hidden, until it is stacked.
-          gsap.set(cardsInner, { xPercent: 28, yPercent: 95, rotation: 16, scale: 0.9, autoAlpha: 0, transformOrigin: '50% 50%' });
-          gsap.set(mascot, { xPercent: -70, rotate: -10, autoAlpha: 0, transformOrigin: '50% 100%' });
+          gsap.set(cardsInner, { x: 0, y: 0, xPercent: 28, yPercent: 95, rotation: 16, scale: 0.9, autoAlpha: 0, transformOrigin: '50% 50%' });
           gsap.set(deco, { y: 24, autoAlpha: 0 });
           root.classList.add('is-anim-ready');
 
@@ -90,13 +88,7 @@ export function useHeartbeatAnimation(scope: RefObject<HTMLElement | null>, fill
             .to(star, { scale: 1, rotate: 0, duration: 1.1, ease: 'back.out(1.8)' }, 0.55)
             .to(editorial, { clipPath: 'inset(-10% 0% -10% 0%)', duration: 1.8, ease: 'power2.inOut' }, 0.3)
             .to(reveal, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.12 }, 0.6)
-            .to(deco, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.9)
-            .to(mascot, { xPercent: 0, rotate: 0, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.4)' }, 1.0);
-
-          // Idle: the mascot sways on its feet (restrained, starts once it has arrived).
-          tl.add(() => {
-            gsap.to(q('[data-hb-float]'), { rotate: 3, duration: 1.8, ease: EASE.float, yoyo: true, repeat: -1 });
-          });
+            .to(deco, { y: 0, autoAlpha: 1, duration: 0.9 }, 0.9);
 
           /* ---- 4. "SINCE 1956." inks in with scroll ---- */
           gsap.fromTo(

@@ -26,10 +26,22 @@ const caveat = Caveat({
   display: 'swap',
 });
 
+const SITE_DESCRIPTION =
+  'The advertising & marketing community of Chennai since 1956. MADDYs, PGDAM, #AdTalks, events and membership.';
+
+// `metadataBase`, canonical URLs and an OG image are added once the production domain is confirmed.
 export const metadata: Metadata = {
   title: { default: 'Advertising Club Madras', template: '%s | Advertising Club Madras' },
-  description:
-    'The advertising & marketing community of Chennai since 1956. MADDYs, PGDAM, #AdTalks, events and membership.',
+  description: SITE_DESCRIPTION,
+  applicationName: 'Advertising Club Madras',
+  openGraph: {
+    type: 'website',
+    siteName: 'Advertising Club Madras',
+    title: 'Advertising Club Madras',
+    description: SITE_DESCRIPTION,
+    locale: 'en_IN',
+  },
+  twitter: { card: 'summary', title: 'Advertising Club Madras', description: SITE_DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

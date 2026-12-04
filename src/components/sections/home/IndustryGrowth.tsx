@@ -36,7 +36,7 @@ export function IndustryGrowth({ content }: { content: IndustryGrowthSection }) 
         id={content.sectionId}
         data-anim-scope
         aria-labelledby={titleId}
-        className="relative pb-16 pt-14 [--dp:calc(min(100cqw,1440px)/1440)] sm:pt-16 lg:h-[calc(var(--dp)*628)] lg:p-0"
+        className="relative pb-10 pt-10 [--dp:calc(min(100cqw,1440px)/1440)] sm:pb-14 sm:pt-14 lg:h-[calc(var(--dp)*628)] lg:p-0"
       >
         {/* Desktop strip: full width (stretches sideways past 1440). */}
         <GreenBand
@@ -75,7 +75,7 @@ export function IndustryGrowth({ content }: { content: IndustryGrowthSection }) 
           </div>
 
           {/* ---------------- Programme collage ---------------- */}
-          <div className="relative -mx-[calc(var(--gutter)*0.6)] mt-14 max-w-[40rem] md:mx-auto md:mt-16 lg:absolute lg:left-[calc(var(--dp)*760)] lg:top-[calc(var(--dp)*60)] lg:mx-0 lg:mt-0 lg:w-[calc(var(--dp)*590)] lg:max-w-none">
+          <div className="relative -mx-[calc(var(--gutter)*0.6)] mt-10 max-w-[40rem] md:mx-auto md:mt-16 lg:absolute lg:left-[calc(var(--dp)*760)] lg:top-[calc(var(--dp)*60)] lg:mx-0 lg:mt-0 lg:w-[calc(var(--dp)*590)] lg:max-w-none">
             {/* Compact strip: full-bleed, running diagonally behind the prints. */}
             <GreenBand
               variant="compact"

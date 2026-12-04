@@ -132,11 +132,4 @@ html.lenis body { height: auto; }
 }
 @keyframes anim-fallback-reveal { to { opacity: 1; } }
 
-/* One-shot paper-edge flutter for settled event tickets on hover (disabled by the reduced-motion rule above). */
-@keyframes paper-flutter {
-  0% { transform: rotateX(0deg); }
-  30% { transform: rotateX(-5deg) rotateZ(-0.6deg); }
-  60% { transform: rotateX(3deg) rotateZ(0.4deg); }
-  100% { transform: rotateX(0deg); }
-}
 

@@ -41,26 +41,24 @@ const MASCOT_HIDDEN = { xPercent: -27.82, yPercent: 33.87 };
 /* Timeline                                                                   */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Pencil keyframes as offsets from the final pose, per scroll progress.
- * x/y are % of the pencil box, rotation in degrees (added to the artwork's own
- * 38.75deg), scale is absolute. Multiplied by a per-breakpoint distance factor.
- */
-const POSE = {
-  start: { xPercent: 52, yPercent: -30, rotation: -17, scale: 0.8 }, // 0%: upper right, partly off-stage
-  entered: { xPercent: 26, yPercent: -16, rotation: -10, scale: 0.88 }, // 25%
-  travelled: { xPercent: 7, yPercent: -5, rotation: -3, scale: 0.96 }, // 50%
-  near: { xPercent: 2.5, yPercent: -1.5, rotation: -1, scale: 0.985 }, // 70%
-};
+/** Pencil tip inside the pencil box (% of its width / height), measured from the artwork. */
+const TIP = { x: 0.8516, y: 0.8228 };
+/** Writing pose: tip down, body leaning up-right, smaller so it doesn't cover the copy. */
+const WRITE = { rotation: 75, scale: 0.6 };
+/** Points sampled along each letter outline for the tip to trace. */
+const SAMPLES = 12;
 
 /**
- * MADDYS award pencil, scroll-driven (scrubbed, reversible, no pinning):
+ * MADDYS award pencil (plays once the stage is in view, reverses when scrolled
+ * back above it):
  *
- *   0-25%   pencil glides in from the upper right (translate + rotate + scale)
- *  25-50%   travels diagonally, aligning to the artwork's angle; mascot starts to peek
- *  50-70%   mascot rises from behind the pencil, hands landing on its edge
- *  70-85%   pencil settles into the reference pose; yellow starburst opens
- *  85-100%  curved MADDYS lettering is drawn, then the dotted path under it
+ *   1. The pencil drops in from the top, tip down, to the start of the "M".
+ *   2. Its tip traces each letter while that letter is drawn: it writes MADDYS.
+ *   3. It flies back to its resting pose; the starburst opens behind the tip,
+ *      the mascot rises from behind the pencil and the dotted path is drawn.
+ *
+ * The rig pivots on the pencil tip, so rotation/scale never move the tip and
+ * the trace is exact at any size (positions are measured on refresh).
  *
  * Wrappers: [data-mp-rig] (GSAP pose) > pencil image + [data-mp-mascot-clip]
  * (static clip, moves with the pencil) > [data-mp-mascot] (GSAP reveal).
@@ -87,30 +85,59 @@ export function MaddysPencilAnimation({
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
 
-      mm.add({ motion: MEDIA.motion, desktop: MEDIA.desktop, tablet: '(min-width: 768px)' }, (ctx) => {
-        const { motion, desktop, tablet } = ctx.conditions as Record<string, boolean>;
+      mm.add({ motion: MEDIA.motion, desktop: MEDIA.desktop }, (ctx) => {
+        const { motion, desktop } = ctx.conditions as Record<string, boolean>;
         if (!motion) {
           root.classList.add('is-anim-ready');
           return;
         }
-        // Shorter travel on smaller screens.
-        const k = desktop ? 1 : tablet ? 0.7 : 0.5;
-        const pose = (p: (typeof POSE)[keyof typeof POSE]) => ({
-          xPercent: p.xPercent * k,
-          yPercent: p.yPercent * k,
-          rotation: p.rotation * k,
-          scale: 1 - (1 - p.scale) * (desktop ? 1 : 0.7),
-        });
 
-        const rig = q('[data-mp-rig]');
+        const rig = q('[data-mp-rig]')[0] as HTMLElement | undefined;
+        if (!rig) return;
+        const stage = rig.parentElement as HTMLElement;
         const mascotEl = q('[data-mp-mascot]');
         const star = q('[data-mp-star]');
+        const text = q('[data-mp-text]');
         const letters = Array.from(root.querySelectorAll<SVGGeometryElement>('[data-mp-letter]'));
         const dots = Array.from(root.querySelectorAll<SVGGeometryElement>('[data-mp-dots-reveal]'));
 
-        gsap.set(rig, { ...pose(POSE.start), autoAlpha: 0, transformOrigin: '50% 50%', force3D: true });
+        /* ---- geometry: letter points as offsets of the resting tip (px) ---- */
+        let cacheKey = '';
+        let traces: { x: number; y: number }[][] = [];
+        const measure = () => {
+          const r = root.getBoundingClientRect();
+          const key = `${Math.round(r.width)}x${Math.round(r.height)}`;
+          if (key === cacheKey) return traces;
+          cacheKey = key;
+          const st = stage.getBoundingClientRect();
+          const tipX = st.left - r.left + TIP.x * st.width;
+          const tipY = st.top - r.top + TIP.y * st.height;
+          traces = letters.map((el) => {
+            const m = el.getScreenCTM();
+            const len = el.getTotalLength();
+            return Array.from({ length: SAMPLES + 1 }, (_, i) => {
+              const p = el.getPointAtLength((len * i) / SAMPLES);
+              const sp = m ? new DOMPoint(p.x, p.y).matrixTransform(m) : new DOMPoint(p.x, p.y);
+              return { x: sp.x - r.left - tipX, y: sp.y - r.top - tipY };
+            });
+          });
+          return traces;
+        };
+        const first = () => measure()[0]?.[0] ?? { x: -stage.offsetWidth * 0.5, y: stage.offsetHeight * 0.3 };
+
+        /* ---- initial states ---- */
+        gsap.set(rig, {
+          transformOrigin: `${TIP.x * 100}% ${TIP.y * 100}%`,
+          x: () => first().x,
+          y: () => first().y - root.offsetHeight,
+          rotation: WRITE.rotation,
+          scale: WRITE.scale,
+          autoAlpha: 0,
+          force3D: true,
+        });
         gsap.set(mascotEl, MASCOT_HIDDEN);
         gsap.set(star, { scale: 0.35, rotation: -14, autoAlpha: 0, transformOrigin: '10% 63%' });
+        gsap.set(text, { autoAlpha: 0 });
         const dash = (els: SVGGeometryElement[]) =>
           els.forEach((el) => {
             const len = el.getTotalLength() + 1;
@@ -120,36 +147,52 @@ export function MaddysPencilAnimation({
         dash(dots);
         root.classList.add('is-anim-ready');
 
-        // Desktop follows the whole MADDYS section; smaller screens follow the
-        // stage itself because it sits below the copy.
-        const section = root.closest('section') ?? root;
+        /* ---- choreography ---- */
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
-            trigger: desktop ? section : root,
-            start: desktop ? 'top 85%' : 'top 92%',
-            end: desktop ? 'bottom 85%' : 'bottom 62%',
-            scrub: 1.2,
+            trigger: root,
+            start: desktop ? 'top 40%' : 'top 70%',
+            toggleActions: 'play none none reverse',
             invalidateOnRefresh: true,
           },
         });
 
-        tl
-          // 0-25%: entrance
-          .to(rig, { autoAlpha: 1, duration: 0.04 }, 0)
-          .to(rig, { ...pose(POSE.entered), duration: 0.25, ease: 'power1.out' }, 0)
-          // 25-50%: diagonal travel
-          .to(rig, { ...pose(POSE.travelled), duration: 0.25, ease: 'sine.inOut' }, 0.25)
-          // 40-70%: mascot peeks, then rises fully
-          .to(mascotEl, { xPercent: MASCOT_HIDDEN.xPercent * 0.62, yPercent: MASCOT_HIDDEN.yPercent * 0.62, duration: 0.1, ease: 'sine.out' }, 0.4)
-          .to(mascotEl, { xPercent: 0, yPercent: 0, duration: 0.2, ease: 'power2.out' }, 0.5)
-          .to(rig, { ...pose(POSE.near), duration: 0.2, ease: 'sine.inOut' }, 0.5)
-          // 70-85%: settle + starburst
-          .to(rig, { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, duration: 0.15, ease: 'power2.out' }, 0.7)
-          .to(star, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.15, ease: 'power2.out' }, 0.7)
-          // 85-100%: lettering, then dotted path
-          .to(letters, { strokeDashoffset: 0, duration: 0.07, stagger: 0.012, ease: 'power1.inOut' }, 0.85)
-          .to(dots, { strokeDashoffset: 0, duration: 0.07, ease: 'power1.inOut' }, 0.92);
+        // 1. Drop in from the top to the start of the first letter.
+        tl.to(rig, { autoAlpha: 1, duration: 0.2 }, 0).to(
+          rig,
+          { x: () => first().x, y: () => first().y, duration: 0.9, ease: 'power2.out' },
+          0,
+        );
+
+        // 2. Write: the tip traces each letter while it is drawn.
+        const PER_LETTER = 0.34;
+        let t = 0.9;
+        letters.forEach((letter, li) => {
+          tl.to(letter, { strokeDashoffset: 0, duration: PER_LETTER }, t).to(
+            rig,
+            {
+              keyframes: Array.from({ length: SAMPLES + 1 }, (_, i) => ({
+                x: () => measure()[li][i].x,
+                y: () => measure()[li][i].y,
+                duration: PER_LETTER / (SAMPLES + 1),
+              })),
+            },
+            t,
+          );
+          t += PER_LETTER;
+        });
+        if (!letters.length) {
+          // CMS word without hand-drawn outlines: sweep along the curve while it fades in.
+          tl.to(text, { autoAlpha: 1, duration: 1.2 }, t).to(rig, { x: '+=180', y: '-=90', duration: 1.2, ease: 'sine.inOut' }, t);
+          t += 1.2;
+        }
+
+        // 3. Back to the resting pose, then the starburst, mascot and dotted path.
+        tl.to(rig, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: 'power3.inOut' }, t + 0.1)
+          .to(star, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.6)' }, t + 0.75)
+          .to(mascotEl, { xPercent: 0, yPercent: 0, duration: 0.8, ease: 'power2.out' }, t + 1.05)
+          .to(dots, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, t + 0.9);
       });
 
       return () => mm.revert();
@@ -189,6 +232,7 @@ export function MaddysPencilAnimation({
         ) : (
           // CMS fallback for other words: same outlined treatment on a matching curve.
           <text
+            data-mp-text
             className="font-display font-bold italic"
             fontSize="78"
             letterSpacing="14"
