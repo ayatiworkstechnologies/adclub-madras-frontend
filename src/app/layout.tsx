@@ -5,7 +5,7 @@ import './globals.css';
 // Fonts identified from the approved home-page design. Confirm against Figma.
 const barlow = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
   variable: '--font-barlow',
   display: 'swap',

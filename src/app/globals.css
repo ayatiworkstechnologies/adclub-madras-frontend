@@ -76,6 +76,14 @@
   padding-inline: var(--gutter);
 }
 
+/* Inner pages (About Us): 1440 artboard with the 80px text gutter of those designs. */
+.about-frame {
+  width: 100%;
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5.556vw, 80px);
+}
+
 /* Paper grain overlay, reused by the header, hero and menu. */
 .paper-texture {
   background-image: url("/textures/paper-cream.webp");
@@ -131,5 +139,18 @@ html.lenis body { height: auto; }
   }
 }
 @keyframes anim-fallback-reveal { to { opacity: 1; } }
+
+/* Term picker list (Executive Committee): drops in from the button. */
+@keyframes term-pop { from { opacity: 0; transform: translateY(-6px) scaleY(0.96); transform-origin: top; } }
+
+/* Slim yellow-on-ink scrollbar for dark scrolling panels. */
+.term-scroll { scrollbar-width: thin; scrollbar-color: var(--yellow) transparent; }
+.term-scroll::-webkit-scrollbar { width: 6px; }
+.term-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 6px; }
+.term-scroll::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 999px; }
+.term-scroll::-webkit-scrollbar-button { display: none; height: 0; }
+
+/* Legendary Journey story text: settles in from above when the year changes. */
+@keyframes lj-fade { from { opacity: 0; transform: translateY(-8px); } }
 
 

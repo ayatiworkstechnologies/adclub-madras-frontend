@@ -79,6 +79,8 @@ export function Header({ content }: { content: HeaderContent }) {
             const shouldHide = self.direction === 1 && y > 240;
             if (shouldHide !== hidden) {
               hidden = shouldHide;
+              // Lets page-level sticky bars (e.g. the About Us section nav) follow the header.
+              document.documentElement.toggleAttribute('data-header-hidden', hidden);
               if (hidden) hideBar();
               else showBar();
             }
@@ -86,6 +88,7 @@ export function Header({ content }: { content: HeaderContent }) {
         });
         const onFocusIn = () => {
           hidden = false;
+          document.documentElement.removeAttribute('data-header-hidden');
           showBar();
         };
         header.addEventListener('focusin', onFocusIn);
@@ -93,6 +96,7 @@ export function Header({ content }: { content: HeaderContent }) {
         return () => {
           st.kill();
           header.removeEventListener('focusin', onFocusIn);
+          document.documentElement.removeAttribute('data-header-hidden');
         };
       });
 
@@ -214,8 +218,10 @@ export function Header({ content }: { content: HeaderContent }) {
     [],
   );
 
+  // While the bar is slid away the header box stays in place: `data-header-hidden` turns off its
+  // pointer events so taps reach what is underneath (e.g. the sticky About Us section nav).
   return (
-    <header ref={headerRef} data-anim-scope className="sticky top-0 z-50 h-(--header-h)">
+    <header ref={headerRef} data-anim-scope className="sticky top-0 z-50 h-(--header-h) [html[data-header-hidden]_&]:pointer-events-none">
       <div
         ref={barRef}
         className="relative z-20 h-full bg-yellow transition-[box-shadow] duration-300 data-scrolled:shadow-[0_2px_0_0_var(--ink)]"
