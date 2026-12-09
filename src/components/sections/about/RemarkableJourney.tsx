@@ -14,7 +14,7 @@ const REMARKABLE_SHAPE: HighlightShape = { ...REMARKABLE_HIGHLIGHT, right: -0.31
 const dp = (value: number) => `calc(var(--dp) * ${value})`;
 
 /** Scroll distance per milestone while the timeline is pinned (viewport heights). */
-const STEP_VH = { desktop: 55, mobile: 50 } as const;
+const STEP_VH = { desktop: 55 } as const;
 
 /**
  * "A REMARKABLE JOURNEY" — second About Us section.
@@ -27,7 +27,8 @@ const STEP_VH = { desktop: 55, mobile: 50 } as const;
  *
  * Scroll-through timeline: on desktop the whole section stays pinned (CSS
  * sticky) while scrolling steps through the milestones one by one, then the
- * page continues to Past Presidents. Below 1024px only the timeline pins.
+ * page continues to Past Presidents. Below 1024px the milestones flow as a
+ * compact list, preventing a mobile-only scroll gap.
  * The heading / GROWN STRONGER reveals are independent of the milestones.
  */
 export function RemarkableJourney({ content }: { content: JourneySection }) {
@@ -38,10 +39,7 @@ export function RemarkableJourney({ content }: { content: JourneySection }) {
   const steps = content.milestones.length > 1 ? content.milestones.length : 0;
 
   const desktopTrack = useRef<HTMLDivElement>(null);
-  const mobileTrack = useRef<HTMLDivElement>(null);
-  const mobilePin = useRef<HTMLDivElement>(null);
   const desktopPin = useMemo<ScrollPin>(() => ({ track: desktopTrack, pin: ref }), []);
-  const mobilePinConfig = useMemo<ScrollPin>(() => ({ track: mobileTrack, pin: mobilePin }), []);
 
   return (
     // Desktop scroll track: the sticky section plus the distance used to step through the milestones.
@@ -100,21 +98,22 @@ export function RemarkableJourney({ content }: { content: JourneySection }) {
           </p>
 
           {/* ---------------- Scroll-through milestone timeline ---------------- */}
-          <div ref={mobileTrack} className="mt-10 lg:mt-[calc(var(--dp)*285)]">
-            {/* Below 1024px the timeline pins as a full screen of its own paper, so nothing moves behind it. */}
-          <div
-            ref={mobilePin}
-            className="max-lg:sticky max-lg:top-0 max-lg:-mx-[clamp(20px,5.556vw,80px)] max-lg:flex max-lg:h-svh max-lg:items-center max-lg:px-[clamp(20px,5.556vw,80px)] max-lg:pt-16 max-lg:bg-[url(/textures/paper-sheet.webp)] max-lg:bg-[length:100%_auto] max-lg:bg-top"
-          >
+          <div className="mt-10 lg:mt-[calc(var(--dp)*285)]">
+            <ol className="space-y-7 lg:hidden">
+              {content.milestones.map((milestone) => (
+                <li key={milestone.id} className="border-l-2 border-yellow pl-4">
+                  <p className="font-display text-[2.3rem] font-semibold not-italic leading-none tracking-[0.01em] text-ink">{milestone.year}</p>
+                  <p className="mt-2 font-display text-[1.0625rem] font-medium leading-[1.3] text-[#333]">{milestone.description}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="hidden lg:block">
               <HistorySlider
                 milestones={content.milestones}
                 desktop={desktopPin}
-                mobile={mobilePinConfig}
                 className="w-full lg:relative lg:left-[calc(var(--dp)*-2.5)] lg:w-[calc(var(--dp)*790)]"
               />
             </div>
-            {/* Mobile scroll distance for stepping through the milestones. */}
-            <div aria-hidden className="lg:hidden" style={{ height: `${steps * STEP_VH.mobile}svh` }} />
           </div>
 
           {/* ---------------- GROWN STRONGER. ---------------- */}

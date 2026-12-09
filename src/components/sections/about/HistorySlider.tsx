@@ -34,8 +34,8 @@ const BIG_DIGITS =
  * Scroll-driven: the timeline is pinned (CSS sticky, so it works inside the
  * page's container-query wrapper) and each stretch of scrolling brings in the
  * next milestone; scrolling back reverses it. After the last milestone the
- * page carries on. Desktop pins the whole section (`desktop`), smaller screens
- * pin just the timeline (`mobile`).
+ * page carries on. It is used for the pinned desktop timeline; smaller screens
+ * can supply a separate pin configuration when needed.
  *
  * All slides share one grid cell, so the height always fits the longest
  * milestone. Inactive slides are hidden from assistive tech (`inert`), and
@@ -50,7 +50,7 @@ export function HistorySlider({
 }: {
   milestones: HistoricalMilestone[];
   desktop: ScrollPin;
-  mobile: ScrollPin;
+  mobile?: ScrollPin;
   className?: string;
 }) {
   const count = milestones.length;
@@ -81,7 +81,9 @@ export function HistorySlider({
     const mm = gsap.matchMedia();
     // Both conditions are listed so the callback runs (and rebuilds) on either side of 1024px.
     mm.add({ desktop: MEDIA.desktop, mobile: '(max-width: 1023.98px)' }, (ctx) => {
-      const { track, pin } = ctx.conditions?.desktop ? desktop : mobile;
+      const config = ctx.conditions?.desktop ? desktop : mobile;
+      if (!config) return;
+      const { track, pin } = config;
       const trackEl = track.current;
       const pinEl = pin.current;
       if (!trackEl || !pinEl) return;
