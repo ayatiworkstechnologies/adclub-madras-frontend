@@ -1,3 +1,6 @@
+/** Current PGDA batch microsite. The old /programmes/pgdam URL redirects here (next.config.ts). */
+export const PGDA_URL = '/pgda/2026-2027';
+
 export const SITE = {
   name: 'Advertising Club Madras',
   tagline: 'The Advertising & Marketing Community Of Chennai',
@@ -21,7 +24,7 @@ export const NAV = [
 ];
 
 export const FOOTER_PROGRAMMES = [
-  { label: 'PGDAM', href: '/programmes/pgdam' },
+  { label: 'PGDAM', href: PGDA_URL },
   { label: '#AdTalks', href: '/programmes/adtalks' },
   { label: 'Sparks', href: '/programmes/sparks' },
   { label: 'Workshops', href: '/programmes/workshops' },

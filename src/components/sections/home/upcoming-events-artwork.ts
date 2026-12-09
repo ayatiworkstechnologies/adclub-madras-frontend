@@ -50,20 +50,19 @@ export const PAPER_SLOTS: readonly PaperSlot[] = [
   { paper: 'yellow', label: FULL_YELLOW_LABEL, desktop: { paper: 'yellowEdge', label: { left: '15.242%', top: '12.016%', width: '66.239%' }, x: 1144.3, y: 239.2, width: 295.7, anchor: 'right' }, z: 4 },
 ];
 
-/** Static torn-paper scraps at the page edges (artboard px, 2x WebP). */
+/** Static torn-paper scraps at the page edges (artboard px, 2x WebP): yellow pair on the left, green pair on the right. */
 export const FRAGMENTS = [
   { src: '/images/home/events/fragment-yellow-left.webp', w: 103, h: 125, x: 0, y: 84.2, width: 51.8, anchor: 'left' },
-  { src: '/images/home/events/fragment-yellow-left.webp', w: 103, h: 125, x: 0, y: 452.2, width: 51.8, anchor: 'left' },
-  { src: '/images/home/events/fragment-green-right.webp', w: 97, h: 125, x: 1391.2, y: 216.2, width: 48.8, anchor: 'right' },
-  { src: '/images/home/events/fragment-yellow-right.webp', w: 103, h: 125, x: 1388.2, y: 51.2, width: 51.8, anchor: 'right' },
+  { src: '/images/home/events/fragment-yellow-left.webp', w: 103, h: 125, x: 0, y: 484.2, width: 51.8, anchor: 'left' },
+  { src: '/images/home/events/fragment-green-right.webp', w: 97, h: 125, x: 1391.2, y: 486.2, width: 48.8, anchor: 'right' },
+  { src: '/images/home/events/fragment-green-right.webp', w: 97, h: 125, x: 1391.2, y: 88.2, width: 48.8, anchor: 'right' },
 ] as const;
 
 export const EVENT_DOTS = [
-  { cx: 1358.55, cy: 69.38, rx: 11.57, ry: 11.83, fill: '#127452' },
+  { cx: 1358.55, cy: 69.38, rx: 11.57, ry: 11.83, fill: '#fec902' },
   { cx: 213.12, cy: 489.74, rx: 11.57, ry: 11.83, fill: '#fec902' },
   { cx: 1304, cy: 279.63, rx: 9.37, ry: 10.58, fill: '#fec902' },
   { cx: 164.74, cy: 55.09, rx: 9.37, ry: 10.58, fill: '#fec902' },
-  { cx: 1392.09, cy: 567.95, rx: 6.14, ry: 7.21, fill: '#137a56' },
   { cx: 322.67, cy: 117.78, rx: 6.14, ry: 6.57, fill: '#137a56' },
   { cx: 659.68, cy: 160.55, rx: 6.14, ry: 6.57, fill: '#137a56' },
   { cx: 1053.55, cy: 444.43, rx: 5.9, ry: 5.85, fill: '#fec902' },

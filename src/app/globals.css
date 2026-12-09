@@ -150,6 +150,9 @@ html.lenis body { height: auto; }
 .term-scroll::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 999px; }
 .term-scroll::-webkit-scrollbar-button { display: none; height: 0; }
 
+/* PGDA pillar panel copy: settles in once the panel has widened. */
+@keyframes pillar-in { from { opacity: 0; transform: translateY(8px); } }
+
 /* Legendary Journey story text: settles in from above when the year changes. */
 @keyframes lj-fade { from { opacity: 0; transform: translateY(-8px); } }
 

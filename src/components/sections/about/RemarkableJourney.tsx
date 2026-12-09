@@ -88,6 +88,7 @@ export function RemarkableJourney({ content }: { content: JourneySection }) {
             lines={content.headingLines}
             shape={REMARKABLE_SHAPE}
             stackBelow="md"
+            outlineClassName="md:ml-[0.1em]!"
             className="lg:absolute lg:left-[calc(var(--dp)*10.25)] lg:top-[calc(var(--dp)*50)]"
           />
           <p

@@ -54,10 +54,11 @@ export function AdvertisingDNA({ content }: { content: AdvertisingDnaContent }) 
         <Image src={yellow.src} alt="" width={yellow.width} height={yellow.height} sizes="25vw" className="size-full object-fill" />
       </div>
 
-      {/* Torn green strip under the frame that carries the caption and runs into the MADDYS band (desktop). */}
+      {/* Former desktop green strip under the frame. The shared MADDYS band now draws this whole edge
+          (traced from the approved reference), so the strip stays hidden; kept for the mobile/tablet artwork set. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-0 top-[calc(var(--dp)*360)] -z-20 hidden h-[calc(var(--dp)*300)] w-[calc(var(--dp)*1000_+_(100%_-_var(--dp)*1440)/2)] lg:flex"
+        className="pointer-events-none absolute left-0 top-[calc(var(--dp)*360)] -z-20 hidden h-[calc(var(--dp)*300)] w-[calc(var(--dp)*1000_+_(100%_-_var(--dp)*1440)/2)]"
       >
         <div className="flex-1" style={{ background: 'linear-gradient(to bottom, transparent calc(var(--dp) * 20), #137856 calc(var(--dp) * 20))' }} />
         <svg focusable="false" viewBox={DNA_GREEN_STRIP.viewBox} preserveAspectRatio="none" className="block h-full w-[calc(var(--dp)*1000)] shrink-0">

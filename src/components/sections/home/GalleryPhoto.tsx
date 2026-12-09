@@ -6,7 +6,7 @@ import type { GalleryImage } from '@/types/homepage';
 import { FRAMES, slotBox, slotBoxCompact, windowInset, type GallerySlot } from './gallery-artwork';
 
 /**
- * One printed photograph in a torn cream frame.
+ * One printed photograph in a torn cream frame (or a finished framed print, see `GalleryImage.framed`).
  *
  * Wrappers (outermost first), so CSS and GSAP never fight over a transform:
  *  - `li[data-gp-slot]`: static placement and stacking order: artboard box on
@@ -46,16 +46,31 @@ export function GalleryPhoto({ image, slot, index }: { image: GalleryImage; slot
         'group-has-[:focus-visible]/gp:drop-shadow-[0_16px_14px_rgba(8,28,20,0.45)]',
       )}
     >
-      <div className="absolute overflow-hidden bg-[#fceac8]" style={win}>
+      {image.framed ? (
+        // Finished print (frame included): centred on the slot at its own size, so the torn edge sits where the design has it.
         <Image
           src={image.imageUrl}
           alt={image.alt}
-          fill
+          width={image.framed.width}
+          height={image.framed.height}
           sizes="(min-width: 1024px) 16vw, (min-width: 640px) 32vw, 48vw"
-          className="object-cover transition-transform duration-700 ease-(--ease-out-expo) motion-safe:group-hover/gp:scale-[1.07] motion-safe:group-has-[:focus-visible]/gp:scale-[1.07]"
+          className="absolute left-1/2 top-1/2 h-auto max-w-none -translate-x-1/2 -translate-y-1/2"
+          style={{ width: `${(image.framed.width / (slot.box[2] - slot.box[0])) * 100}%` }}
         />
-      </div>
-      <Image src={frame.src} alt="" width={frame.width} height={frame.height} sizes="(min-width: 1024px) 16vw, 48vw" className="pointer-events-none absolute inset-0 size-full" />
+      ) : (
+        <>
+        <div className="absolute overflow-hidden bg-[#fceac8]" style={win}>
+          <Image
+            src={image.imageUrl}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 16vw, (min-width: 640px) 32vw, 48vw"
+            className="object-cover transition-transform duration-700 ease-(--ease-out-expo) motion-safe:group-hover/gp:scale-[1.07] motion-safe:group-has-[:focus-visible]/gp:scale-[1.07]"
+          />
+        </div>
+        <Image src={frame.src} alt="" width={frame.width} height={frame.height} sizes="(min-width: 1024px) 16vw, 48vw" className="pointer-events-none absolute inset-0 size-full" />
+        </>
+      )}
     </div>
   );
 

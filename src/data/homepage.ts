@@ -89,7 +89,7 @@ export const homepageContent: HomepageContent = {
     artwork: {
       greenShape: { src: '/images/home/heartbeat/torn-green.webp', alt: '', width: 317, height: 788 },
       yellowShape: { src: '/images/home/heartbeat/yellow-blob.webp', alt: '', width: 448, height: 927 },
-      starburst: { src: '/images/home/heartbeat/starburst.svg', alt: '', width: 87, height: 87 },
+      starburst: { src: '/images/home/heartbeat/starburst.webp', alt: '', width: 87, height: 87 },
       mascot: {
         src: '/images/home/heartbeat/mascot-walking.webp',
         alt: '',
@@ -193,7 +193,7 @@ export const homepageContent: HomepageContent = {
       },
     },
     ctaLabel: 'Learn More',
-    ctaUrl: '/programmes/pgdam',
+    ctaUrl: '/pgda/2026-2027',
   },
   industryGrowth: {
     sectionId: 'grow-with-the-industry',
@@ -226,19 +226,19 @@ export const homepageContent: HomepageContent = {
       {
         id: 'pgdam',
         title: 'PGDAM',
-        imageUrl: '/images/home/industry/club-room.webp',
+        imageUrl: '/images/home/industry/inspire.png',
         imageAlt: 'Sepia photograph of the Advertising Club Madras club room, PGDAM',
       },
       {
         id: 'elevate',
         title: 'Elevate',
-        imageUrl: '/images/home/industry/club-room.webp',
+        imageUrl: '/images/home/industry/educate.png',
         imageAlt: 'Sepia photograph of the Advertising Club Madras club room, Elevate',
       },
       {
         id: 'admates',
         title: 'Admates',
-        imageUrl: '/images/home/industry/club-room.webp',
+        imageUrl: '/images/home/industry/engage.png',
         imageAlt: 'Sepia photograph of the Advertising Club Madras club room, Admates',
       },
     ],
@@ -319,20 +319,20 @@ export const homepageContent: HomepageContent = {
     ],
     highlightedWord: 'GALLERY',
     description: 'Explore photographs and memorable moments from AdClub Madras events, industry gatherings, workshops, and advertising award celebrations.',
-    // Sample photographs from the approved design, for layout review only.
+    // Framed sepia prints exported from the approved design (gallery-1…11), in collage-slot order.
     // Replace with published gallery photos (and their album links) from the CMS before launch.
     images: [
-      { id: 'sample-gallery-1', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room archive', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-2', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, wide view', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-3', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, members’ table', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-4', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, reading corner', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-5', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, poster wall', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-6', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, lamp-lit desk', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-7', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, after hours', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-8', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, entrance', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-9', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, trophy shelf', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-10', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, bookshelves', albumId: 'sample-club-room' },
-      { id: 'sample-gallery-11', imageUrl: '/images/home/gallery/sample-clubroom.webp', alt: 'Sepia photograph of the Advertising Club Madras club room, established 1956', title: 'Club room, window seat', albumId: 'sample-club-room' },
+      { id: 'gallery-3', imageUrl: '/images/home/gallery/gallery-3.png', alt: 'Three people holding certificates beside an Advertising Club Madras standee', title: 'Certificate presentation', framed: { width: 219, height: 235 } },
+      { id: 'gallery-4', imageUrl: '/images/home/gallery/gallery-4.png', alt: 'Members playing football on an indoor turf', title: 'Club football', framed: { width: 214, height: 153 } },
+      { id: 'gallery-6', imageUrl: '/images/home/gallery/gallery-6.png', alt: 'Football team posing together on the turf', title: 'Football team', framed: { width: 214, height: 153 } },
+      { id: 'gallery-5', imageUrl: '/images/home/gallery/gallery-5.png', alt: 'A long snooker table under hanging lamps in the club room', title: 'Club room snooker table', framed: { width: 87, height: 150 } },
+      { id: 'gallery-1', imageUrl: '/images/home/gallery/gallery-1.png', alt: 'A speaker addressing the audience at a microphone', title: 'Speaker at the podium', framed: { width: 181, height: 83 } },
+      { id: 'gallery-2', imageUrl: '/images/home/gallery/gallery-2.png', alt: 'Members seated at desks during a talk', title: 'Talk in session', framed: { width: 115, height: 81 } },
+      { id: 'gallery-7', imageUrl: '/images/home/gallery/gallery-7.png', alt: 'Players gathered on the turf between matches', title: 'Match break', framed: { width: 115, height: 81 } },
+      { id: 'gallery-10', imageUrl: '/images/home/gallery/gallery-10.png', alt: 'Guests chatting at a club event', title: 'Evening with members', framed: { width: 87, height: 150 } },
+      { id: 'gallery-11', imageUrl: '/images/home/gallery/gallery-11.png', alt: 'A member at a desk with equipment during a session', title: 'Workshop session', framed: { width: 123, height: 101 } },
+      { id: 'gallery-9', imageUrl: '/images/home/gallery/gallery-9.png', alt: 'A group of members posing on the turf', title: 'Members’ group photo', framed: { width: 131, height: 75 } },
+      { id: 'gallery-8', imageUrl: '/images/home/gallery/gallery-8.png', alt: 'MADDYS awards display at the venue', title: 'MADDYS display', framed: { width: 67, height: 73 } },
     ],
     ctaLabel: 'View All',
     ctaUrl: '/gallery',

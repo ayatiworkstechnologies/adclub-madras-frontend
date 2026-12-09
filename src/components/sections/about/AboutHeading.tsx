@@ -19,6 +19,7 @@ export function AboutHeading({
   shape,
   stackBelow = 'lg',
   className,
+  outlineClassName,
 }: {
   as?: 'h1' | 'h2';
   id: string;
@@ -29,6 +30,8 @@ export function AboutHeading({
   /** Breakpoint below which the hollow word drops onto its own line. */
   stackBelow?: 'md' | 'lg';
   className?: string;
+  /** Extra classes for the hollow word (use `!` to override its default spacing). */
+  outlineClassName?: string;
 }) {
   return (
     <Tag
@@ -53,6 +56,7 @@ export function AboutHeading({
                     stackBelow === 'lg'
                       ? 'max-lg:mt-[0.12em] max-lg:block max-lg:w-fit'
                       : 'max-md:mt-[0.12em] max-md:block max-md:w-fit md:-mt-[0.21em] md:ml-[-0.08em]',
+                    outlineClassName,
                   )}
                 />
               ) : (

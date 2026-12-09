@@ -1,7 +1,7 @@
 'use client';
 
 import type { RefObject } from 'react';
-import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
+import { EASE, MEDIA, ScrollTrigger, gsap, useGSAP } from '@/components/animations/gsap';
 
 /**
  * "A Remarkable Journey" scroll reveals (play once on entry). The milestone
@@ -11,7 +11,8 @@ import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
  *     wiped up on its own and its yellow block swings in; the intro fades up.
  *  2. Torn yellow paper slides in from the page edge.
  *  3. "GROWN" then "STRONGER." rise out of their line masks; the ink swash
- *     inside "GRO" is brushed in left to right afterwards.
+ *     inside "GRO" starts as a short stroke and fills in step with the
+ *     milestones as the timeline is scrolled (the club "grows stronger").
  *
  * Reduced motion: nothing is hidden or moved.
  */
@@ -31,7 +32,6 @@ export function useJourneyAnimation(scope: RefObject<HTMLElement | null>) {
         const torn = q('[data-journey-torn]');
         const words = q('[data-journey-word]');
         const paint = q('[data-journey-paint]');
-        const statement = q('[data-journey-statement]')[0];
 
         gsap.set(rises, { y: 0, yPercent: 100, autoAlpha: 1 });
         gsap.set(word, { clipPath: 'inset(100% -10% -25% -10%)', yPercent: 30 });
@@ -44,7 +44,7 @@ export function useJourneyAnimation(scope: RefObject<HTMLElement | null>) {
 
         // rises[0] = "A", rises[1] = "JOURNEY"
         gsap
-          .timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: root, start: 'top 75%', once: true } })
+          .timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: root, start: 'top 75%', toggleActions: 'play none none none' } })
           .to(torn, { xPercent: 0, duration: 1.1, ease: EASE.outSoft }, 0)
           .to(rises[0] ?? [], { yPercent: 0, duration: 0.7 }, 0)
           .to(word, { clipPath: 'inset(-25% -10% -25% -10%)', yPercent: 0, duration: 0.7 }, 0.1)
@@ -52,10 +52,39 @@ export function useJourneyAnimation(scope: RefObject<HTMLElement | null>) {
           .to(rises.slice(1), { yPercent: 0, duration: 0.7 }, 0.2)
           .to(intro, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.45);
 
+        // GROWN / STRONGER rise in; the ink starts as a short brush stroke inside "GRO".
+        // Triggered from the section (not the statement): the statement sits inside the sticky
+        // section, where its own scroll position is unreliable.
+        let introDone = false;
+        let progress = 0;
+        const grow = gsap.quickTo(paint, 'scaleX', { duration: 0.5, ease: 'power2.out' });
         gsap
-          .timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: statement, start: 'top 85%', once: true } })
-          .to(words, { yPercent: 0, duration: 0.9, stagger: 0.15 }, 0)
-          .to(paint, { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 0.7);
+          .timeline({
+            defaults: { ease: 'power3.out' },
+            scrollTrigger: { trigger: root, start: 'top 55%', toggleActions: 'play none none none' },
+            onComplete: () => {
+              introDone = true;
+              grow(Math.max(0.18, progress));
+            },
+          })
+          .to(words, { yPercent: 0, duration: 0.9, stagger: 0.15 }, 0.2)
+          .to(paint, { scaleX: 0.18, duration: 0.6, ease: 'power2.inOut' }, 0.9);
+
+        // Then it keeps "growing" with the timeline: the ink fills further with every milestone
+        // scrolled through (the club grows stronger).
+        const track = root.parentElement;
+        const st = track
+          ? ScrollTrigger.create({
+              trigger: track,
+              start: 'top top',
+              end: 'bottom bottom',
+              onUpdate: (self) => {
+                progress = self.progress;
+                if (introDone) grow(Math.max(0.18, progress));
+              },
+            })
+          : null;
+        return () => st?.kill();
       });
 
       mm.add(MEDIA.reduce, () => {

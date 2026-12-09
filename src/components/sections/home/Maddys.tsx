@@ -1,13 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import { useRef, type RefObject } from 'react';
 import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
 import { MaddysPencilAnimation } from '@/components/animations/MaddysPencilAnimation';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import { ArrowCta } from '@/components/ui/ArrowCta';
 import type { ImageAsset, MaddysContent } from '@/types/homepage';
-import { CREATIVITY_HIGHLIGHT } from './story-artwork';
+import { CREATIVITY_HIGHLIGHT, STORY_BAND_PATH } from './story-artwork';
 import { StoryHeading } from './StoryHeading';
 import { LINE_MASK } from './useAdvertisingDnaAnimation';
 
@@ -20,7 +19,8 @@ const CREATIVITY_SHAPE: HighlightShape = { ...CREATIVITY_HIGHLIGHT, right: -0.16
  * (<MaddysPencilAnimation />). The green band behind the headline is shared
  * with Advertising DNA and painted beneath both sections.
  */
-export function Maddys({ content, greenBand }: { content: MaddysContent; greenBand: ImageAsset }) {
+/** `greenBand` (the old raster) is still passed by AdvertisingStory but the band is now drawn as a vector. */
+export function Maddys({ content }: { content: MaddysContent; greenBand?: ImageAsset }) {
   const ref = useRef<HTMLElement>(null);
   useMaddysCopyAnimation(ref);
 
@@ -32,14 +32,25 @@ export function Maddys({ content, greenBand }: { content: MaddysContent; greenBa
         data-story-band
         className="pointer-events-none absolute left-0 top-[-27.2vw] -z-20 aspect-[2880/1599] w-[166vw] sm:top-[-11.5vw] sm:w-full lg:top-[calc(var(--dp)*-408.9)] lg:aspect-auto lg:h-[calc(var(--dp)*799.5)]"
       >
-        <Image
-          src={greenBand.src}
-          alt=""
-          width={greenBand.width}
-          height={greenBand.height}
-          sizes="100vw"
-          className="size-full object-fill"
-        />
+        {/* Vector band (same box as the old raster, so every breakpoint keeps its placement), shaped to the approved reference. */}
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="none" className="block size-full overflow-visible">
+          <defs>
+            <filter id="story-band-texture" x="-2%" y="-6%" width="104%" height="112%" colorInterpolationFilters="sRGB">
+              {/* Torn paper edge */}
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={3} seed={4} result="warp" />
+              <feDisplacementMap in="SourceGraphic" in2="warp" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape" />
+              {/* Fine paper grain, kept inside the shape */}
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={8} result="grain" />
+              <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 -0.03" result="specks" />
+              <feComposite in="specks" in2="shape" operator="in" result="specksIn" />
+              <feMerge>
+                <feMergeNode in="shape" />
+                <feMergeNode in="specksIn" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d={STORY_BAND_PATH} fill="#137856" filter="url(#story-band-texture)" />
+        </svg>
       </div>
 
       <div className="container-frame relative lg:h-full lg:px-0">

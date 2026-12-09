@@ -389,6 +389,12 @@ export interface GalleryImage {
   albumId?: string;
   /** Album or photo page; omitted -> the photo is not a link. */
   href?: string;
+  /**
+   * Set when `imageUrl` is a finished print that already includes its torn
+   * frame (the design's gallery-1…11 exports). Its pixel size at 1440 places it
+   * over the collage slot; the separate frame and photo window are skipped.
+   */
+  framed?: { width: number; height: number };
 }
 
 export interface GallerySection {

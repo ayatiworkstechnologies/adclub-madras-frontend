@@ -167,13 +167,13 @@ export function Footer() {
         {/* ---------------- Torn green strip ---------------- */}
         <div className="relative mt-14 pb-7 pt-14 lg:absolute lg:inset-x-0 lg:top-[calc(var(--dp)*405.2)] lg:mt-0 lg:h-[calc(var(--dp)*111.8)] lg:p-0">
           <Image src="/images/footer/green-strip.webp" alt="" fill sizes="100vw" className="pointer-events-none -z-10 object-cover object-top" />
-          <div className="container-frame flex flex-col items-center gap-4 text-center font-display text-base font-medium leading-none md:flex-row md:flex-wrap md:justify-between md:text-left lg:static lg:block lg:p-0 lg:text-[max(14px,calc(var(--dp)*18))]">
+          <div className="container-frame flex flex-col items-center gap-4 text-center font-display text-base font-medium leading-none text-white md:flex-row md:flex-wrap md:justify-between md:text-left lg:static lg:block lg:p-0 lg:text-[max(14px,calc(var(--dp)*18))]">
             <p className={cn('uppercase', PLACED)} style={place(48, 48.3)}>
               {SITE.name} &copy; {SITE.year}
             </p>
             <ul className={cn('flex flex-col items-center gap-2 sm:flex-row sm:gap-0', PLACED)} style={place(417, 46)}>
               {LEGAL.map((l, i) => (
-                <li key={l.href} className={cn('flex h-[1.5em] items-center', i > 0 && 'sm:border-l sm:border-ink sm:pl-[max(0.9rem,calc(var(--dp)*24))]', i < LEGAL.length - 1 && 'sm:pr-[max(0.9rem,calc(var(--dp)*25))]')}>
+                <li key={l.href} className={cn('flex h-[1.5em] items-center', i > 0 && 'sm:border-l sm:border-white/70 sm:pl-[max(0.9rem,calc(var(--dp)*24))]', i < LEGAL.length - 1 && 'sm:pr-[max(0.9rem,calc(var(--dp)*25))]')}>
                   <Link href={l.href} className={cn(LINK, 'hover:text-yellow focus-visible:text-yellow')}>
                     {l.label}
                   </Link>

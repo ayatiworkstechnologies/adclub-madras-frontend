@@ -206,6 +206,7 @@ const homepageSchema = z.object({
         title: z.string(),
         albumId: z.string().optional(),
         href: z.string().min(1).optional(),
+        framed: z.object({ width: z.number().positive(), height: z.number().positive() }).optional(),
       }),
     ),
     ctaLabel: z.string().min(1),

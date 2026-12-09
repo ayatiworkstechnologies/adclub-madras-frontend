@@ -73,21 +73,22 @@ export function EventPaperFloatAnimation({ events, label, pushpin, className }: 
           <Image src={fragment.src} alt="" width={fragment.w} height={fragment.h} sizes="52px" className="block h-auto w-full" />
         </div>
       ))}
-      <svg
-        aria-hidden
-        focusable="false"
-        viewBox={`0 0 1440 ${EVENTS_SECTION_HEIGHT}`}
-        className="pointer-events-none absolute left-1/2 top-0 hidden h-[calc(var(--dp)*578)] w-[calc(var(--dp)*1440)] -translate-x-1/2 overflow-visible lg:block"
-      >
-        {EVENT_DOTS.map((dot) => (
-          <ellipse key={`${dot.cx}-${dot.cy}`} cx={dot.cx} cy={dot.cy} rx={dot.rx} ry={dot.ry} fill={dot.fill} />
-        ))}
-      </svg>
       <ul aria-label="Featured upcoming events" className="relative grid grid-cols-1 items-start gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 lg:static lg:block">
         {featured.map((event, index) => (
           <EventPaper key={event.id} event={event} slot={PAPER_SLOTS[index]} label={label} pushpin={pushpin} />
         ))}
       </ul>
+      {/* Dots paint over the tickets, as in the design (some sit on the green and yellow papers). */}
+      <svg
+        aria-hidden
+        focusable="false"
+        viewBox={`0 0 1440 ${EVENTS_SECTION_HEIGHT}`}
+        className="pointer-events-none absolute left-1/2 top-0 z-10 hidden h-[calc(var(--dp)*578)] w-[calc(var(--dp)*1440)] -translate-x-1/2 overflow-visible lg:block"
+      >
+        {EVENT_DOTS.map((dot) => (
+          <ellipse key={`${dot.cx}-${dot.cy}`} cx={dot.cx} cy={dot.cy} rx={dot.rx} ry={dot.ry} fill={dot.fill} />
+        ))}
+      </svg>
     </div>
   );
 }
