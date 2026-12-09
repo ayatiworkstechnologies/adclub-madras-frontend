@@ -210,7 +210,7 @@ function Curriculum() {
         <div data-pg-reveal="wipe-left" data-anim-hide className="absolute left-0 top-0 h-full w-[218%]">
           <Image src="/images/pgda/ellipse.png" alt="" fill sizes="(min-width: 1024px) 70vw, 100vw" className="object-fill" />
         </div>
-        <p data-pg-reveal="up" data-anim-hide className="absolute left-[24%] top-[38%] w-[62%] font-hand text-[1.2rem] font-medium leading-[1.25] text-ivory lg:text-[calc(var(--dp)*21)]">{c.note}</p>
+        <p className="absolute left-[24%] top-[38%] w-[62%] font-hand text-[1.2rem] font-medium leading-[1.25] text-ivory lg:text-[calc(var(--dp)*21)]">{c.note}</p>
       </div>
       <div className="about-frame mt-8 lg:absolute lg:left-[clamp(20px,5.556vw,80px)] lg:top-[calc(var(--dp)*62)] lg:mt-0 lg:w-[calc(var(--dp)*820)] lg:p-0">
         <PgdaHeading id="pgda-curriculum-title" text={c.heading} lines={c.lines} />

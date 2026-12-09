@@ -259,6 +259,6 @@ export const executiveCommittee: ExecutiveCommitteeSection = {
   heading: 'Executive Committee',
   highlightedWord: 'COMMITTEE',
   subheading: 'Executive Committee Members.',
-  defaultYearId: '2024-2025',
+  defaultYearId: '2025-2026',
   years: YEARS,
 };

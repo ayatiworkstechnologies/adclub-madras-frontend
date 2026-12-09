@@ -15,7 +15,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Programmes', href: '/programmes' },
+  { label: 'Programmes', href: PGDA_URL },
   { label: 'Events', href: '/events' },
   { label: 'MADDYs', href: '/maddys' },
   { label: 'Membership', href: '/membership' },

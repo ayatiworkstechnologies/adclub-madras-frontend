@@ -60,7 +60,7 @@ export const aboutContent: AboutPageContent = {
       phones: [
         { label: '8248717152', dial: '8248717152' },
         // Chennai landline; the 044 STD code matches the site-wide contact details.
-        { label: '42694778', dial: '04442694778' },
+        { label: '044 42694778', dial: '04442694778' },
       ],
     },
   },
@@ -259,7 +259,7 @@ export const aboutContent: AboutPageContent = {
         description:
           'It all started in 1956, when a group of passionate visionaries came together to create a space for advertising professionals in Madras. What began as a small initiative quickly grew into a vibrant hub for creativity, ideas, and collaboration.',
       },
-      { id: 'moment-1970', label: '1970', outline: '19', solid: '70',caption:'Building Momentum', description: 'Through the 1970s, Ad Club Madras became the go-to platform for seminars, conferences, and spirited discussions. We weren’t just following the industry, we were shaping it, setting benchmarks for how advertising could evolve in Chennai and beyond.' },
+      { id: 'moment-1970', label: '1970s', outline: '19', solid: '70',caption:'Building Momentum', description: 'Through the 1970s, Ad Club Madras became the go-to platform for seminars, conferences, and spirited discussions. We weren’t just following the industry, we were shaping it, setting benchmarks for how advertising could evolve in Chennai and beyond.' },
       {
         id: 'moment-1977',
         label: '1977',
@@ -269,8 +269,8 @@ export const aboutContent: AboutPageContent = {
         description:
           'A defining moment came in 1977 with the launch of the MADDYs Awards. From that year onward, excellence in advertising had a stage in Chennai. Agencies, clients, and brand custodians found recognition here, and the MADDYs became the ultimate celebration of creativity.',
       },
-      { id: 'moment-1980', label: '1980', outline: '19', solid: '80', caption:'Expanding Horizons', description: 'The following decades saw us grow into more than just an awards body. We hosted events that sparked fresh thinking, built bridges between professionals, and brought members together through sports, cricket matches, bowling nights, and badminton rallies.' },
-      { id: 'moment-2000', label: '2000', outline: '20', solid: '00', caption:'A Modern Pulse', description: 'As advertising shifted into digital, Ad Club Madras kept pace. We embraced new formats, new voices, and new ideas, ensuring Chennai’s advertising story stayed relevant and future-ready.' },
+      { id: 'moment-1980', label: '1980s-1990s', outline: '19', solid: '80', caption:'Expanding Horizons', description: 'The following decades saw us grow into more than just an awards body. We hosted events that sparked fresh thinking, built bridges between professionals, and brought members together through sports, cricket matches, bowling nights, and badminton rallies.' },
+      { id: 'moment-2000', label: '2000s', outline: '20', solid: '00', caption:'A Modern Pulse', description: 'As advertising shifted into digital, Ad Club Madras kept pace. We embraced new formats, new voices, and new ideas, ensuring Chennai’s advertising story stayed relevant and future-ready.' },
       { id: 'moment-Today', label: '65 YR', outline: '65', solid: 'YR', caption:'Heritage Meets Innovation', description: 'With over 65 years behind us, Ad Club Madras continues to be a living legendary story, blending heritage with innovation, tradition with disruption, and Chennai’s unique spirit with global ambition.' },
     ],
   },

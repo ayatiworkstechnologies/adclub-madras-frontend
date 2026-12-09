@@ -144,7 +144,7 @@ export function LegendaryJourney({ content }: { content: LegendaryJourneySection
           style={{ left: `calc(50% + ${dp(471)})`, top: dp(-42.4), width: dp(67.9), height: 'auto' }}
         />
 
-        <button type="button" onClick={() => goTo(index - 1)} aria-label="Previous year" className="absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border-[0.6px] border-ivory text-ivory transition-colors hover:bg-ivory hover:text-green max-lg:left-3 sm:size-11 lg:left-[calc(50%-var(--dp)*428.3)] lg:mt-[calc(var(--dp)*-3.8)]">
+        <button type="button" onClick={() => goTo(index - 1)} aria-label="Previous year" className="absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-ink text-yellow transition-colors hover:bg-yellow hover:text-ink max-lg:left-3 sm:size-11 lg:left-[calc(50%-var(--dp)*428.3)] lg:mt-[calc(var(--dp)*-3.8)]">
           <ArrowLeft size={27} strokeWidth={2} absoluteStrokeWidth />
         </button>
         <button type="button" onClick={() => goTo(index + 1)} aria-label="Next year" className="absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-ink text-yellow transition-colors hover:bg-yellow hover:text-ink max-lg:right-3 sm:size-11 lg:left-[calc(50%+var(--dp)*383.6)] lg:mt-[calc(var(--dp)*-3.8)]">

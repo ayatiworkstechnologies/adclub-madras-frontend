@@ -38,8 +38,6 @@ export function useJourneyAnimation(scope: RefObject<HTMLElement | null>) {
         gsap.set(block, { rotate: -14, scale: 0.5, autoAlpha: 0, transformOrigin: '50% 60%' });
         gsap.set(intro, { y: 15, autoAlpha: 0 });
         gsap.set(torn, { xPercent: -70, autoAlpha: 1 });
-        gsap.set(words, { yPercent: 105 });
-        gsap.set(paint, { scaleX: 0, transformOrigin: '0% 50%' });
         root.classList.add('is-anim-ready');
 
         // rises[0] = "A", rises[1] = "JOURNEY"
@@ -52,39 +50,45 @@ export function useJourneyAnimation(scope: RefObject<HTMLElement | null>) {
           .to(rises.slice(1), { yPercent: 0, duration: 0.7 }, 0.2)
           .to(intro, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.45);
 
-        // GROWN / STRONGER rise in; the ink starts as a short brush stroke inside "GRO".
-        // Triggered from the section (not the statement): the statement sits inside the sticky
-        // section, where its own scroll position is unreliable.
-        let introDone = false;
-        let progress = 0;
-        const grow = gsap.quickTo(paint, 'scaleX', { duration: 0.5, ease: 'power2.out' });
-        gsap
-          .timeline({
-            defaults: { ease: 'power3.out' },
-            scrollTrigger: { trigger: root, start: 'top 55%', toggleActions: 'play none none none' },
-            onComplete: () => {
-              introDone = true;
-              grow(Math.max(0.18, progress));
-            },
-          })
-          .to(words, { yPercent: 0, duration: 0.9, stagger: 0.15 }, 0.2)
-          .to(paint, { scaleX: 0.18, duration: 0.6, ease: 'power2.inOut' }, 0.9);
-
-        // Then it keeps "growing" with the timeline: the ink fills further with every milestone
-        // scrolled through (the club grows stronger).
-        const track = root.parentElement;
-        const st = track
-          ? ScrollTrigger.create({
-              trigger: track,
-              start: 'top top',
-              end: 'bottom bottom',
-              onUpdate: (self) => {
-                progress = self.progress;
-                if (introDone) grow(Math.max(0.18, progress));
+        // The scroll-linked statement belongs to the pinned desktop layout.
+        // On mobile it remains visible rather than relying on a trigger that can be skipped.
+        mm.add(MEDIA.desktop, () => {
+          gsap.set(words, { yPercent: 105 });
+          gsap.set(paint, { scaleX: 0, transformOrigin: '0% 50%' });
+          let introDone = false;
+          let progress = 0;
+          const grow = gsap.quickTo(paint, 'scaleX', { duration: 0.5, ease: 'power2.out' });
+          const statement = gsap
+            .timeline({
+              defaults: { ease: 'power3.out' },
+              scrollTrigger: { trigger: root, start: 'top 75%', toggleActions: 'play none none none' },
+              onComplete: () => {
+                introDone = true;
+                grow(Math.max(0.18, progress));
               },
             })
-          : null;
-        return () => st?.kill();
+            .to(words, { yPercent: 0, duration: 0.9, stagger: 0.15 }, 0.2)
+            .to(paint, { scaleX: 0.18, duration: 0.6, ease: 'power2.inOut' }, 0.9);
+
+          // Then it keeps "growing" with the desktop timeline.
+          const track = root.parentElement;
+          const st = track
+            ? ScrollTrigger.create({
+                trigger: track,
+                start: 'top top',
+                end: 'bottom bottom',
+                onUpdate: (self) => {
+                  progress = self.progress;
+                  if (introDone) grow(Math.max(0.18, progress));
+                },
+              })
+            : null;
+          return () => {
+            statement.scrollTrigger?.kill();
+            statement.kill();
+            st?.kill();
+          };
+        });
       });
 
       mm.add(MEDIA.reduce, () => {
