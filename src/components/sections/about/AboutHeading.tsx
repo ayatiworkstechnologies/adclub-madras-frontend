@@ -27,8 +27,8 @@ export function AboutHeading({
   text: string;
   lines: HeadingLine[];
   shape: HighlightShape;
-  /** Breakpoint below which the hollow word drops onto its own line. */
-  stackBelow?: 'md' | 'lg';
+  /** Breakpoint below which the hollow word drops onto its own line (`none`: it never does). */
+  stackBelow?: 'md' | 'lg' | 'none';
   className?: string;
   /** Extra classes for the hollow word (use `!` to override its default spacing). */
   outlineClassName?: string;
@@ -55,7 +55,9 @@ export function AboutHeading({
                     'font-display font-extrabold lg:-mt-[0.21em] lg:ml-[-0.08em] [&_[data-outline-word]]:tracking-normal max-lg:[&_[data-outline-word]]:[-webkit-text-stroke-width:2.2px]',
                     stackBelow === 'lg'
                       ? 'max-lg:mt-[0.12em] max-lg:block max-lg:w-fit'
-                      : 'max-md:mt-[0.12em] max-md:block max-md:w-fit md:-mt-[0.21em] md:ml-[-0.08em]',
+                      : stackBelow === 'md'
+                        ? 'max-md:mt-[0.12em] max-md:block max-md:w-fit md:-mt-[0.21em] md:ml-[-0.08em]'
+                        : '-mt-[0.21em] ml-[-0.08em]',
                     outlineClassName,
                   )}
                 />

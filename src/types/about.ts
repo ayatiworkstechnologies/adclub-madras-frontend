@@ -18,6 +18,8 @@ export interface PageBannerContent {
   breadcrumbs: { label: string; href?: string }[];
   /** Full-bleed artwork, 1440 × 600, paper included. Decorative. */
   image: ImageAsset;
+  /** Optional portrait artwork shown below 768px instead of cropping `image`. */
+  mobileImage?: ImageAsset;
 }
 
 /** One button in the About Us section navigation. `sectionId` is the anchor on this page. */

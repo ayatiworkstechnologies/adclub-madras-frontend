@@ -26,7 +26,7 @@ export const pgdamContent = {
       'A contemporary, industry-immersed programme built for the next generation of creative directors, brand strategists and media leaders — taught by the people running Chennai’s agencies right now.',
     primaryCta: { label: 'Reserve Your Seat', href: '#admissions' },
     secondaryCta: { label: 'See The Curriculum', href: '#curriculum' },
-    portrait: { src: '/images/pgda/ogilvy-card.png', alt: 'David Ogilvy', width: 346, height: 343 },
+    portrait: { src: '/images/pgda/torn-1.png', alt: 'David Ogilvy', width: 346, height: 343 },
   },
 
   stats: [
@@ -45,10 +45,10 @@ export const pgdamContent = {
     ],
     note: ['- Three Decades', 'of Creative Leadership'],
     features: [
-      { icon: '/images/pgda/icon-legacy.png', title: '70-year legacy', text: 'Established 1956, the pulse of South Indian communication.' },
-      { icon: '/images/pgda/icon-guild.png', title: 'Industry guild credential', text: 'Recognised across top agency networks.' },
-      { icon: '/images/pgda/icon-agency.png', title: 'Live agency interaction', text: 'Direct feedback from Creative Directors, Copy Chiefs & Planners.' },
-      { icon: '/images/pgda/icon-placement.png', title: 'Career placement cell', text: 'Job notifications, portfolio reviews, alumni referrals.' },
+      { icon: '/images/pgda/1.png', title: '70-year legacy', text: 'Established 1956, the pulse of South Indian communication.' },
+      { icon: '/images/pgda/2.png', title: 'Industry guild credential', text: 'Recognised across top agency networks.' },
+      { icon: '/images/pgda/3.png', title: 'Live agency interaction', text: 'Direct feedback from Creative Directors, Copy Chiefs & Planners.' },
+      { icon: '/images/pgda/4.png', title: 'Career placement cell', text: 'Job notifications, portfolio reviews, alumni referrals.' },
     ],
   },
 
@@ -56,7 +56,7 @@ export const pgdamContent = {
     heading: 'Learn with the industry — not behind it.',
     lines: [[{ text: 'LEARN' }, { text: 'WITH', outline: true }], [{ text: 'THE INDUSTRY — NOT' }], [{ text: 'BEHIND IT.' }]] as Headline,
     body: 'Our 360-degree curriculum integrates creative strategy, content design, media planning, and technological disruption — the same brief-to-billboard journey a real campaign takes.',
-    image: { src: '/images/pgda/idea-bulb.png', alt: 'A glowing light bulb above crumpled paper ideas, a notepad and a pen', width: 428, height: 336 },
+    image: { src: '/images/pgda/bulb.png', alt: 'A glowing light bulb above crumpled paper ideas, a notepad and a pen', width: 428, height: 336 },
   },
 
   batch: {

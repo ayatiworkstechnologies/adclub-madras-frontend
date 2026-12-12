@@ -24,8 +24,6 @@ const CARD = '#1b1b1b';
 
 /* ---------------- Artwork paths (design px) ---------------- */
 const STARBURST = starburstPath(13, 50, 27);
-const LOGO_BLOB =
-  'M0 60C70 48 150 30 235 16C300 6 345 0 382 6C420 14 446 40 470 76C500 120 560 142 612 176C640 196 656 222 652 246C646 276 604 290 548 298C470 309 380 318 300 324C200 333 100 338 0 340Z';
 const BRUSH_BAND =
   'M0 70C220 40 470 10 720 6C930 2 1120 22 1260 70C1340 96 1400 130 1440 158L1440 300C1380 282 1290 262 1180 256C960 245 720 262 480 278C300 290 140 296 0 300Z';
 
@@ -70,7 +68,7 @@ function Hero() {
       {/* Green starburst + Ogilvy print */}
       <div aria-hidden className="relative mx-auto mt-10 aspect-[600/440] w-[min(100%,34rem)] lg:absolute lg:left-[calc(var(--dp)*685)] lg:top-[calc(var(--dp)*24)] lg:mt-0 lg:w-[calc(var(--dp)*690)]">
       
-        <div data-pg-reveal="drop" data-anim-hide className="absolute left-[42%] top-[6%] w-[53%] rotate-[-4.4deg] bg-white p-[1.2%] shadow-[0_22px_30px_-14px_rgba(23,23,23,0.45)]">
+        <div data-pg-reveal="drop" data-anim-hide className="absolute left-[42%] top-[6%] w-[53%] rotate-[-4.4deg]  p-[1.2%] ">
           <Image src={h.portrait.src} alt={h.portrait.alt} width={h.portrait.width} height={h.portrait.height} priority className="block h-auto w-full" />
         </div>
       </div>
@@ -101,14 +99,18 @@ function About() {
     <section id="about" aria-labelledby="pgda-about-title" className="relative scroll-mt-20 py-14 lg:h-[calc(var(--dp)*735)] lg:py-0">
       {/* Yellow torn sheet with the club mark (bleeds off the left edge) */}
       <div className="relative mb-6 h-[16rem] max-w-[40rem] sm:h-[20rem] lg:absolute lg:left-0 lg:top-[calc(var(--dp)*165)] lg:mb-0 lg:h-[calc(var(--dp)*340)] lg:w-[calc(var(--dp)*655)] lg:max-w-none">
-        <TornShape reveal="wipe" d={LOGO_BLOB} viewBox="0 0 655 340" fill="var(--yellow)" edge="lg" className="absolute inset-0 size-full" />
+        {/* The blob's rounded left end is pushed off-screen so the sheet bleeds off the page edge. */}
+        <div aria-hidden data-pg-reveal="wipe" data-anim-hide className="absolute -bottom-[10%] top-0 left-[-31%] w-[131%]">
+          <Image src="/images/pgda/vector.png" alt="" fill sizes="(min-width: 1024px) 60vw, 130vw" className="object-fill" />
+        </div>
         <Logo aria-hidden data-pg-reveal="pop" data-anim-hide className="absolute left-[14%] top-[20%] w-[76%] text-ink" />
       </div>
-      <p data-pg-reveal="up" data-anim-hide className="about-frame flex items-center gap-3 font-hand text-[1.7rem] font-medium leading-[0.95] lg:absolute lg:left-[calc(var(--dp)*95)] lg:top-[calc(var(--dp)*500)] lg:p-0 lg:text-[calc(var(--dp)*32)]">
-        <Image src="/images/about/legendary/mascot-sticker.png" alt="" width={240} height={266} className="w-14 shrink-0 lg:w-[calc(var(--dp)*58)]" />
-        <span>
-          {a.note[0]}
-          <span className="block pl-3">{a.note[1]}</span>
+      <p data-pg-reveal="up" data-anim-hide className="about-frame mt-2 flex items-center justify-center font-hand text-[1.5rem] font-medium leading-[1] sm:text-[1.7rem] lg:absolute lg:left-[calc(var(--dp)*160)] lg:top-[calc(var(--dp)*478)] lg:mt-0 lg:justify-start lg:p-0 lg:text-[calc(var(--dp)*36)]">
+        {/* Mascot "holds" the dash: no gap, spans both lines, second line tucks under its feet. */}
+        <Image src="/images/pgda/crown.png" alt="" width={67} height={86} className="relative z-10 h-auto w-[2.4rem] shrink-0 sm:w-[2.7rem] lg:w-[calc(var(--dp)*62)]" />
+        <span className="-ml-[0.15em]">
+          <span className="block pl-[0.4em]">{a.note[0]}</span>
+          <span className="block">{a.note[1]}</span>
         </span>
       </p>
 
@@ -120,7 +122,7 @@ function About() {
         <ul data-pg-reveal="stagger" data-anim-hide className="mt-7 grid gap-x-10 gap-y-6 border-t border-ink/20 pt-7 sm:grid-cols-2 lg:mt-[calc(var(--dp)*22)] lg:gap-x-[calc(var(--dp)*40)] lg:gap-y-[calc(var(--dp)*28)] lg:pt-[calc(var(--dp)*28)]">
           {a.features.map((f) => (
             <li key={f.title} className="flex gap-3.5">
-              <Image src={f.icon} alt="" width={40} height={40} className="size-10 shrink-0" />
+              <Image src={f.icon} alt="" width={40} height={40} className="size-10 shrink-0 bg-yellow" />
               <div>
                 <h3 className="font-display text-[1.0625rem] font-bold not-italic normal-case leading-tight text-ink">{f.title}</h3>
                 <p className="mt-1.5 font-display text-[0.9375rem] font-medium leading-snug text-[#444]">{f.text}</p>
