@@ -3,7 +3,8 @@
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { Pagination } from '@/components/ui/Pagination';
 import { cn } from '@/lib/utils/cn';
 import type { ClubEvent, EventFilter, EventsListSection } from '@/types/events';
 import { formatDate, formatTimeRange } from './event-format';
@@ -14,19 +15,6 @@ const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-
-/** Page numbers to show: first, last and the current page's neighbours, with `null` for each gap ("1 … 4 5 6 … 26"). */
-function pageWindow(current: number, count: number): (number | null)[] {
-  if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
-  const from = Math.max(2, Math.min(current - 1, count - 4));
-  const to = Math.min(count - 1, Math.max(current + 1, 5));
-  const pages: (number | null)[] = [1];
-  if (from > 2) pages.push(null);
-  for (let n = from; n <= to; n++) pages.push(n);
-  if (to < count - 1) pages.push(null);
-  pages.push(count);
-  return pages;
-}
 
 function applyFilter(events: ClubEvent[], filter: EventFilter) {
   if (filter === 'all') return events;
@@ -95,52 +83,7 @@ export function EventsList({ content }: { content: EventsListSection }) {
         )}
       </div>
 
-      {pageCount > 1 && (
-        <nav aria-label="Events pages" className="about-frame mt-10 flex items-center justify-center gap-5 lg:mt-[calc(var(--dp)*50)] lg:gap-[calc(var(--dp)*24)]">
-          <button
-            type="button"
-            aria-label="Previous page"
-            disabled={current === 1}
-            onClick={() => goTo(current - 1)}
-            className="grid size-11 place-items-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent lg:size-[max(40px,calc(var(--dp)*46))]"
-          >
-            <ArrowLeft aria-hidden size={18} strokeWidth={2} />
-          </button>
-          <ol className="flex items-center gap-2 lg:gap-[calc(var(--dp)*10)]">
-            {pageWindow(current, pageCount).map((n, i) =>
-              n === null ? (
-                <li key={`gap-${i}`} aria-hidden className="px-0.5 font-display text-[0.8rem] font-bold text-ink">
-                  …
-                </li>
-              ) : (
-              <li key={n}>
-                <button
-                  type="button"
-                  aria-label={`Page ${n}`}
-                  aria-current={n === current ? 'page' : undefined}
-                  onClick={() => goTo(n)}
-                  className={cn(
-                    'grid size-7 place-items-center border border-ink font-display text-[0.8rem] font-bold leading-none transition-colors lg:size-[max(26px,calc(var(--dp)*28))]',
-                    n === current ? 'bg-ink text-ivory' : 'text-ink hover:bg-yellow',
-                  )}
-                >
-                  {n}
-                </button>
-              </li>
-              ),
-            )}
-          </ol>
-          <button
-            type="button"
-            aria-label="Next page"
-            disabled={current === pageCount}
-            onClick={() => goTo(current + 1)}
-            className="grid size-11 place-items-center rounded-full bg-ink text-ivory transition-colors hover:bg-green disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-ink lg:size-[max(40px,calc(var(--dp)*46))]"
-          >
-            <ArrowRight aria-hidden size={18} strokeWidth={2} />
-          </button>
-        </nav>
-      )}
+      <Pagination label="Events pages" current={current} count={pageCount} onChange={goTo} />
     </section>
   );
 }

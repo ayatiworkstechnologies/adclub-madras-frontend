@@ -118,6 +118,6 @@ export interface EventDetailContent {
   posterFrame: ImageAsset;
   /** Mascot sticker lying in the bottom-right corner. */
   mascot: ImageAsset;
-  /** Shown in place of the poster when an event has none. */
-  posterFallback: ImageAsset;
+  /** Text shown in the frame when an event has no poster. */
+  noPosterLabel: string;
 }

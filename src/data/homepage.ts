@@ -24,7 +24,7 @@ export const headerContent: HeaderContent = {
     phones: SITE.phone,
     email: SITE.email,
   },
-  memberCta: { label: 'Member Login', href: '/login' },
+  memberCta: { label: 'Members Login', href: '/login' },
   menuTagline: 'Disrupt with distinction.',
 };
 

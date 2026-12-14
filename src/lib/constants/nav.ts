@@ -12,27 +12,25 @@ export const SITE = {
   year: 2026,
 };
 
+/** Main menu, in the live site's order (Home is the logo). */
 export const NAV = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'About Us', href: '/about' },
   { label: 'Programmes', href: PGDA_URL },
-  { label: 'Events', href: '/events' },
-  { label: 'MADDYs', href: '/maddys' },
-  { label: 'Membership', href: '/membership' },
+  { label: 'Become a Member', href: '/membership' },
+  { label: 'Ad ‘Clubbin’ Calendar', href: '/events' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Career', href: '/careers' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Press Release', href: '/press' },
+  { label: 'Headline', href: '/headline' },
 ];
 
-export const FOOTER_PROGRAMMES = [
-  { label: 'PGDAM', href: PGDA_URL },
-  { label: '#AdTalks', href: '/programmes/adtalks' },
-  { label: 'Sparks', href: '/programmes/sparks' },
-  { label: 'Workshops', href: '/programmes/workshops' },
-];
+/** Menu + footer "Programmes" links. Only pages that exist; add #AdTalks, Sparks, Workshops when they are built. */
+export const FOOTER_PROGRAMMES = [{ label: 'PGDAM', href: PGDA_URL }];
 
+/** Menu + footer "Events" links. Only pages that exist; add Event registration when it is built. */
 export const FOOTER_EVENTS = [
   { label: 'Event calendar', href: '/events' },
-  { label: 'Event registration', href: '/events/register' },
   { label: 'Gallery', href: '/gallery' },
 ];
 

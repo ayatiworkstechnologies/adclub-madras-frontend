@@ -142,7 +142,7 @@ export const eventDetailContent: EventDetailContent = {
   wave: { src: `${IMG}/detail-wave.png`, alt: '', width: 1440, height: 548 },
   posterFrame: { src: `${IMG}/poster-frame.png`, alt: '', width: 380, height: 470 },
   mascot: { src: `${IMG}/design.png`, alt: '', width: 200, height: 130 },
-  posterFallback: { src: `${IMG}/billboard.png`, alt: '', width: 420, height: 300 },
+  noPosterLabel: 'No Image Available',
 };
 
 /** Looks an event up by its detail-page slug. */

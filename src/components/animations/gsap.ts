@@ -3,6 +3,7 @@
 import { gsap } from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 
 /**
@@ -10,7 +11,7 @@ import { useGSAP } from '@gsap/react';
  * plugins are registered exactly once, on the client only.
  */
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, useGSAP);
+  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, SplitText, useGSAP);
   gsap.defaults({ ease: 'expo.out', duration: 1 });
   // Mobile URL-bar show/hide resizes the viewport; don't refresh triggers for it.
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -35,4 +36,4 @@ export const MEDIA = {
   finePointer: '(hover: hover) and (pointer: fine)',
 } as const;
 
-export { gsap, MotionPathPlugin, ScrollTrigger, useGSAP };
+export { gsap, MotionPathPlugin, ScrollTrigger, SplitText, useGSAP };

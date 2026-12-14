@@ -160,7 +160,7 @@ export function Footer() {
             <ArrowCta cta={{ label: 'Contact', href: '/contact' }} frame="offset" arrow={false} press />
           </div>
           <div className={PLACED} style={place(1217, 320)}>
-            <ArrowCta cta={{ label: 'Member Login', href: '/login' }} frame="offset" tone="ink" arrow={false} press />
+            <ArrowCta cta={{ label: 'Members Login', href: '/login' }} frame="offset" tone="ink" arrow={false} press />
           </div>
         </div>
 

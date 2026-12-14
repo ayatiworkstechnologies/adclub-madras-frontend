@@ -95,9 +95,9 @@ export function PresidentFilmstrip({ presidents }: { presidents: President[] }) 
       </div>
       {/* Controls: 44px buttons, 249 × 4 track, centred (artboard 494–946). */}
       <div className="about-frame mt-5 flex items-center sm:mt-8 justify-center gap-8 sm:gap-[57px] lg:mt-[calc(var(--dp)*69.6)]">
-        <button type="button" onClick={() => nudge(-1)} aria-label="Show previous president" className="grid size-10 shrink-0 place-items-center rounded-full border-[0.6px] border-ink text-ink transition-colors hover:bg-yellow sm:size-11"><ArrowLeft size={27} strokeWidth={2} absoluteStrokeWidth /></button>
+        <button type="button" onClick={() => nudge(-1)} aria-label="Show previous president" className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-ivory transition-colors hover:bg-green sm:size-11"><ArrowLeft size={27} strokeWidth={2} absoluteStrokeWidth /></button>
         <div aria-label="Filmstrip position" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={5} className="h-1 w-[clamp(8rem,32vw,249px)] overflow-hidden bg-black/40"><div ref={progressBar} className="h-full origin-left bg-[#137855]" style={{ transform: 'scaleX(.05)' }} /></div>
-        <button type="button" onClick={() => nudge(1)} aria-label="Show next president" className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-yellow transition-colors hover:bg-green sm:size-11"><ArrowRight size={27} strokeWidth={2} absoluteStrokeWidth /></button>
+        <button type="button" onClick={() => nudge(1)} aria-label="Show next president" className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-ivory transition-colors hover:bg-green sm:size-11"><ArrowRight size={27} strokeWidth={2} absoluteStrokeWidth /></button>
         <button type="button" onClick={toggle} aria-label={paused ? 'Play automatic filmstrip' : 'Pause automatic filmstrip'} aria-pressed={paused} className="sr-only">{paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}</button>
       </div>
     </div>

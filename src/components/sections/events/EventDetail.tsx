@@ -13,7 +13,7 @@ import { formatFee, formatTimeRange, splitTitle } from './event-format';
  */
 export function EventDetail({ event, content }: { event: ClubEvent; content: EventDetailContent }) {
   const { label, headline } = splitTitle(event);
-  const poster = event.poster ?? content.posterFallback;
+  const poster = event.poster;
 
   const rows: { term: string; value: ReactNode }[] = [
     { term: 'Date', value: <><time dateTime={event.date}>{event.date}</time>.</> },
@@ -47,7 +47,7 @@ export function EventDetail({ event, content }: { event: ClubEvent; content: Eve
   ];
 
   return (
-    <article aria-labelledby="event-title" className="relative isolate overflow-hidden pb-16 pt-8 lg:min-h-[calc(var(--dp)*560)] lg:pb-[calc(var(--dp)*60)] lg:pt-[calc(var(--dp)*42)]">
+    <article aria-labelledby="event-title" className="relative isolate overflow-hidden pb-10 pt-8 lg:min-h-[calc(var(--dp)*560)] lg:pb-[calc(var(--dp)*60)] lg:pt-[calc(var(--dp)*42)]">
       {/* Yellow wave: full-bleed band behind the poster and facts (stretched to fill on small screens). */}
       <Image
         src={content.wave.src}
@@ -70,7 +70,13 @@ export function EventDetail({ event, content }: { event: ClubEvent; content: Eve
         {/* Poster in its torn frame; the poster is contained so any aspect ratio fits. */}
         <div className="relative mx-auto mt-8 aspect-[380/470] w-[min(100%,22rem)] lg:mx-0 lg:mt-0 lg:w-full">
           <div className="absolute inset-[6.5%] bg-ivory">
-            <Image src={poster.src} alt={poster.alt} fill sizes="(min-width: 1024px) 24vw, 80vw" priority className="object-contain" />
+            {poster ? (
+              <Image src={poster.src} alt={poster.alt} fill sizes="(min-width: 1024px) 24vw, 80vw" priority className="object-contain" />
+            ) : (
+              <p className="grid size-full place-items-center px-4 text-center font-display text-[0.95rem] font-bold uppercase text-ink/50 lg:text-[max(13px,calc(var(--dp)*16))]">
+                {content.noPosterLabel}
+              </p>
+            )}
           </div>
           <Image src={content.posterFrame.src} alt="" fill sizes="(min-width: 1024px) 26vw, 88vw" className="pointer-events-none" />
         </div>
@@ -97,16 +103,17 @@ export function EventDetail({ event, content }: { event: ClubEvent; content: Eve
               ))}
             </div>
           ) : null}
+
+          {/* Mascot in the flow under the facts (right-aligned) so long notes push it down instead of running under it. */}
+          <Image
+            src={content.mascot.src}
+            alt=""
+            width={content.mascot.width}
+            height={content.mascot.height}
+            className="pointer-events-none ml-auto mt-8 block h-auto w-28 sm:w-36 lg:mt-[calc(var(--dp)*24)] lg:w-[calc(var(--dp)*196)]"
+          />
         </div>
       </div>
-
-      <Image
-        src={content.mascot.src}
-        alt=""
-        width={content.mascot.width}
-        height={content.mascot.height}
-        className="pointer-events-none absolute bottom-3 right-4 h-auto w-28 sm:w-36 lg:bottom-[calc(var(--dp)*50)] lg:right-[calc(var(--dp)*160)] lg:w-[calc(var(--dp)*196)]"
-      />
     </article>
   );
 }
