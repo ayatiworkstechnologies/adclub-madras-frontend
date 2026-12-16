@@ -6,16 +6,16 @@ import type { HeadlinePageContent } from '@/types/headline';
  * `public/pdfs/`; the Maddy's 2025 PDF returns 404 on the live site, so it has no file yet.
  * The banner reuses the Gallery artwork until the Headline artwork is ready.
  */
-const IMG = '/images/gallery';
+const IMG = '/images';
 
 export const headlineContent: HeadlinePageContent = {
   banner: {
-    eyebrow: 'Newsletter',
-    headingLines: ['Headline.'],
-    tagline: '',
+    eyebrow: 'Headline',
+    headingLines: ['Newsletter', 'Archive.'],
+    tagline: 'Insights. Ideas.\nIndustry Updates.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Headline' }],
-    image: { src: `${IMG}/gallery-banner.png`, alt: '', width: 1440, height: 600 },
-    mobileImage: { src: `${IMG}/gallery-mob.png`, alt: '', width: 420, height: 600 },
+    image: { src: `${IMG}/headline-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/headline-mob.png`, alt: '', width: 420, height: 600 },
   },
 
   headline: {

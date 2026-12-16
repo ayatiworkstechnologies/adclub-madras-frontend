@@ -21,6 +21,9 @@ const START = 'top 85%';
  *  - band      the faculty band opens from the middle
  *  `data-pg-count` numbers count up ("25+", "40,000+tax", "15"); years and "2×100%" stay put.
  *
+ * Inside a `data-pg-group` every element plays when the group's top arrives. Use it
+ * near the page end, where an element may never scroll up to its own start line.
+ *
  * Elements are hidden before hydration via `data-anim-hide` (globals.css),
  * revealed at once under reduced motion. Triggers use play-once toggle
  * actions rather than `once: true`, which can break ScrollTrigger's refresh
@@ -36,7 +39,7 @@ export function PgdaMotion({ children, className }: { children: ReactNode; class
       const mm = gsap.matchMedia();
 
       mm.add(MEDIA.motion, () => {
-        const st = (trigger: Element) => ({ trigger, start: START, toggleActions: 'play none none none' as const });
+        const st = (node: Element) => ({ trigger: node.closest('[data-pg-group]') ?? node, start: START, toggleActions: 'play none none none' as const });
 
         el.querySelectorAll<HTMLElement>('[data-pg-reveal]').forEach((node) => {
           const type = node.dataset.pgReveal;

@@ -8,7 +8,7 @@ const HOME = '/images/home/gallery';
 const banner: GalleryPageContent['banner'] = {
   eyebrow: 'Gallery',
   headingLines: ['A Glimpse of', 'Our Events.'],
-  tagline: 'special moments from Adclub Madras.',
+  tagline: 'special moments from\nAdclub Madras.',
   breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Gallery' }],
   image: { src: `${IMG}/gallery-banner.png`, alt: '', width: 1440, height: 600 },
   mobileImage: { src: `${IMG}/gallery-mob.png`, alt: '', width: 420, height: 600 },
@@ -39,8 +39,9 @@ export const galleryContent: GalleryPageContent = {
 export const galleryDetailContent: GalleryDetailContent = {
   banner: { ...banner, breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Gallery', href: '/gallery' }] },
   back: { label: 'Back', href: '/gallery#moments' },
-  photoFrame,
   emptyMessage: 'Photos from this event are coming soon.',
+  countLabel: 'Pictures',
+  pageSize: 20,
 };
 
 /** Looks an album up by its page slug. */

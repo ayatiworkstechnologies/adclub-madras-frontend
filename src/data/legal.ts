@@ -3,19 +3,10 @@ import type { LegalNav, LegalPageContent } from '@/types/legal';
 /**
  * Legal pages. All copy is taken word for word from the current site (14 Dec 2026):
  * www.adclubmadras.com/privacy-policy, /terms-conditions and /refund-and-cancellation
- * (the old URLs redirect here, see next.config.ts). The banners reuse the Gallery artwork
- * until legal artwork is ready.
+ * (the old URLs redirect here, see next.config.ts). Each page has its own banner
+ * (eyebrow, headline, tagline, desktop and mobile image).
  */
-const IMG = '/images/gallery';
-
-const banner = (eyebrow: string, headingLines: string[], crumb: string): LegalPageContent['banner'] => ({
-  eyebrow,
-  headingLines,
-  tagline: '',
-  breadcrumbs: [{ label: 'Home', href: '/' }, { label: crumb }],
-  image: { src: `${IMG}/gallery-banner.png`, alt: '', width: 1440, height: 600 },
-  mobileImage: { src: `${IMG}/gallery-mob.png`, alt: '', width: 420, height: 600 },
-});
+const IMG = '/images';
 
 export const legalNav: LegalNav = {
   title: 'Policies',
@@ -27,7 +18,14 @@ export const legalNav: LegalNav = {
 };
 
 export const privacyContent: LegalPageContent = {
-  banner: banner('Legal', ['Privacy', 'Policy.'], 'Privacy Policy'),
+  banner: {
+    eyebrow: 'Privacy Policy',
+    headingLines: ['Your Privacy', 'Matters.'],
+    tagline: 'Your data, our\nresponsibility.',
+    breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }],
+    image: { src: `${IMG}/policy-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/policy-mob.png`, alt: '', width: 420, height: 600 },
+  },
   title: 'Privacy Policy',
   animation: 'blur-words',
   effectiveDate: { label: "Effective date", value: "13th March 2017" },
@@ -48,7 +46,15 @@ export const privacyContent: LegalPageContent = {
 };
 
 export const termsContent: LegalPageContent = {
-  banner: banner('Legal', ['Terms &', 'Conditions.'], 'Terms & Conditions'),
+  banner: {
+    eyebrow: 'Terms & Conditions',
+    headingLines: ['Membership', 'Made Clear.'],
+    mobileHeadingLines: ['Membership Made', 'Clear.'],
+    tagline: 'Join with confidence.',
+    breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Terms & Conditions' }],
+    image: { src: `${IMG}/terms-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/terms-mob.png`, alt: '', width: 420, height: 600 },
+  },
   title: 'Terms & Conditions',
   animation: 'mask-lines',
   sections: [
@@ -75,7 +81,15 @@ export const termsContent: LegalPageContent = {
 };
 
 export const refundContent: LegalPageContent = {
-  banner: banner('Legal', ['Refund &', 'Cancellation.'], 'Refund and Cancellation'),
+  banner: {
+    eyebrow: 'Refund and Cancellation',
+    headingLines: ['Payments', 'Made Clear.'],
+    mobileHeadingLines: ['Payments Made', 'Clear.'],
+    tagline: 'Clear policies,\nfair resolutions.',
+    breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Refund and Cancellation' }],
+    image: { src: `${IMG}/refund-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/refund-mob.png`, alt: '', width: 420, height: 600 },
+  },
   title: 'Refund and Cancellation',
   animation: 'scrub-words',
   sections: [

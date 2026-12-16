@@ -23,7 +23,7 @@ export default async function AboutPage() {
   const content = await getAboutPageContent();
   return (
     <div className="paper-tile @container relative [--dp:calc(min(100cqw,1440px)/1440)]">
-      <PageBanner content={content.banner} />
+      <PageBanner content={content.banner} taglineClassName="md:top-[calc(var(--dp)*131)] md:left-[calc(50%+var(--dp)*317)]" />
       <AboutSectionNav items={content.navItems} />
       <LegacyCreativeMinds content={content.legacy} />
       <RemarkableJourney content={content.journey} />

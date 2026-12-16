@@ -52,8 +52,10 @@ export interface GalleryGridSection {
 export interface GalleryDetailContent {
   banner: PageBannerContent;
   back: LinkItem;
-  /** Torn ivory frame drawn over each photo (its centre is transparent). */
-  photoFrame: ImageAsset;
+  /** Label of the photo count chip: "Pictures : (60)". */
+  countLabel: string;
+  /** Photos per page of the grid (4 columns on desktop). */
+  pageSize: number;
   /** Shown when an album has no photos. */
   emptyMessage: string;
 }

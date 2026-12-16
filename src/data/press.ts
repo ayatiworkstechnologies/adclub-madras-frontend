@@ -5,16 +5,16 @@ import { PRESS_ARCHIVE } from './press-archive';
  * Press Release page. The banner and heading copy follow the approved design, which reuses the
  * Gallery banner for now; swap in the Press Release artwork/copy when it is ready.
  */
-const IMG = '/images/gallery';
+const IMG = '/images';
 
 export const pressContent: PressPageContent = {
   banner: {
-    eyebrow: 'Gallery',
-    headingLines: ['A Glimpse of', 'Our Events.'],
-    tagline: 'special moments from Adclub Madras.',
+    eyebrow: 'Press Release',
+    headingLines: ['The Creativity,', 'Connections.'],
+    tagline: 'Ad Club Madras\ncommunity to life.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Press Release' }],
-    image: { src: `${IMG}/gallery-banner.png`, alt: '', width: 1440, height: 600 },
-    mobileImage: { src: `${IMG}/gallery-mob.png`, alt: '', width: 420, height: 600 },
+    image: { src: `${IMG}/press-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/press-mob.png`, alt: '', width: 420, height: 600 },
   },
 
   list: {

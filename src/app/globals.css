@@ -139,6 +139,8 @@ html.lenis body { height: auto; }
   }
 }
 @keyframes anim-fallback-reveal { to { opacity: 1; } }
+/* PGDA hero print: falls into place, visible from the first frame. */
+@keyframes pgda-print-drop { from { translate: 0 -48px; rotate: 4deg; } }
 
 /* Term picker list (Executive Committee): drops in from the button. */
 @keyframes term-pop { from { opacity: 0; transform: translateY(-6px) scaleY(0.96); transform-origin: top; } }

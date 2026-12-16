@@ -5,16 +5,16 @@ import type { CareersPageContent } from '@/types/careers';
  * 14 Dec 2026), which has no job postings yet. The banner reuses the Gallery banner
  * artwork until the Careers artwork is ready.
  */
-const IMG = '/images/gallery';
+const IMG = '/images';
 
 export const careersContent: CareersPageContent = {
   banner: {
     eyebrow: 'Careers & Job Opportunities',
-    headingLines: ['Connect', 'Talent.'],
-    tagline: '',
+    headingLines: ['ADVERTISING', 'COMMUNITY.'],
+    tagline: 'The Advertising Club\nMadras network.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Career' }],
-    image: { src: `${IMG}/gallery-banner.png`, alt: '', width: 1440, height: 600 },
-    mobileImage: { src: `${IMG}/gallery-mob.png`, alt: '', width: 420, height: 600 },
+    image: { src: `${IMG}/career-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/career-mob.png`, alt: '', width: 420, height: 600 },
   },
 
   careers: {

@@ -13,12 +13,15 @@ export interface PageBannerContent {
   eyebrow: string;
   /** Headline lines, e.g. ["Who We", "Are?"]. Read as one h1. */
   headingLines: string[];
+  /** Different line breaks below 768px, when the design has them. */
+  mobileHeadingLines?: string[];
+  /** Handwritten line. `\n` breaks it from 768px; below that it runs on one line. */
   tagline: string;
   /** Last crumb is the current page (no href). */
   breadcrumbs: { label: string; href?: string }[];
   /** Full-bleed artwork, 1440 × 600, paper included. Decorative. */
   image: ImageAsset;
-  /** Optional portrait artwork shown below 768px instead of cropping `image`. */
+  /** Optional portrait artwork (420 × 600) shown below 768px, with the text on top of it. */
   mobileImage?: ImageAsset;
 }
 

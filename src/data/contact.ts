@@ -5,16 +5,16 @@ import type { ContactPageContent } from '@/types/contact';
  * (www.adclubmadras.com/contact, 14 Dec 2026); field labels and placeholders follow the approved
  * form design. The banner reuses the Gallery artwork until the Contact artwork is ready.
  */
-const IMG = '/images/gallery';
+const IMG = '/images';
 
 export const contactContent: ContactPageContent = {
   banner: {
-    eyebrow: 'Secretariat Office, Address & Enquiries',
-    headingLines: ['Contact', 'Us.'],
-    tagline: '',
+    eyebrow: 'Contact Us',
+    headingLines: ['Address &', 'Enquiries.'],
+    tagline: 'Secretariat Office.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }],
-    image: { src: `${IMG}/gallery-banner.png`, alt: '', width: 1440, height: 600 },
-    mobileImage: { src: `${IMG}/gallery-mob.png`, alt: '', width: 420, height: 600 },
+    image: { src: `${IMG}/contact-banner.png`, alt: '', width: 1440, height: 600 },
+    mobileImage: { src: `${IMG}/contact-mob.png`, alt: '', width: 420, height: 600 },
   },
 
   contact: {

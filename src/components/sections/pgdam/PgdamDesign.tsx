@@ -65,11 +65,10 @@ function Hero() {
         </div>
       </div>
 
-      {/* Green starburst + Ogilvy print */}
+      {/* Ogilvy print. Always visible: its drop-in is CSS only (no scroll trigger, no hidden state) and the file is served as is. */}
       <div aria-hidden className="relative mx-auto mt-10 aspect-[600/440] w-[min(100%,34rem)] lg:absolute lg:left-[calc(var(--dp)*685)] lg:top-[calc(var(--dp)*24)] lg:mt-0 lg:w-[calc(var(--dp)*690)]">
-      
-        <div data-pg-reveal="drop" data-anim-hide className="absolute left-[42%] top-[6%] w-[53%] rotate-[-4.4deg]  p-[1.2%] ">
-          <Image src={h.portrait.src} alt={h.portrait.alt} width={h.portrait.width} height={h.portrait.height} priority className="block h-auto w-full" />
+        <div className="absolute left-[42%] top-[6%] w-[53%] rotate-[-4.4deg] p-[1.2%] motion-safe:animate-[pgda-print-drop_0.9s_cubic-bezier(0.34,1.4,0.64,1)]">
+          <Image src={h.portrait.src} alt={h.portrait.alt} width={h.portrait.width} height={h.portrait.height} preload unoptimized className="block h-auto w-full" />
         </div>
       </div>
     </section>
@@ -287,8 +286,9 @@ function AudienceItem({ group }: { group: (typeof C.audience.groups)[number] }) 
 function Admissions() {
   const a = C.admissions;
   return (
-    <section id="admissions" aria-labelledby="pgda-admissions-title" className="relative scroll-mt-20 pb-16 pt-10 lg:h-[calc(var(--dp)*550)] lg:p-0">
-      <div className="about-frame lg:absolute lg:left-[clamp(20px,5.556vw,80px)] lg:top-[calc(var(--dp)*172)] lg:w-[calc(var(--dp)*580)] lg:p-0">
+    <section id="admissions" aria-labelledby="pgda-admissions-title" className="relative scroll-mt-20 pb-16 pt-10 lg:h-[calc(var(--dp)*574)] lg:p-0">
+      {/* One trigger for the column: its last lines sit too close to the page end to reach their own start line. */}
+      <div data-pg-group className="about-frame lg:absolute lg:left-[clamp(20px,5.556vw,80px)] lg:top-[calc(var(--dp)*172)] lg:w-[calc(var(--dp)*580)] lg:p-0">
         <PgdaHeading id="pgda-admissions-title" text={a.heading} lines={a.lines} className="lg:text-[calc(var(--dp)*66)]! lg:leading-[1.27]! lg:tracking-[-0.04em]!" />
         <p data-pg-reveal="up" data-anim-hide className={cn(BODY, 'mt-5 lg:mt-[calc(var(--dp)*22)] lg:text-[max(15px,calc(var(--dp)*18))]!')}>{a.body}</p>
         <p data-pg-reveal="up" data-anim-hide className="mt-6 flex items-center gap-2 font-display text-[1rem] font-bold tracking-[0.05em] text-[#333] lg:mt-[calc(var(--dp)*20)]">
