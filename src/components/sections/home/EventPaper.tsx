@@ -30,11 +30,12 @@ export function EventPaper({ event, slot, label, pushpin }: { event: EventItem; 
         {/* Cream label: the only layer that floats (title and date ride along). */}
         <div data-ep-label className="@container absolute z-10 left-(--ep-lx) top-(--ep-ly) aspect-[186/130.54] w-(--ep-lw) origin-center lg:left-(--ep-lx-lg) lg:top-(--ep-ly-lg) lg:w-(--ep-lw-lg)">
           <Image src={label.src} alt="" fill sizes="(min-width: 1024px) 13vw, (min-width: 640px) 26vw, 48vw" className="pointer-events-none" />
-          <h3 className="absolute inset-x-0 text-center font-poster font-normal normal-case not-italic leading-[1.025] tracking-[0.01em] text-ink" style={{ top: LABEL_TEXT.titleTop, fontSize: LABEL_TEXT.titleSize }}>{event.title}</h3>
+          {/* One line on the paper: labels over 13 characters step down until they fit. */}
+          <h3 className="absolute inset-x-0 whitespace-nowrap text-center font-poster font-normal normal-case not-italic leading-[1.025] tracking-[0.01em] text-ink" style={{ top: LABEL_TEXT.titleTop, fontSize: `min(${LABEL_TEXT.titleSize}, ${(145 / Math.max(event.title.length, 1)).toFixed(2)}cqw)` }}>{event.title}</h3>
           <p className="absolute inset-x-0 text-center font-display font-medium leading-[1.03] tracking-[0.06em] text-ink" style={{ top: LABEL_TEXT.dateTop, fontSize: LABEL_TEXT.dateSize }}><time dateTime={event.endDate ? `${event.startDate}/${event.endDate}` : event.startDate}>{date}</time></p>
           <Image aria-hidden src={pushpin.src} alt="" width={pushpin.width} height={pushpin.height} className="pointer-events-none absolute h-auto" style={PIN} />
         </div>
-        {event.href && <Link href={event.href} aria-label={`${event.title}, ${date}: event details`} className="absolute inset-0 z-20 focus-visible:outline-offset-4" />}
+        {event.href && <Link href={event.href} aria-label={`${event.fullTitle ?? event.title}, ${date}: event details`} className="absolute inset-0 z-20 focus-visible:outline-offset-4" />}
       </article>
     </li>
   );

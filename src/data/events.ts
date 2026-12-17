@@ -144,6 +144,3 @@ export const eventDetailContent: EventDetailContent = {
   mascot: { src: `${IMG}/design.png`, alt: '', width: 200, height: 130 },
   noPosterLabel: 'No Image Available',
 };
-
-/** Looks an event up by its detail-page slug. */
-export const getEventBySlug = (slug: string) => eventsContent.list.events.find((event) => event.slug === slug);

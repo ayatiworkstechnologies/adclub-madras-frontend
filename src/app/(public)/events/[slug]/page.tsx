@@ -3,20 +3,24 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/sections/PageBanner';
 import { EventDetail } from '@/components/sections/events/EventDetail';
-import { eventDetailContent, eventsContent, getEventBySlug } from '@/data/events';
+import { formatDate } from '@/components/sections/events/event-format';
+import { eventDetailContent } from '@/data/events';
+import { getEventBySlug, getEvents } from '@/services/events.service';
 
-/** One page per event in the archive, prerendered at build time. */
-export function generateStaticParams() {
-  return eventsContent.list.events.map((event) => ({ slug: event.slug }));
+/** One page per published event, prerendered at build time. Events published later render on first visit. */
+export async function generateStaticParams() {
+  const events = await getEvents();
+  // Cache Components needs at least one; an unknown address is a 404.
+  return events.length ? events.map((event) => ({ slug: event.slug })) : [{ slug: 'none' }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const event = getEventBySlug(slug);
+  const event = await getEventBySlug((await params).slug);
   if (!event) return { title: 'Event not found' };
   return {
-    title: event.title,
-    description: [event.kind, event.date, event.venue].filter(Boolean).join(' · '),
+    title: event.seoTitle ?? event.title,
+    description: event.seoDescription ?? [event.kind, formatDate(event.date), event.venue].filter(Boolean).join(' · '),
+    ...(event.poster && { openGraph: { images: [{ url: event.poster.src, width: event.poster.width, height: event.poster.height, alt: event.poster.alt }] } }),
   };
 }
 
@@ -37,8 +41,8 @@ export default function EventPage({ params }: { params: Promise<{ slug: string }
   );
 }
 
-function EventContent({ slug }: { slug: string }) {
-  const event = getEventBySlug(slug);
+async function EventContent({ slug }: { slug: string }) {
+  const event = await getEventBySlug(slug);
   if (!event) notFound();
   return <EventDetail event={event} content={eventDetailContent} />;
 }

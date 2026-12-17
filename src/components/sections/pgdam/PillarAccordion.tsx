@@ -2,13 +2,9 @@
 
 import { useId, useState } from 'react';
 import Image from 'next/image';
+import { isDraftFile } from '@/lib/cms/media';
 import { cn } from '@/lib/utils/cn';
-
-export interface Pillar {
-  title: string;
-  text: string;
-  image?: { src: string; alt: string; width: number; height: number };
-}
+import type { Pillar } from '@/types/pgda';
 
 const CARD = '#1b1b1b';
 
@@ -24,14 +20,14 @@ export function PillarAccordion({ pillars }: { pillars: Pillar[] }) {
   const uid = useId();
 
   return (
-    <ol data-pg-reveal="stagger" data-anim-hide className="mx-auto mt-10 flex max-w-[calc(var(--dp)*1040)] flex-col gap-3 px-5 lg:mt-[calc(var(--dp)*64)] lg:h-[calc(var(--dp)*298)] lg:flex-row lg:gap-[calc(var(--dp)*16)] lg:px-0">
+    <ol data-pg-reveal="stagger" data-anim-hide className="mx-auto mt-10 flex max-w-[calc(var(--dp)*1040)] flex-col gap-3 px-5 lg:mt-[calc(var(--dp)*64)] lg:h-[calc(var(--dp)*298)] lg:flex-row lg:justify-center lg:gap-[calc(var(--dp)*16)] lg:px-0">
       {pillars.map((p, i) => {
         const active = i === open;
         const num = String(i + 1).padStart(2, '0');
         const panelId = `${uid}-panel-${i}`;
         return (
           <li
-            key={p.title}
+            key={i}
             className={cn(
               'relative overflow-hidden transition-[width,background-color] duration-500 ease-(--ease-out-expo) lg:shrink-0',
               active ? 'lg:w-[calc(var(--dp)*475)]' : 'bg-yellow lg:w-[calc(var(--dp)*97)]',
@@ -70,7 +66,7 @@ export function PillarAccordion({ pillars }: { pillars: Pillar[] }) {
               className="px-8 pb-8 text-center motion-safe:animate-[pillar-in_.45s_.12s_both_ease-out] lg:px-[calc(var(--dp)*40)] lg:pb-[calc(var(--dp)*30)]"
             >
               <p className="mx-auto mt-3 max-w-[22rem] font-display text-[0.95rem] font-medium leading-snug text-ivory lg:mt-[calc(var(--dp)*20)] lg:w-[calc(var(--dp)*380)] lg:max-w-none lg:text-[max(13px,calc(var(--dp)*15))]">{p.text}</p>
-              {p.image && <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} className="mx-auto mt-4 w-[9rem] lg:w-[calc(var(--dp)*146)]" />}
+              {p.image && <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} unoptimized={isDraftFile(p.image.src)} className="mx-auto mt-4 w-[9rem] lg:w-[calc(var(--dp)*146)]" />}
             </div>
           </li>
         );

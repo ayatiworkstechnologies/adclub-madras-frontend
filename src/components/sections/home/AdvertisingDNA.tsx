@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Fragment, useRef } from 'react';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
+import { isDraftFile } from '@/lib/cms/media';
 import type { AdvertisingDnaContent } from '@/types/homepage';
 import { DNA_ARROW, DNA_GREEN_STRIP, DNA_HIGHLIGHT, DNA_MOBILE_GREEN_EDGE, PHOTO_FRAME } from './story-artwork';
 import { StoryHeading } from './StoryHeading';
@@ -121,6 +122,7 @@ export function AdvertisingDNA({ content }: { content: AdvertisingDnaContent }) 
               <Image
                 data-dna-photo-img
                 src={primaryImage.src}
+                unoptimized={isDraftFile(primaryImage.src)}
                 alt={primaryImage.alt}
                 width={primaryImage.width}
                 height={primaryImage.height}

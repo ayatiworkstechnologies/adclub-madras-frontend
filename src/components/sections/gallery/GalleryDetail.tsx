@@ -60,6 +60,14 @@ export function GalleryDetail({ album, content }: { album: GalleryAlbumRecord; c
         {album.venue && (
           <p className="mt-2 font-display text-[1rem] font-bold leading-snug text-ink lg:mt-[calc(var(--dp)*10)] lg:text-[max(13px,calc(var(--dp)*17))]">{album.venue}</p>
         )}
+        {album.event && (
+          <p className="mt-2 font-display text-[1rem] font-bold leading-snug text-ink lg:mt-[calc(var(--dp)*10)] lg:text-[max(13px,calc(var(--dp)*17))]">
+            Event:{' '}
+            <Link href={album.event.href} className="text-[#168961] underline decoration-1 underline-offset-4 hover:text-ink">
+              {album.event.title}
+            </Link>
+          </p>
+        )}
 
         {album.description.length > 0 && (
           <div className="mt-6 font-display text-[0.975rem] font-medium leading-normal text-[#333] lg:mt-[calc(var(--dp)*26)] lg:text-[max(13px,calc(var(--dp)*16))]">
@@ -89,7 +97,7 @@ export function GalleryDetail({ album, content }: { album: GalleryAlbumRecord; c
       </div>
 
       {count > 0 ? (
-        <AlbumPhotos photos={album.photos} title={album.title} pageSize={content.pageSize} />
+        <AlbumPhotos photos={album.photos} thumbs={album.thumbs} title={album.title} pageSize={content.pageSize} />
       ) : (
         <p role="status" className="mt-10 py-10 text-center font-display text-[1.0625rem] font-medium text-[#333]">
           {content.emptyMessage}

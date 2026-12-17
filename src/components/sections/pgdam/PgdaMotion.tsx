@@ -39,6 +39,8 @@ export function PgdaMotion({ children, className }: { children: ReactNode; class
       const mm = gsap.matchMedia();
 
       mm.add(MEDIA.motion, () => {
+        // First of all: `from` animates to the opacity it finds, and until now CSS holds it at 0.
+        el.classList.add('is-anim-ready');
         const st = (node: Element) => ({ trigger: node.closest('[data-pg-group]') ?? node, start: START, toggleActions: 'play none none none' as const });
 
         el.querySelectorAll<HTMLElement>('[data-pg-reveal]').forEach((node) => {
@@ -106,7 +108,6 @@ export function PgdaMotion({ children, className }: { children: ReactNode; class
           restores.push(() => { textNode.textContent = original.trim(); });
         });
 
-        el.classList.add('is-anim-ready');
         // Put the real numbers back if this motion context is torn down (reduced motion switched on, unmount).
         return () => restores.forEach((restore) => restore());
       });

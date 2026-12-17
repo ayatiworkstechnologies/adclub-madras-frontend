@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useRef } from 'react';
 import { MADDYS_LETTERING, STARBURST } from '@/components/sections/home/story-artwork';
 import { cn } from '@/lib/utils/cn';
+import { isDraftFile } from '@/lib/cms/media';
 import type { ImageAsset } from '@/types/homepage';
 import { MEDIA, gsap, useGSAP } from './gsap';
 
@@ -251,6 +252,7 @@ export function MaddysPencilAnimation({
         <div data-mp-rig data-anim-hide className="relative size-full will-change-transform">
           <Image
             src={pencil.src}
+            unoptimized={isDraftFile(pencil.src)}
             alt={pencil.alt}
             width={pencil.width}
             height={pencil.height}

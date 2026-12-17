@@ -1,15 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { FacultyMember } from '@/types/pgda';
 import { TornRect } from './pgda-ui';
-
-export interface FacultyMember {
-  id: string;
-  name: string;
-  role: string;
-  module: string;
-  photo: string;
-}
 
 function initials(name: string) {
   return name
@@ -23,11 +16,11 @@ function initials(name: string) {
 
 /**
  * Approved faculty card: torn cream label (name, role, green module tag) with
- * the round portrait on a gold ring and a torn yellow flag behind it. Photos
- * live in /public/images/pgda/faculty; a missing file shows the initials.
+ * the round portrait on a gold ring and a torn yellow flag behind it. Without a
+ * photo, or when its file is missing, the initials show.
  */
 export function FacultyCard({ person }: { person: FacultyMember }) {
-  const [missing, setMissing] = useState(false);
+  const [missing, setMissing] = useState(!person.photo);
   const img = useRef<HTMLImageElement>(null);
   // A missing file can fail before hydration attaches onError: check once mounted.
   useEffect(() => {
@@ -58,7 +51,7 @@ export function FacultyCard({ person }: { person: FacultyMember }) {
           {missing ? (
             <span aria-hidden className="font-poster text-3xl text-yellow lg:text-[calc(var(--dp)*52)]">{initials(person.name)}</span>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- photos are dropped into /public later; a plain img lets a missing file fall back to initials.
+            // eslint-disable-next-line @next/next/no-img-element -- a plain img lets a missing file fall back to initials.
             <img ref={img} src={person.photo} alt={person.name} loading="lazy" onError={() => setMissing(true)} className="size-full object-cover" />
           )}
         </div>

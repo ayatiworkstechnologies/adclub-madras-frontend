@@ -94,8 +94,8 @@ export interface President {
   organisation: string;
   imageUrl?: string;
   imageAlt: string;
-  tenureStart: number;
-  tenureEnd: number;
+  tenureStart: number | string;
+  tenureEnd: number | string;
   displayOrder: number;
   isPublished: boolean;
 }
@@ -103,7 +103,7 @@ export interface President {
 export interface PastPresidentsSection {
   sectionId: string;
   heading: string;
-  highlightedWord: string;
+  headingLines: HeadingLine[];
   countLabel: string;
   presidents: President[];
 }
@@ -121,8 +121,9 @@ export interface OfficeBearer extends CommitteeMember {
 
 /** One committee term, e.g. "2024-2025". Empty groups are not rendered. */
 export interface CommitteeYear {
-  /** Stable id and display text, e.g. "2024-2025". */
   id: string;
+  /** Display text, e.g. "2024-2025". */
+  term: string;
   officeBearers: OfficeBearer[];
   members: CommitteeMember[];
   exOfficio: CommitteeMember[];
@@ -133,7 +134,7 @@ export interface CommitteeYear {
 export interface ExecutiveCommitteeSection {
   sectionId: string;
   heading: string;
-  highlightedWord: string;
+  headingLines: HeadingLine[];
   subheading: string;
   /** Term shown first; falls back to the first entry in `years`. */
   defaultYearId: string;
@@ -156,7 +157,7 @@ export interface TariffRow {
 export interface OurFacilitiesSection {
   sectionId: string;
   heading: string;
-  highlightedWord: string;
+  headingLines: HeadingLine[];
   /** "The Hub: Where Visionaries Converge & Possibilities Multiply." */
   title: string;
   /** Intro paragraphs, centred under the title. */
@@ -183,7 +184,7 @@ export interface LegendaryMoment {
 export interface LegendaryJourneySection {
   sectionId: string;
   heading: string;
-  highlightedWord: string;
+  headingLines: HeadingLine[];
   intro: string;
   moments: LegendaryMoment[];
 }
@@ -198,3 +199,6 @@ export interface AboutPageContent {
   facilities: OurFacilitiesSection;
   legendaryJourney: LegendaryJourneySection;
 }
+
+/** What the page draws. A section that is absent is not published, and must not be drawn. */
+export type AboutPageSections = Pick<AboutPageContent, 'banner' | 'navItems'> & Partial<Omit<AboutPageContent, 'banner' | 'navItems'>>;

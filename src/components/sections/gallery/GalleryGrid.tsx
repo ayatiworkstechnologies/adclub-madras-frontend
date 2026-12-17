@@ -15,9 +15,10 @@ import { chipDate } from './gallery-format';
 /**
  * "MOMENTS WORTH FRAMING." heading with the hollow "GALLERY" word and album
  * count, then a grid of green album cards (4 / 3 / 2 / 1 columns) with
- * numbered pagination.
+ * numbered pagination. `linkPrefix` is put before each album's address: the preview
+ * opens drafts in place.
  */
-export function GalleryGrid({ content }: { content: GalleryGridSection }) {
+export function GalleryGrid({ content, linkPrefix = '/gallery/' }: { content: GalleryGridSection; linkPrefix?: string }) {
   const ref = useRef<HTMLElement>(null);
   useHeadingReveal(ref);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -69,7 +70,7 @@ export function GalleryGrid({ content }: { content: GalleryGridSection }) {
         {visible.length ? (
           <ul className="relative grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-[calc(var(--dp)*32)] lg:gap-y-[calc(var(--dp)*36)]">
             {visible.map((album) => (
-              <AlbumCard key={album.id} album={album} content={content} />
+              <AlbumCard key={album.id} album={album} content={content} href={`${linkPrefix}${encodeURIComponent(album.slug)}`} />
             ))}
           </ul>
         ) : (
@@ -84,9 +85,8 @@ export function GalleryGrid({ content }: { content: GalleryGridSection }) {
   );
 }
 
-function AlbumCard({ album, content }: { album: GalleryAlbumRecord; content: GalleryGridSection }) {
+function AlbumCard({ album, content, href }: { album: GalleryAlbumRecord; content: GalleryGridSection; href: string }) {
   const details = [album.hostedBy && `Hosted by: ${album.hostedBy}`, album.venue].filter(Boolean);
-  const href = `/gallery/${album.slug}`;
 
   return (
     <li className="group/card flex flex-col bg-green-light p-4 transition-transform duration-300 hover:-translate-y-1 lg:p-[calc(var(--dp)*16)]">
@@ -95,7 +95,7 @@ function AlbumCard({ album, content }: { album: GalleryAlbumRecord; content: Gal
         <div className="absolute inset-[6%] overflow-hidden bg-ivory">
           {album.cover ? (
             <Image
-              src={album.cover.src}
+              src={album.cover.thumb ?? album.cover.src}
               alt=""
               fill
               sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, (min-width: 640px) 45vw, 90vw"

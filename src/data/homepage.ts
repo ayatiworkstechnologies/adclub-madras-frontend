@@ -293,14 +293,8 @@ export const homepageContent: HomepageContent = {
     headingLines: [{ segments: [{ text: 'UPCOMING' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
     highlightedWord: 'EVENTS.',
     description: 'Discover upcoming talks, creative sessions, and industry conversations that inspire, connect, and engage.',
-    // Sample content from the approved design, for layout review only (`isSample`).
-    // Replace with published events from the CMS before launch.
-    events: [
-      { id: 'sample-special-talk-1', title: 'Special Talk', slug: 'special-talk', startDate: '2026-01-09', category: 'Special Talk', isSample: true },
-      { id: 'sample-adtalks-1', title: '#ADTALKS', slug: 'adtalks', startDate: '2026-01-23', category: '#AdTalks', isSample: true },
-      { id: 'sample-special-talk-2', title: 'Special Talk', slug: 'special-talk-2', startDate: '2026-01-09', category: 'Special Talk', isSample: true },
-      { id: 'sample-adtalks-2', title: '#ADTALKS', slug: 'adtalks-2', startDate: '2026-08-08', category: '#AdTalks', isSample: true },
-    ],
+    // Filled in from the published calendar: see `getFeaturedEvents()` in `src/services/events.service.ts`.
+    events: [],
     emptyMessage: 'New talks and sessions are being scheduled. See the full calendar for what’s coming up.',
     ctaLabel: 'View All Events',
     ctaUrl: '/events',

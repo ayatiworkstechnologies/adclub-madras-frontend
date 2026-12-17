@@ -4,7 +4,6 @@ import { useRef, useState, type ReactNode } from 'react';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import { MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
 import type { CommitteeMember, CommitteeYear, ExecutiveCommitteeSection } from '@/types/about';
-import type { HeadingLine } from '@/types/homepage';
 import { AboutHeading } from './AboutHeading';
 import { dp, fs } from './design-units';
 import { CREATIVE_HIGHLIGHT } from './legacy-artwork';
@@ -27,11 +26,9 @@ export function ExecutiveCommittee({ content }: { content: ExecutiveCommitteeSec
   const root = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const titleId = `${content.sectionId}-title`;
-  const [yearId, setYearId] = useState(() => (content.years.some((y) => y.id === content.defaultYearId) ? content.defaultYearId : content.years[0].id));
-  const term = content.years.find((y) => y.id === yearId) ?? content.years[0];
+  const [yearId, setYearId] = useState(() => content.defaultYearId);
+  const term = content.years.find((y) => y.id === yearId) ?? content.years.at(0);
 
-  const solid = content.heading.replace(new RegExp(content.highlightedWord, 'i'), '').trim().toUpperCase();
-  const lines: HeadingLine[] = [{ segments: [{ text: solid }, { text: content.highlightedWord, emphasis: 'outline-highlight' }] }];
 
   useHeadingReveal(root);
 
@@ -51,7 +48,7 @@ export function ExecutiveCommittee({ content }: { content: ExecutiveCommitteeSec
         <AboutHeading
           id={titleId}
           text={content.heading}
-          lines={lines}
+          lines={content.headingLines}
           shape={COMMITTEE_SHAPE}
           stackBelow="md"
           className="text-center max-md:[&>span]:flex max-md:[&>span]:flex-col max-md:[&>span]:items-center lg:absolute lg:left-[calc(50%-var(--dp)*9)] lg:top-[calc(var(--dp)*81)] lg:-translate-x-1/2"
@@ -64,20 +61,22 @@ export function ExecutiveCommittee({ content }: { content: ExecutiveCommitteeSec
         >
           {content.subheading}
         </p>
+        {term && (
         <TermSelect
           label="Committee term"
-          options={content.years.map((y) => ({ id: y.id, label: termLabel(y.id) }))}
+          options={content.years.map((y) => ({ id: y.id, label: termLabel(y.term) }))}
           value={term.id}
           onChange={setYearId}
           className="mt-2 lg:absolute lg:right-[calc(clamp(20px,5.556vw,80px)-var(--dp)*15)] lg:top-[calc(var(--dp)*157)] lg:mt-0"
         />
+        )}
       </div>
 
       {/* Green roster panel */}
       {/* Figma: #168961 under a 25% black grain, which renders as the brand green. */}
       <div ref={panel} className="bg-green">
         <div data-committee-roster className="about-frame pb-8 pt-6 text-ivory sm:pb-12 sm:pt-8 lg:pb-[calc(var(--dp)*27)] lg:pt-[calc(var(--dp)*30)]">
-          <Roster term={term} />
+          {term ? <Roster term={term} /> : <NoMembers>The committee list is not available at the moment.</NoMembers>}
         </div>
       </div>
     </section>
@@ -92,7 +91,7 @@ function Roster({ term }: { term: CommitteeYear }) {
     groups.push({
       key: 'bearers',
       render: (n) => (
-        <Group number={n} title={`Executive Committee Members ${term.id}`}>
+        <Group number={n} title={`Executive Committee Members ${term.term}`}>
           <div className="bg-yellow text-ink" style={{ padding: `${fs(11, 11)} ${fs(30.8, 16)} ${fs(13, 13)}`, minHeight: dp(75) }}>
             <p className="font-display font-medium uppercase leading-none" style={{ fontSize: fs(15, 13) }}>{lead.role}</p>
             <p className="font-display font-bold leading-none tracking-[0.028em]" style={{ fontSize: fs(25, 20), marginTop: fs(11, 8) }}>{lead.name}</p>
@@ -100,8 +99,8 @@ function Roster({ term }: { term: CommitteeYear }) {
           </div>
           {bearers.length > 0 && (
             <ul className="grid gap-[max(12px,calc(var(--dp)*20))] md:grid-cols-2" style={{ marginTop: fs(32, 12) }}>
-              {bearers.map((bearer) => (
-                <li key={`${bearer.role}-${bearer.name}`} className="bg-ivory text-ink" style={{ padding: `${fs(5, 5)} ${fs(14, 14)} ${fs(9, 9)}`, minHeight: dp(61) }}>
+              {bearers.map((bearer, i) => (
+                <li key={i} className="bg-ivory text-ink" style={{ padding: `${fs(5, 5)} ${fs(14, 14)} ${fs(9, 9)}`, minHeight: dp(61) }}>
                   <p className="font-display font-medium uppercase leading-none text-[#168961]" style={{ fontSize: fs(18, 15) }}>{bearer.role}</p>
                   <p className="font-display font-bold leading-none tracking-[0.04em]" style={{ fontSize: fs(16, 14), marginTop: fs(13, 8) }}>{bearer.name}</p>
                   {bearer.detail && <Detail className="text-ink/65">{bearer.detail}</Detail>}
@@ -121,8 +120,8 @@ function Roster({ term }: { term: CommitteeYear }) {
         <div className="bg-yellow text-ink" style={{ padding: `${fs(12, 12)} ${fs(20, 16)} ${fs(13, 13)} ${fs(20.6, 16)}`, minHeight: dp(76) }}>
           <GroupLabel number={n} title="Ex Officio" tone="ink" />
           <ul className="flex flex-wrap gap-x-10 gap-y-2" style={{ marginTop: fs(14, 10) }}>
-            {term.exOfficio.map((member) => (
-              <li key={member.name}>
+            {term.exOfficio.map((member, i) => (
+              <li key={i}>
                 <p className="font-display font-bold leading-none tracking-[0.028em]" style={{ fontSize: fs(25, 20) }}>{member.name}</p>
                 {member.detail && <Detail className="text-ink/70">{member.detail}</Detail>}
               </li>
@@ -135,10 +134,20 @@ function Roster({ term }: { term: CommitteeYear }) {
   if (term.coOpted.length) groups.push({ key: 'co-opted', render: (n) => <Group number={n} title="Co-opted Members"><MemberGrid members={term.coOpted} /></Group> });
   if (term.advisors.length) groups.push({ key: 'advisors', render: (n) => <Group number={n} title="Advisors"><MemberGrid members={term.advisors} /></Group> });
 
+  if (groups.length === 0) return <NoMembers>No committee members are listed for this term.</NoMembers>;
+
   return (
     <div className="flex flex-col gap-[max(28px,calc(var(--dp)*40))]">
       {groups.map((group, index) => <div key={group.key}>{group.render(two(index + 1))}</div>)}
     </div>
+  );
+}
+
+function NoMembers({ children }: { children: string }) {
+  return (
+    <p className="text-center font-display font-medium leading-tight" style={{ fontSize: fs(20, 17), paddingBlock: fs(40, 24) }}>
+      {children}
+    </p>
   );
 }
 

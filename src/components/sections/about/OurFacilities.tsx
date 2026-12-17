@@ -3,7 +3,6 @@
 import { useRef, type CSSProperties } from 'react';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import type { OurFacilitiesSection } from '@/types/about';
-import type { HeadingLine } from '@/types/homepage';
 import { AboutHeading } from './AboutHeading';
 import { dp, fs } from './design-units';
 import { CREATIVE_HIGHLIGHT } from './legacy-artwork';
@@ -33,8 +32,6 @@ const bodyStyle = { fontSize: fs(20, 16) };
 export function OurFacilities({ content }: { content: OurFacilitiesSection }) {
   const root = useRef<HTMLElement>(null);
   const titleId = `${content.sectionId}-title`;
-  const solid = content.heading.replace(new RegExp(content.highlightedWord, 'i'), '').trim().toUpperCase();
-  const lines: HeadingLine[] = [{ segments: [{ text: solid }, { text: content.highlightedWord, emphasis: 'outline-highlight' }] }];
   const { whyChoose, amenities, tariff, terms, contact } = content;
 
   useHeadingReveal(root);
@@ -59,12 +56,12 @@ export function OurFacilities({ content }: { content: OurFacilitiesSection }) {
       <div className="about-frame relative">
         {/* Headline + intro */}
         <div className="flex flex-col items-center text-center">
-          <AboutHeading id={titleId} text={content.heading} lines={lines} shape={FACILITIES_SHAPE} stackBelow="md" className="max-md:[&>span]:flex max-md:[&>span]:flex-col max-md:[&>span]:items-center" />
+          <AboutHeading id={titleId} text={content.heading} lines={content.headingLines} shape={FACILITIES_SHAPE} stackBelow="md" className="max-md:[&>span]:flex max-md:[&>span]:flex-col max-md:[&>span]:items-center" />
           <p data-heading-extra data-anim-hide className="font-poster font-normal leading-[1.15] text-[#333]" style={{ fontSize: fs(32, 22), marginTop: fs(35, 18) }}>
             {content.title}
           </p>
           <div data-heading-extra data-anim-hide className="flex flex-col font-display font-medium leading-[1.2] tracking-[0.01em] text-[#333]" style={{ ...bodyStyle, marginTop: fs(28, 16), gap: fs(24, 14) }}>
-            {content.intro.map((paragraph) => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}
+            {content.intro.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
           </div>
 
           <h3 className="font-display font-extrabold not-italic uppercase leading-none tracking-[0.027em]" style={{ fontSize: fs(37, 26), marginTop: fs(21, 21) }}>
@@ -79,7 +76,7 @@ export function OurFacilities({ content }: { content: OurFacilitiesSection }) {
         <div className="grid gap-8 lg:grid-cols-[calc(var(--dp)*452)_calc(var(--dp)*430)_1fr] lg:gap-0" style={{ marginTop: fs(20, 20) }}>
           <ol className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-subgrid lg:gap-x-0 lg:gap-y-[calc(var(--dp)*31)]">
             {whyChoose.features.map((feature, index) => (
-              <li key={feature.title} className="flex items-start" style={{ columnGap: fs(12.8, 10) }}>
+              <li key={index} className="flex items-start" style={{ columnGap: fs(12.8, 10) }}>
                 <span aria-hidden className="grid shrink-0 place-items-center bg-yellow font-display font-bold leading-none" style={{ width: fs(29, 26), height: fs(25, 22), fontSize: fs(16, 14) }}>{two(index + 1)}</span>
                 <div>
                   <h4 className="font-poster font-normal not-italic normal-case leading-none tracking-normal" style={{ fontSize: fs(28, 24), marginTop: fs(1.5, 0) }}>{feature.title}</h4>
@@ -103,15 +100,15 @@ export function OurFacilities({ content }: { content: OurFacilitiesSection }) {
             <thead className="bg-ink text-yellow">
               <tr style={{ height: fs(38, 36) }}>
                 {tariff.columns.map((column, index) => (
-                  <th key={column} scope="col" className={`${eyebrowClass} whitespace-nowrap font-bold ${index === 0 ? 'w-[37.6%]' : index === 1 ? 'w-[32.1%]' : ''}`} style={{ fontSize: fs(16, 12), paddingInline: fs(16.5, 8) }}>
+                  <th key={index} scope="col" className={`${eyebrowClass} whitespace-nowrap font-bold ${index === 0 ? 'w-[37.6%]' : index === 1 ? 'w-[32.1%]' : ''}`} style={{ fontSize: fs(16, 12), paddingInline: fs(16.5, 8) }}>
                     {column}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody className="font-display font-medium leading-tight">
-              {tariff.rows.map((row) => (
-                <tr key={row.label} className="border-b border-ink/20" style={{ height: fs(38, 38), fontSize: fs(20, 15) }}>
+              {tariff.rows.map((row, i) => (
+                <tr key={i} className="border-b border-ink/20" style={{ height: fs(38, 38), fontSize: fs(20, 15) }}>
                   <th scope="row" className="py-2 font-medium lg:py-0" style={{ paddingInline: fs(16.5, 8) }}>{row.label}</th>
                   <td className="whitespace-nowrap py-2 lg:py-0" style={{ paddingInline: fs(16.5, 8) }}>{row.member}</td>
                   <td className="whitespace-nowrap py-2 lg:py-0" style={{ paddingInline: fs(16.5, 8) }}>{row.nonMember}</td>
@@ -138,7 +135,7 @@ export function OurFacilities({ content }: { content: OurFacilitiesSection }) {
           </div>
           <div className="flex flex-col justify-center border-ivory/40 max-md:border-t max-md:pt-5 md:border-l md:pl-[calc(var(--dp)*105)]" style={{ gap: fs(18, 10), ...bodyStyle, marginBottom: fs(8, 0) }}>
             <a href={`tel:+91${contact.phone}`} className="font-display font-normal leading-none text-ivory hover:text-yellow">{contact.phone}</a>
-            <a href={`mailto:${contact.email}`} className="link-underline w-fit font-display font-normal leading-none text-yellow">{contact.email}</a>
+            <a href={`mailto:${contact.email}`} className="link-underline w-fit [overflow-wrap:anywhere] font-display font-normal leading-none text-yellow">{contact.email}</a>
           </div>
         </div>
       </div>
@@ -149,8 +146,8 @@ export function OurFacilities({ content }: { content: OurFacilitiesSection }) {
 function BulletList({ items, className, style }: { items: string[]; className?: string; style?: CSSProperties }) {
   return (
     <ul className={className} style={style}>
-      {items.map((item) => (
-        <li key={item} className="flex items-baseline font-display font-medium leading-[1.2]" style={{ ...bodyStyle, columnGap: fs(10, 10) }}>
+      {items.map((item, i) => (
+        <li key={i} className="flex items-baseline font-display font-medium leading-[1.2]" style={{ ...bodyStyle, columnGap: fs(10, 10) }}>
           <span aria-hidden className="size-1.5 shrink-0 -translate-y-[0.2em] bg-[#168961]" />
           <span>{item}</span>
         </li>

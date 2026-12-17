@@ -96,14 +96,14 @@ export function LegacyCreativeMinds({ content }: { content: LegacySection }) {
         <p className="lg:-ml-0.5">{contact.text}</p>
         <p>
           {contact.emailLabel}{' '}
-          <a href={`mailto:${contact.email}`} className="underline decoration-1 underline-offset-[0.18em] transition-colors duration-200 hover:text-green">
+          <a href={`mailto:${contact.email}`} className="underline decoration-1 underline-offset-[0.18em] [overflow-wrap:anywhere] transition-colors duration-200 hover:text-green">
             {contact.email}
           </a>
         </p>
       </div>
       <ul data-legacy-phones data-anim-hide className="mt-7 flex flex-wrap gap-x-6 gap-y-5 lg:mt-[calc(var(--dp)*25)]">
-        {contact.phones.map((phone) => (
-          <li key={phone.dial}>
+        {contact.phones.map((phone, i) => (
+          <li key={i}>
             <PhoneButton phone={phone} />
           </li>
         ))}

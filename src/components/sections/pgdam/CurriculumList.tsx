@@ -3,15 +3,10 @@
 import { useId, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
-
-export interface CurriculumModule {
-  title: string;
-  text: string;
-  topics: string[];
-}
+import type { CurriculumModule } from '@/types/pgda';
 
 /**
- * The 12 PGDA modules in two columns. Each row is a button: tap the "+" (or
+ * The PGDA modules in two columns. Each row is a button: tap the "+" (or
  * anywhere on the row) to open the module's topics underneath; the "+" turns
  * into a "×". Several modules can be open at once. The panel height animates
  * with CSS grid rows, so no measuring is needed; reduced motion opens
@@ -38,7 +33,7 @@ export function CurriculumList({ modules }: { modules: CurriculumModule[] }) {
             const isOpen = open.has(i);
             const panelId = `${uid}-topics-${i}`;
             return (
-              <li key={m.title} className="border-b border-ink/15">
+              <li key={i} className="border-b border-ink/15">
                 <h3 className="m-0 font-display not-italic normal-case tracking-normal">
                   <button
                     type="button"
@@ -75,8 +70,8 @@ export function CurriculumList({ modules }: { modules: CurriculumModule[] }) {
                     <div className="mb-4 ml-14 border-l-2 border-yellow pl-4 lg:ml-[calc(var(--dp)*56)] lg:pl-[calc(var(--dp)*16)]">
                       <p className="font-display text-xs font-bold uppercase tracking-[0.08em] text-ink/60 lg:text-[max(11px,calc(var(--dp)*12))]">Topics</p>
                       <ul className="mt-2 space-y-1.5">
-                        {m.topics.map((t) => (
-                          <li key={t} className="flex gap-2.5 font-display text-[0.9375rem] font-medium leading-snug text-ink lg:text-[max(13px,calc(var(--dp)*15))]">
+                        {m.topics.map((t, n) => (
+                          <li key={n} className="flex gap-2.5 font-display text-[0.9375rem] font-medium leading-snug text-ink lg:text-[max(13px,calc(var(--dp)*15))]">
                             <span aria-hidden className="mt-[0.45em] size-1.5 shrink-0 bg-[#168961]" />
                             <span>{t}</span>
                           </li>

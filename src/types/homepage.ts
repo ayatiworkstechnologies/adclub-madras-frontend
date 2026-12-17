@@ -343,14 +343,10 @@ export interface EventItem {
   endDate?: string;
   category: string;
   location?: string;
-  /** Event details page, only once that route is confirmed; the paper then becomes a link. */
+  /** Event details page; the paper then becomes a link. */
   href?: string;
-  /**
-   * Design-preview content copied from the approved homepage PDF. Sample
-   * entries are shown regardless of date so the layout can be reviewed, and
-   * must be replaced by published CMS events before launch.
-   */
-  isSample?: boolean;
+  /** The event's full title, for screen readers, when `title` is the short one on the ticket. */
+  fullTitle?: string;
 }
 
 export interface UpcomingEventsSection {
@@ -361,7 +357,7 @@ export interface UpcomingEventsSection {
   headingLines: HeadingLine[];
   highlightedWord: string;
   description: string;
-  /** Featured events; the homepage composition shows at most four, in this order. */
+  /** Published events on now or still to come, soonest first; the composition shows at most four. */
   events: EventItem[];
   /** Shown when no upcoming event is published. */
   emptyMessage: string;
@@ -429,3 +425,9 @@ export interface HomepageContent {
   upcomingEvents: UpcomingEventsSection;
   gallery: GallerySection;
 }
+
+/** The Advertising DNA and MADDYS pair, of which one may be unpublished. */
+export type StorySections = Pick<AdvertisingStoryContent, 'decorativeAssets'> & Partial<AdvertisingStoryContent>;
+
+/** What the page draws. A section missing here is not published, and is left out. */
+export type HomepageSections = Partial<Omit<HomepageContent, 'advertisingStory'>> & { advertisingStory?: StorySections };

@@ -8,3 +8,4 @@ export { IndustryGrowth } from './IndustryGrowth';
 export { Membership } from './Membership';
 export { UpcomingEvents } from './UpcomingEvents';
 export { Gallery } from './Gallery';
+export { HomeSections } from './HomeSections';

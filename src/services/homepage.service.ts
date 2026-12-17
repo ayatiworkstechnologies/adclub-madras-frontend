@@ -1,265 +1,60 @@
 import { cacheLife, cacheTag } from 'next/cache';
-import { z } from 'zod';
+import { CMS_API_URL } from '@/lib/config/server';
 import { headerContent, homepageContent } from '@/data/homepage';
-import { selectFeaturedEvents } from '@/lib/utils/events';
-import type { HeaderContent, HomepageContent } from '@/types/homepage';
+import { homepageFromCms } from '@/lib/cms/homepage';
+import { fetchPublishedPage } from '@/lib/cms/published';
+import { contentTag } from '@/lib/cms/tags';
+import { getFeaturedEvents } from './events.service';
+import { getHomepageGallery } from './gallery.service';
+import type { PublishedSeo } from '@/types/content';
+import type { EventItem, GalleryImage, HeaderContent, HomepageSections } from '@/types/homepage';
+
+/** Puts the published events that are on now or still to come on the tickets. */
+export function withEvents(content: HomepageSections, events: EventItem[]): HomepageSections {
+  const section = content.upcomingEvents;
+  return section ? { ...content, upcomingEvents: { ...section, events } } : content;
+}
+
+/** Puts the published albums' covers in the collage. `undefined` (no CMS) keeps the design's prints. */
+export function withGallery(content: HomepageSections, images: GalleryImage[] | undefined): HomepageSections {
+  const section = content.gallery;
+  return section && images ? { ...content, gallery: { ...section, images } } : content;
+}
+
+/** The parts of the homepage that come from other CMS pages: event tickets and album covers. */
+export async function withOtherPages(content: HomepageSections): Promise<HomepageSections> {
+  const [events, gallery] = await Promise.all([getFeaturedEvents(), getHomepageGallery()]);
+  return withGallery(withEvents(content, events), gallery);
+}
+
+/** Reads the published homepage, uncached. Throws when the CMS does not give a complete answer. */
+export async function loadPublishedHomepage(apiUrl: string, timeout?: number) {
+  const page = await fetchPublishedPage(apiUrl, 'homepage', timeout);
+  return { content: homepageFromCms(page), seo: page.seo };
+}
 
 /**
- * Homepage content service.
+ * Homepage content. With `CMS_ENABLED` the CMS is the only source: a section that is not
+ * published there is absent, and is not replaced by local content. Without it, the page
+ * uses the typed local data in `src/data/homepage.ts`.
  *
- * Today it serves the typed local data in `src/data/homepage.ts`.
- * When `CMS_API_URL` is set (e.g. https://cms.adclubmadras.com/api), it fetches
- * the FastAPI CMS instead, validates the payload and falls back to local data
- * if the CMS is unreachable or returns an unexpected shape. The UI and the
- * animation layer only see `HomepageContent` / `HeaderContent`, so this is the
- * only file that changes when the CMS goes live.
- *
- * Expected endpoints (to be confirmed with the backend team):
- *   GET {CMS_API_URL}/homepage      -> HomepageContent
- *   GET {CMS_API_URL}/site/header   -> HeaderContent
- *
- * Cache invalidation: the CMS publish hook should call `revalidateTag('homepage')`
- * / `revalidateTag('site-header')` through a route handler.
+ * Publishing refreshes it at once through `/api/revalidate`. If that call was lost, the
+ * five-minute check catches up. When the CMS is down this throws, and Next.js goes on
+ * serving the last good page; `expire` is long so that it can do so for any outage.
  */
-
-const CMS_API_URL = process.env.CMS_API_URL;
-
-const link = z.object({ label: z.string().min(1), href: z.string().min(1) });
-const cta = link.extend({ ariaLabel: z.string().optional() });
-const image = z.object({
-  src: z.string().min(1),
-  alt: z.string(),
-  width: z.number().positive(),
-  height: z.number().positive(),
-});
-const editableImage = z.object({
-  imageUrl: z.string().min(1),
-  alt: z.string(),
-  width: z.number().positive(),
-  height: z.number().positive(),
-});
-const lettering = image.extend({ text: z.string() });
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-
-const headingLines = z
-  .array(
-    z.object({
-      segments: z
-        .array(z.object({ text: z.string(), emphasis: z.enum(['outline-tab', 'outline-highlight']).optional() }))
-        .min(1),
-      size: z.enum(['lg', 'md']).optional(),
-    }),
-  )
-  .min(1);
-
-const homepageSchema = z.object({
-  hero: z.object({
-    headingText: z.string(),
-    headingLines,
-    highlightedWords: z.array(z.string()),
-    description: z.string(),
-    artwork: z.object({ collage: image, brushStroke: image }),
-    cta: cta.optional(),
-  }),
-  heartbeat: z.object({
-    headingText: z.string(),
-    headingLines,
-    highlightedWords: z.array(z.string()),
-    description: z.string(),
-    editorialText: z.string(),
-    cta,
-    highlightCards: z.array(z.object({ title: z.string(), subtitle: z.string(), icon: image })).min(1),
-    decorativeText: z.object({ text: z.string(), filledRatio: z.number().min(0).max(1) }),
-    artwork: z.object({
-      greenShape: image,
-      yellowShape: image,
-      starburst: image,
-      mascot: image,
-      cardTexture: image,
-    }),
-  }),
-  advertisingStory: z.object({
-    decorativeAssets: z.object({ greenBand: image }),
-    advertisingDna: z.object({
-      headingText: z.string(),
-      headingLines,
-      highlightedWords: z.array(z.string()),
-      paragraphs: z.array(z.string()).min(1),
-      primaryImage: image,
-      secondaryImage: image,
-      handwrittenCaption: z.string(),
-      mascotImage: image,
-      decorativeAssets: z.object({ yellowShape: image }),
-    }),
-    maddys: z.object({
-      headingText: z.string(),
-      headingLines,
-      highlightedWords: z.array(z.string()),
-      paragraphs: z.array(z.string()).min(1),
-      cta,
-      pencilImage: image,
-      mascotImage: image,
-      curvedText: z.string(),
-    }),
-  }),
-  education: z.object({
-    sectionId: z.string().regex(/^[a-z][\w-]*$/),
-    headingText: z.string(),
-    headingLines,
-    highlightedWord: z.string(),
-    supportingStatement: z.string(),
-    paragraphs: z.array(z.string()).min(1),
-    mascotImage: image,
-    programmeImage: image.omit({ alt: true }),
-    imageAlt: z.string().min(1),
-    decorativeAssets: z.object({
-      greenStrip: image,
-      photoFrame: image,
-      brushStroke: image,
-      statementLettering: image.extend({ text: z.string() }).optional(),
-    }),
-    ctaLabel: z.string().min(1),
-    ctaUrl: z.string().min(1),
-  }),
-  industryGrowth: z.object({
-    sectionId: z.string().regex(/^[a-z][\w-]*$/),
-    headingText: z.string(),
-    headingLines,
-    highlightedWord: z.string(),
-    description: z.string(),
-    ctaLabel: z.string().min(1),
-    ctaUrl: z.string().min(1),
-    decorativeCaption: z.string(),
-    decorativeAssets: z.object({
-      greenStrip: image,
-      mascot: image,
-      dottedPath: image,
-      captionLettering: image.extend({ text: z.string() }).optional(),
-    }),
-    programmes: z
-      .array(
-        z.object({
-          id: z.string().min(1),
-          title: z.string().min(1),
-          imageUrl: z.string().min(1),
-          imageAlt: z.string().min(1),
-          linkUrl: z.string().min(1).optional(),
-        }),
-      )
-      .min(1),
-  }),
-  membership: z.object({
-    sectionId: z.string().regex(/^[a-z][\w-]*$/),
-    headingText: z.string(),
-    headingLines,
-    highlightedWord: z.string(),
-    artworkHeading: z.string(),
-    supportingStatement: z.string(),
-    paragraphs: z.array(z.string()).min(1),
-    mascotImage: editableImage,
-    decorativeIllustration: editableImage,
-    decorativeAssets: z.object({
-      yellowShape: image,
-      photoFrame: image,
-      photoMask: image,
-      artworkHeadingLettering: lettering.optional(),
-      statementLettering: lettering.optional(),
-    }),
-    primaryCta: cta,
-    secondaryCta: cta,
-  }),
-  upcomingEvents: z.object({
-    sectionId: z.string().regex(/^[a-z][\w-]*$/),
-    heading: z.string(),
-    headingLines,
-    highlightedWord: z.string(),
-    description: z.string(),
-    events: z.array(
-      z.object({
-        id: z.string().min(1),
-        title: z.string().min(1),
-        slug: z.string().min(1),
-        startDate: isoDate,
-        endDate: isoDate.optional(),
-        category: z.string(),
-        location: z.string().optional(),
-        href: z.string().min(1).optional(),
-        isSample: z.boolean().optional(),
-      }),
-    ),
-    emptyMessage: z.string(),
-    ctaLabel: z.string().min(1),
-    ctaUrl: z.string().min(1),
-    decorativeAssets: z.object({ mascot: image, label: image, pushpin: image }),
-  }),
-  gallery: z.object({
-    sectionId: z.string().regex(/^[a-z][\w-]*$/),
-    heading: z.string(),
-    headingLines,
-    highlightedWord: z.string(),
-    description: z.string(),
-    images: z.array(
-      z.object({
-        id: z.string().min(1),
-        imageUrl: z.string().min(1),
-        alt: z.string(),
-        title: z.string(),
-        albumId: z.string().optional(),
-        href: z.string().min(1).optional(),
-        framed: z.object({ width: z.number().positive(), height: z.number().positive() }).optional(),
-      }),
-    ),
-    ctaLabel: z.string().min(1),
-    ctaUrl: z.string().min(1),
-    decorativeAssets: z.object({ mascot: image }),
-  }),
-}) satisfies z.ZodType<HomepageContent>;
-
-const headerSchema = z.object({
-  logo: z.object({ title: z.string(), href: z.string() }),
-  contactCta: cta,
-  menuLabel: z.object({ open: z.string(), close: z.string() }),
-  primaryLinks: z.array(link).min(1),
-  secondaryGroups: z.array(z.object({ title: z.string(), links: z.array(link) })),
-  contact: z.object({
-    title: z.string(),
-    address: z.string(),
-    phones: z.array(z.string()),
-    email: z.string(),
-  }),
-  memberCta: cta,
-  menuTagline: z.string(),
-}) satisfies z.ZodType<HeaderContent>;
-
-async function fetchFromCms<T>(path: string, schema: z.ZodType<T>, fallback: T): Promise<T> {
-  if (!CMS_API_URL) return fallback;
-  try {
-    const res = await fetch(`${CMS_API_URL}${path}`, { headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(`CMS responded ${res.status}`);
-    const parsed = schema.safeParse(await res.json());
-    if (!parsed.success) throw new Error(`CMS payload invalid: ${parsed.error.message}`);
-    return parsed.data;
-  } catch (error) {
-    console.warn(`[homepage.service] ${path}: using local content.`, error);
-    return fallback;
+export async function getHomepage(): Promise<{ content: HomepageSections; seo: PublishedSeo | null }> {
+  'use cache';
+  cacheTag(contentTag('homepage'));
+  if (!CMS_API_URL) {
+    cacheLife('hours');
+    return { content: await withOtherPages(homepageContent), seo: null };
   }
+  cacheLife({ stale: 30, revalidate: 300, expire: 60 * 60 * 24 * 365 });
+  const { content, seo } = await loadPublishedHomepage(CMS_API_URL);
+  return { content: await withOtherPages(content), seo };
 }
 
-export async function getHomepageContent(): Promise<HomepageContent> {
-  'use cache';
-  cacheTag('homepage');
-  cacheLife('hours');
-  const content = await fetchFromCms('/homepage', homepageSchema, homepageContent);
-  const today = new Date().toISOString().slice(0, 10);
-  return {
-    ...content,
-    upcomingEvents: { ...content.upcomingEvents, events: selectFeaturedEvents(content.upcomingEvents.events, today) },
-  };
-}
-
+/** Local until Site Settings is in the CMS. */
 export async function getHeaderContent(): Promise<HeaderContent> {
-  'use cache';
-  cacheTag('site-header');
-  cacheLife('hours');
-  return fetchFromCms('/site/header', headerSchema, headerContent);
+  return headerContent;
 }

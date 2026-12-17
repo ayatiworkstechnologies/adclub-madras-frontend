@@ -6,9 +6,14 @@ import { gsap, useGSAP } from '@/components/animations/gsap';
 import type { President } from '@/types/about';
 import { PresidentCard } from './PresidentCard';
 
+/** Frames that fill the widest screens. A shorter archive repeats until it is this long, so the loop has no gap. */
+const MIN_FRAMES = 14;
 const SPEED = 32; // pixels per second: deliberately derived from rendered content width.
 
 export function PresidentFilmstrip({ presidents }: { presidents: President[] }) {
+  const copies = Math.max(1, Math.ceil(MIN_FRAMES / Math.max(1, presidents.length)));
+  // The second half repeats the first, which lets the strip start over unnoticed.
+  const strip = Array.from({ length: copies * 2 }, () => presidents).flat();
   const root = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
@@ -69,7 +74,7 @@ export function PresidentFilmstrip({ presidents }: { presidents: President[] }) 
     pausedRef.current = true;
     setPaused(true);
     current.pause();
-    const stepSeconds = (el.scrollWidth / (presidents.length * 2)) / SPEED;
+    const stepSeconds = (el.scrollWidth / strip.length) / SPEED;
     const playhead = { value: current.time() };
     gsap.to(playhead, { value: playhead.value + direction * stepSeconds, duration: 0.6, ease: 'power2.out', onUpdate: () => current.time(playhead.value), onComplete: () => {
       resumeTimer.current = setTimeout(() => { pausedRef.current = false; setPaused(false); current.play(); }, 1800);
@@ -91,7 +96,7 @@ export function PresidentFilmstrip({ presidents }: { presidents: President[] }) 
     >
       {/* Frames butt together (292.16 design px each) so the film reads as one continuous strip. */}
       <div ref={rail} className="flex w-max select-none will-change-transform">
-        {[...presidents, ...presidents].map((president, index) => <PresidentCard key={`${president.id}-${index}`} president={president} duplicate={index >= presidents.length} />)}
+        {strip.map((president, index) => <PresidentCard key={`${president.id}-${index}`} president={president} duplicate={index >= presidents.length} />)}
       </div>
       {/* Controls: 44px buttons, 249 × 4 track, centred (artboard 494–946). */}
       <div className="about-frame mt-5 flex items-center sm:mt-8 justify-center gap-8 sm:gap-[57px] lg:mt-[calc(var(--dp)*69.6)]">

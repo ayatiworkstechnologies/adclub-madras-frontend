@@ -2,19 +2,23 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/sections/PageBanner';
 import { GalleryGrid } from '@/components/sections/gallery/GalleryGrid';
 import { galleryContent } from '@/data/gallery';
+import { contentMetadata } from '@/lib/cms/metadata';
+import { getGalleryPage } from '@/services/gallery.service';
 
-export const metadata: Metadata = {
-  title: 'Gallery',
-  description: 'A glimpse of our events: photos from the talks, awards, workshops and community moments of the Advertising Club Madras.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return contentMetadata((await getGalleryPage()).seo, {
+    title: 'Gallery',
+    description: 'A glimpse of our events: photos from the talks, awards, workshops and community moments of the Advertising Club Madras.',
+  });
+}
 
-/** Gallery. One paper sheet behind every section; `--dp` is one 1440-artboard pixel. */
-export default function GalleryPage() {
-  const content = galleryContent;
+/** Gallery, from the CMS when it is on. One paper sheet behind every section; `--dp` is one 1440-artboard pixel. */
+export default async function GalleryPage() {
+  const { grid } = await getGalleryPage();
   return (
     <div className="paper-tile @container relative overflow-x-clip [--dp:calc(min(100cqw,1440px)/1440)]">
-      <PageBanner content={content.banner} />
-      <GalleryGrid content={content.grid} />
+      <PageBanner content={galleryContent.banner} />
+      {grid && <GalleryGrid content={grid} />}
     </div>
   );
 }

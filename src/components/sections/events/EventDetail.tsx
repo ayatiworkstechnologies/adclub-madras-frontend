@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
+import { isDraftFile } from '@/lib/cms/media';
 import type { ClubEvent, EventDetailContent } from '@/types/events';
 import { formatFee, formatTimeRange, splitTitle } from './event-format';
 
@@ -16,7 +17,14 @@ export function EventDetail({ event, content }: { event: ClubEvent; content: Eve
   const poster = event.poster;
 
   const rows: { term: string; value: ReactNode }[] = [
-    { term: 'Date', value: <><time dateTime={event.date}>{event.date}</time>.</> },
+    {
+      term: 'Date',
+      value: event.endDate ? (
+        <><time dateTime={event.date}>{event.date}</time> to <time dateTime={event.endDate}>{event.endDate}</time>.</>
+      ) : (
+        <><time dateTime={event.date}>{event.date}</time>.</>
+      ),
+    },
     { term: 'Time', value: formatTimeRange(event) },
     ...(event.reportingTime ? [{ term: 'Reporting Time', value: event.reportingTime }] : []),
     ...(event.venue ? [{ term: 'Venue', value: event.venue }] : []),
@@ -71,7 +79,7 @@ export function EventDetail({ event, content }: { event: ClubEvent; content: Eve
         <div className="relative mx-auto mt-8 aspect-[380/470] w-[min(100%,22rem)] lg:mx-0 lg:mt-0 lg:w-full">
           <div className="absolute inset-[6.5%] bg-ivory">
             {poster ? (
-              <Image src={poster.src} alt={poster.alt} fill sizes="(min-width: 1024px) 24vw, 80vw" priority className="object-contain" />
+              <Image src={poster.src} alt={poster.alt} fill sizes="(min-width: 1024px) 24vw, 80vw" priority unoptimized={isDraftFile(poster.src)} className="object-contain" />
             ) : (
               <p className="grid size-full place-items-center px-4 text-center font-display text-[0.95rem] font-bold uppercase text-ink/50 lg:text-[max(13px,calc(var(--dp)*16))]">
                 {content.noPosterLabel}

@@ -1,7 +1,18 @@
-import { PagePlaceholder } from '@/components/layout/PagePlaceholder';
+import type { Metadata } from 'next';
+import { ProgrammeSections } from '@/components/sections/programmes/ProgrammeSections';
+import { contentMetadata } from '@/lib/cms/metadata';
+import { SITE_METADATA } from '@/lib/constants/site-metadata';
+import { getProgrammePage } from '@/services/programmes.service';
 
-export const metadata = { title: '#AdTalks' };
+const TITLE = '#AdTalks';
 
-export default function Page() {
-  return <PagePlaceholder title="#AdTalks" week={2} />;
+export async function generateMetadata(): Promise<Metadata> {
+  const { content, seo } = await getProgrammePage('adtalks');
+  const title = content?.title ?? TITLE;
+  return seo ? contentMetadata(seo, { ...SITE_METADATA, title }) : { title };
+}
+
+export default async function AdTalksPage() {
+  const { content } = await getProgrammePage('adtalks');
+  return <ProgrammeSections content={content ?? { title: TITLE, paragraphs: [] }} />;
 }

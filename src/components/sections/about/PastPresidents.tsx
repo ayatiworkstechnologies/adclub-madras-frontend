@@ -3,7 +3,6 @@
 import { useRef } from 'react';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import type { PastPresidentsSection } from '@/types/about';
-import type { HeadingLine } from '@/types/homepage';
 import { AboutHeading } from './AboutHeading';
 import { CREATIVE_HIGHLIGHT } from './legacy-artwork';
 import { PresidentFilmstrip } from './PresidentFilmstrip';
@@ -24,8 +23,6 @@ const PRESIDENTS_SHAPE: HighlightShape = { ...CREATIVE_HIGHLIGHT, right: -0.21, 
 export function PastPresidents({ content }: { content: PastPresidentsSection }) {
   const root = useRef<HTMLElement>(null);
   const titleId = `${content.sectionId}-title`;
-  const solid = content.heading.replace(new RegExp(content.highlightedWord, 'i'), '').trim().toUpperCase();
-  const lines: HeadingLine[] = [{ segments: [{ text: solid }, { text: content.highlightedWord, emphasis: 'outline-highlight' }] }];
 
   useHeadingReveal(root);
 
@@ -41,7 +38,7 @@ export function PastPresidents({ content }: { content: PastPresidentsSection }) 
         <AboutHeading
           id={titleId}
           text={content.heading}
-          lines={lines}
+          lines={content.headingLines}
           shape={PRESIDENTS_SHAPE}
           stackBelow="md"
           className="text-center max-md:[&>span]:flex max-md:[&>span]:flex-col max-md:[&>span]:items-center lg:absolute lg:left-[calc(50%-var(--dp)*4)] lg:top-[calc(var(--dp)*52)] lg:-translate-x-1/2"

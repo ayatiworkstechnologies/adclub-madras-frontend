@@ -59,13 +59,14 @@ export function GalleryPhoto({ image, slot, index }: { image: GalleryImage; slot
         />
       ) : (
         <>
+        {/* Album photographs are toned like the design's prints, and show their colour on hover. */}
         <div className="absolute overflow-hidden bg-[#fceac8]" style={win}>
           <Image
             src={image.imageUrl}
             alt={image.alt}
             fill
             sizes="(min-width: 1024px) 16vw, (min-width: 640px) 32vw, 48vw"
-            className="object-cover transition-transform duration-700 ease-(--ease-out-expo) motion-safe:group-hover/gp:scale-[1.07] motion-safe:group-has-[:focus-visible]/gp:scale-[1.07]"
+            className="object-cover sepia-[0.85] transition-[scale,filter] duration-700 ease-(--ease-out-expo) group-hover/gp:sepia-0 group-has-[:focus-visible]/gp:sepia-0 motion-safe:group-hover/gp:scale-[1.07] motion-safe:group-has-[:focus-visible]/gp:scale-[1.07]"
           />
         </div>
         <Image src={frame.src} alt="" width={frame.width} height={frame.height} sizes="(min-width: 1024px) 16vw, 48vw" className="pointer-events-none absolute inset-0 size-full" />

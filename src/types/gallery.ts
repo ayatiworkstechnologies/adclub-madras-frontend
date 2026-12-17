@@ -1,14 +1,14 @@
 /**
  * Gallery page content contracts.
  *
- * Albums are imported from the current site's CMS (`src/data/gallery-archive.ts`). Banner artwork and the photo frame are
+ * Albums come from the CMS page `gallery`; without CMS_ENABLED, from the archive in `src/data/gallery-archive.ts`. Banner artwork and the photo frame are
  * images in `public/images/gallery/` so designers can swap them without code.
  */
 
 import type { PageBannerContent } from './about';
 import type { HeadingLine, ImageAsset, LinkItem } from './homepage';
 
-/** One album from the CMS (`/api/gallery` + `/api/galleryphotos`). Its page is `/gallery/{slug}`. */
+/** One album. Its page is `/gallery/{slug}`. */
 export interface GalleryAlbumRecord {
   id: string;
   slug: string;
@@ -25,9 +25,15 @@ export interface GalleryAlbumRecord {
   /** Plain paragraphs; a paragraph may hold line breaks (`\n`). */
   description: string[];
   /** Cover photo; albums without one show `noCoverLabel`. */
-  cover?: { src: string; alt: string };
-  /** Full-size photo URLs in CMS order. */
+  cover?: { src: string; alt: string; thumb?: string };
+  /** Full-size photo URLs in album order. */
   photos: string[];
+  /** Small copies of `photos`, same order, for the grid and strip. Absent: the full photos are used. */
+  thumbs?: string[];
+  /** The album's event, while it is published. */
+  event?: { title: string; href: string };
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export interface GalleryGridSection {

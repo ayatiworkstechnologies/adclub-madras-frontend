@@ -148,7 +148,7 @@ export function OffsetButton({
   tone = 'yellow',
   className,
   ...rest
-}: { children: ReactNode; tone?: 'yellow' | 'ink' | 'clear'; className?: string } & ({ href: string } | { type: 'button' | 'submit' })) {
+}: { children: ReactNode; tone?: 'yellow' | 'ink' | 'clear'; className?: string } & ({ href: string } | { type: 'button' | 'submit'; disabled?: boolean })) {
   const cls = cn(
     'inline-flex h-11 items-center justify-center gap-6 border-2 px-7 font-display text-[1.0625rem] font-bold leading-none tracking-[0.03em] transition-transform duration-200 active:translate-x-[-1px] active:translate-y-[2px]',
     tone === 'yellow' && 'border-ink bg-yellow text-ink shadow-[-4px_4px_0_var(--ink)] hover:bg-ink hover:text-yellow',
@@ -157,5 +157,5 @@ export function OffsetButton({
     className,
   );
   if ('href' in rest) return <a href={rest.href} className={cls}>{children}</a>;
-  return <button type={rest.type} className={cls}>{children}</button>;
+  return <button type={rest.type} disabled={rest.disabled} className={cls}>{children}</button>;
 }

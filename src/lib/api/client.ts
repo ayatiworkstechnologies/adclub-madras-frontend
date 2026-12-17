@@ -1,24 +1,28 @@
+import { API_BASE_PATH } from '@/lib/config/api';
 import type { ApiError } from '@/types';
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
 
 export class ApiRequestError extends Error implements ApiError {
   status: number;
-  constructor(status: number, message: string) {
+  /** The parsed response, for errors that carry more than a message. */
+  body?: unknown;
+  constructor(status: number, message: string, body?: unknown) {
     super(message);
     this.status = status;
+    this.body = body;
   }
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetch(`${API_BASE_PATH}${path}`, {
     ...init,
     credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...(init.headers ?? {}) },
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new ApiRequestError(res.status, body.message ?? 'Something went wrong');
+    throw new ApiRequestError(res.status, typeof body.detail === 'string' ? body.detail : 'Something went wrong', body);
   }
+  if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }

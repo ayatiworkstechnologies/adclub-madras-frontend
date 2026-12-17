@@ -126,7 +126,7 @@ export const aboutContent: AboutPageContent = {
   pastPresidents: {
     sectionId: 'past-presidents',
     heading: 'Past Presidents',
-    highlightedWord: 'PRESIDENTS',
+    headingLines: [{ segments: [{ text: 'PAST' }, { text: 'PRESIDENTS', emphasis: 'outline-highlight' }] }],
     countLabel: '45+ Past Presidents',
     presidents: ([
       ['s-balasubramanian', 'S Balasubramanian', 'Dinamalar', 2023, 2025],
@@ -192,7 +192,7 @@ export const aboutContent: AboutPageContent = {
   facilities: {
     sectionId: 'our-facilities',
     heading: 'Our Facilities',
-    highlightedWord: 'FACILITIES',
+    headingLines: [{ segments: [{ text: 'OUR' }, { text: 'FACILITIES', emphasis: 'outline-highlight' }] }],
     title: 'The Hub: Where Visionaries Converge & Possibilities Multiply.',
     intro: [
       'Welcome to The HUB, a dynamic coworking space in T. Nagar that blends the legacy of Ad Club Madras with the pulse of modern enterprise. Designed for thinkers, creators, and changemakers, this is more than just a venue — it is a launchpad for ideas, collaboration, and growth.',
@@ -244,7 +244,7 @@ export const aboutContent: AboutPageContent = {
   legendaryJourney: {
     sectionId: 'legendary-journey',
     heading: 'Legendary Journey',
-    highlightedWord: 'JOURNEY',
+    headingLines: [{ segments: [{ text: 'LEGENDARY' }, { text: 'JOURNEY', emphasis: 'outline-highlight' }] }],
     intro:
       'On 18th February 1956, twenty creative minds gathered over cups of tea, and in that moment, they brewed Ad Club Madras. As the second-oldest advertising club in India, we’ve poured the emotion of Madras into advertising and set in motion Chennai’s iconic advertising story.',
     // Only 1956 has approved copy in the design; 1977 reuses the Remarkable Journey milestone.

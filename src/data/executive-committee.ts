@@ -12,6 +12,7 @@ const names = (...list: string[]) => list.map((name) => m(name));
 
 const year = (id: string, groups: Partial<Omit<CommitteeYear, 'id'>>): CommitteeYear => ({
   id,
+  term: id,
   officeBearers: [],
   members: [],
   exOfficio: [],
@@ -257,7 +258,7 @@ const YEARS: CommitteeYear[] = [
 export const executiveCommittee: ExecutiveCommitteeSection = {
   sectionId: 'executive-committee',
   heading: 'Executive Committee',
-  highlightedWord: 'COMMITTEE',
+  headingLines: [{ segments: [{ text: 'EXECUTIVE' }, { text: 'COMMITTEE', emphasis: 'outline-highlight' }] }],
   subheading: 'Executive Committee Members.',
   defaultYearId: '2025-2026',
   years: YEARS,

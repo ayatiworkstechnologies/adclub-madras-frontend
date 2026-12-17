@@ -22,8 +22,11 @@ const NEXT = cn(ROUND, 'border-ink bg-ink text-yellow enabled:hover:bg-yellow en
  * Resting the mouse on a photo opens the viewer and leaving the panel brings the
  * grid back. Touch and keyboard open it with a tap / Enter and return with the
  * "All photos" button or Esc.
+ *
+ * Only the photos on screen load: one grid page of small copies (`thumbs`), and in the
+ * viewer the large photo with its strip. Large albums stay light.
  */
-export function AlbumPhotos({ photos, title, pageSize }: { photos: string[]; title: string; pageSize: number }) {
+export function AlbumPhotos({ photos, thumbs = photos, title, pageSize }: { photos: string[]; thumbs?: string[]; title: string; pageSize: number }) {
   const filterId = `${useId().replace(/[^a-zA-Z0-9]/g, '')}-torn`;
   const [page, setPage] = useState(1);
   const [active, setActive] = useState(0);
@@ -79,7 +82,7 @@ export function AlbumPhotos({ photos, title, pageSize }: { photos: string[]; tit
 
   // Keep the current photo in the middle of the strip, except at either end.
   const start = Math.max(0, Math.min(active - Math.floor(STRIP / 2), count - STRIP));
-  const strip = photos.slice(start, start + STRIP);
+  const strip = thumbs.slice(start, start + STRIP);
   const more = count - (start + STRIP) + 1;
 
   return (
@@ -104,8 +107,8 @@ export function AlbumPhotos({ photos, title, pageSize }: { photos: string[]; tit
         className={cn('col-start-1 row-start-1 flex min-w-0 flex-col justify-between gap-8 transition-opacity duration-300 lg:gap-[calc(var(--dp)*32)]', viewing && 'invisible opacity-0')}
       >
         <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-4 lg:gap-x-[calc(var(--dp)*14)] lg:gap-y-[calc(var(--dp)*20)]">
-          {photos.slice(offset, offset + pageSize).map((src, i) => (
-            <li key={src}>
+          {thumbs.slice(offset, offset + pageSize).map((src, i) => (
+            <li key={`${offset + i}-${src}`}>
               <button
                 type="button"
                 data-photo={offset + i}
@@ -194,7 +197,7 @@ export function AlbumPhotos({ photos, title, pageSize }: { photos: string[]; tit
                 const n = start + i;
                 const isMore = i === STRIP - 1 && more > 1;
                 return (
-                  <li key={src}>
+                  <li key={`${n}-${src}`}>
                     <button
                       type="button"
                       aria-label={isMore ? `${more} more photos` : `Photo ${n + 1}`}

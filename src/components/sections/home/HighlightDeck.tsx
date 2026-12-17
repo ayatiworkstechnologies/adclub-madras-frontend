@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { isDraftFile } from '@/lib/cms/media';
 import type { HighlightCard, ImageAsset } from '@/types/homepage';
 
 /**
@@ -60,6 +61,7 @@ export function HighlightDeck({ cards, texture }: { cards: HighlightCard[]; text
             />
             <Image
               src={card.icon.src}
+              unoptimized={isDraftFile(card.icon.src)}
               alt={card.icon.alt}
               width={card.icon.width}
               height={card.icon.height}

@@ -1,0 +1,13 @@
+/* Admin only. Loaded by app/admin/layout.tsx. */
+
+/* The page behind an open dialog or drawer does not scroll. */
+html:has(dialog[data-admin-dialog][open]) { overflow: hidden; }
+
+dialog[data-admin-dialog]::backdrop { background: rgb(23 23 23 / 0.55); }
+
+@keyframes admin-drawer-in { from { transform: translateX(-100%); } }
+@keyframes admin-pop-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes admin-pulse { 50% { opacity: 0.45; } }
+
+/* Shows through transparent areas of an image. */
+.admin-checker { background: repeating-conic-gradient(#ebebeb 0 25%, #fff 0 50%) 0 0 / 16px 16px; }

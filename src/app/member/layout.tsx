@@ -1,8 +1,6 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
-import { getSessionRole } from '@/lib/auth/session';
-import { isMember } from '@/lib/auth/roles';
+import { requireMember } from '@/lib/auth/session';
 import { getHeaderContent } from '@/services/homepage.service';
 
 const common = [
@@ -21,14 +19,13 @@ const common = [
 export const instant = false;
 
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
-  const role = await getSessionRole();
-  if (!isMember(role)) redirect('/login?next=/member/dashboard');
+  const user = await requireMember();
 
   // Role-aware navigation. The backend must enforce the same permissions.
   const items =
-    role === 'corporate'
+    user.roles.includes('corporate')
       ? [...common, { label: 'Organisation', href: '/member/organisation' }]
-      : role === 'student'
+      : user.roles.includes('student')
         ? [...common, { label: 'PGDA materials', href: '/member/resources/pgda' }]
         : common;
 

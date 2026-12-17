@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Caveat, Fjalla_One } from 'next/font/google';
+import { SITE_METADATA } from '@/lib/constants/site-metadata';
 import './globals.css';
 
 // Fonts identified from the approved home-page design. Confirm against Figma.
@@ -26,22 +27,13 @@ const caveat = Caveat({
   display: 'swap',
 });
 
-const SITE_DESCRIPTION =
-  'The advertising & marketing community of Chennai since 1956. MADDYs, PGDAM, #AdTalks, events and membership.';
-
-// `metadataBase`, canonical URLs and an OG image are added once the production domain is confirmed.
+// Images in shared links need the site's own address. Set SITE_URL once the production
+// domain is confirmed; canonical URLs follow then.
 export const metadata: Metadata = {
-  title: { default: 'Advertising Club Madras', template: '%s | Advertising Club Madras' },
-  description: SITE_DESCRIPTION,
-  applicationName: 'Advertising Club Madras',
-  openGraph: {
-    type: 'website',
-    siteName: 'Advertising Club Madras',
-    title: 'Advertising Club Madras',
-    description: SITE_DESCRIPTION,
-    locale: 'en_IN',
-  },
-  twitter: { card: 'summary', title: 'Advertising Club Madras', description: SITE_DESCRIPTION },
+  ...SITE_METADATA,
+  ...(process.env.SITE_URL && { metadataBase: new URL(process.env.SITE_URL) }),
+  title: { default: SITE_METADATA.title, template: `%s | ${SITE_METADATA.title}` },
+  applicationName: SITE_METADATA.title,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

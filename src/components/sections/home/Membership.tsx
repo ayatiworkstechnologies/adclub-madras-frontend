@@ -5,6 +5,7 @@ import { useRef, type CSSProperties } from 'react';
 import { MembershipArtworkAnimation } from '@/components/animations/MembershipArtworkAnimation';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import { ArrowCta } from '@/components/ui/ArrowCta';
+import { isDraftFile } from '@/lib/cms/media';
 import type { EditableImage, ImageAsset, MembershipSection } from '@/types/homepage';
 import { DISRUPT_HIGHLIGHT } from './membership-artwork';
 import { StoryHeading } from './StoryHeading';
@@ -137,6 +138,7 @@ function BlobPhoto({
             <div data-mb-illus-photo className="relative size-full">
               <Image
                 src={photo.imageUrl}
+                unoptimized={isDraftFile(photo.imageUrl)}
                 alt={photo.alt}
                 aria-hidden={photo.alt ? undefined : true}
                 fill

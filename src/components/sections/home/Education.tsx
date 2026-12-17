@@ -5,6 +5,7 @@ import { Fragment, useRef } from 'react';
 import { EducationMascotAnimation } from '@/components/animations/EducationMascotAnimation';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import { ArrowCta } from '@/components/ui/ArrowCta';
+import { isDraftFile } from '@/lib/cms/media';
 import type { EducationSection } from '@/types/homepage';
 import { EDUCATION_CREAM_DOTS, EDUCATION_DOTS, EDUCATION_HIGHLIGHT, PROGRAMME_FRAME } from './education-artwork';
 import { StoryHeading } from './StoryHeading';
@@ -146,6 +147,7 @@ export function Education({ content }: { content: EducationSection }) {
                         <Image
                           data-edu-photo-img
                           src={content.programmeImage.src}
+                          unoptimized={isDraftFile(content.programmeImage.src)}
                           alt={content.imageAlt}
                           width={content.programmeImage.width}
                           height={content.programmeImage.height}

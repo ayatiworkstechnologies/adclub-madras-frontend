@@ -44,5 +44,3 @@ export const galleryDetailContent: GalleryDetailContent = {
   pageSize: 20,
 };
 
-/** Looks an album up by its page slug. */
-export const getAlbumBySlug = (slug: string) => GALLERY_ARCHIVE.find((album) => album.slug === slug);

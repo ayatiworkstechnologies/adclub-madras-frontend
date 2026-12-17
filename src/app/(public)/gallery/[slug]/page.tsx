@@ -3,20 +3,24 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/sections/PageBanner';
 import { GalleryDetail } from '@/components/sections/gallery/GalleryDetail';
-import { galleryContent, galleryDetailContent, getAlbumBySlug } from '@/data/gallery';
+import { chipDate } from '@/components/sections/gallery/gallery-format';
+import { galleryDetailContent } from '@/data/gallery';
+import { getAlbumBySlug, getGalleryPage } from '@/services/gallery.service';
 
-/** One page per album in the archive, prerendered at build time. */
-export function generateStaticParams() {
-  return galleryContent.grid.albums.map((album) => ({ slug: album.slug }));
+/** One page per published album, prerendered at build time. Albums published later render on first visit. */
+export async function generateStaticParams() {
+  const albums = (await getGalleryPage()).grid?.albums ?? [];
+  // Cache Components needs at least one; an unknown address is a 404.
+  return albums.length ? albums.map((album) => ({ slug: album.slug })) : [{ slug: 'none' }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const album = getAlbumBySlug(decodeURIComponent(slug));
+  const album = await getAlbumBySlug(decodeURIComponent((await params).slug));
   if (!album) return { title: 'Album not found' };
   return {
-    title: album.title,
-    description: [album.date, album.hostedBy, album.venue].filter(Boolean).join(' · '),
+    title: album.seoTitle ?? album.title,
+    description: album.seoDescription ?? [chipDate(album.date), album.hostedBy, album.venue].filter(Boolean).join(' · '),
+    ...(album.cover && { openGraph: { images: [{ url: album.cover.src, alt: album.cover.alt }] } }),
   };
 }
 
@@ -37,8 +41,8 @@ export default function AlbumPage({ params }: { params: Promise<{ slug: string }
   );
 }
 
-function AlbumContent({ slug }: { slug: string }) {
-  const album = getAlbumBySlug(slug);
+async function AlbumContent({ slug }: { slug: string }) {
+  const album = await getAlbumBySlug(slug);
   if (!album) notFound();
   return <GalleryDetail album={album} content={galleryDetailContent} />;
 }

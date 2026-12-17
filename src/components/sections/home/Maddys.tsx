@@ -60,7 +60,7 @@ export function Maddys({ content }: { content: MaddysContent; greenBand?: ImageA
             text={content.headingText}
             lines={content.headingLines}
             shape={CREATIVITY_SHAPE}
-            className="text-[clamp(2.3rem,9.6vw,4rem)] lg:text-[calc(var(--dp)*64)]"
+            className="text-[clamp(2.3rem,9.6vw,4rem)] max-[374px]:text-[9.6vw] lg:text-[calc(var(--dp)*64)]"
           />
           <div className="mt-14 max-w-[38rem] space-y-[1.3em] sm:mt-10 font-display text-[1.0625rem] leading-[1.3] tracking-[0.011em] text-[#474746] lg:mt-[calc(var(--dp)*17)] lg:max-w-none lg:space-y-[calc(var(--dp)*22)] lg:text-[max(13px,calc(var(--dp)*18))] lg:leading-[1.222]">
             {content.paragraphs.map((p) => (

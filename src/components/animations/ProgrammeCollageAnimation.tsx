@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRef, type CSSProperties } from 'react';
 import { CAPTION_TICKS } from '@/components/sections/home/industry-artwork';
 import { cn } from '@/lib/utils/cn';
+import { isDraftFile } from '@/lib/cms/media';
 import type { ImageAsset, ProgrammePhoto } from '@/types/homepage';
 import { MEDIA, gsap, useGSAP } from './gsap';
 
@@ -189,6 +190,7 @@ export function ProgrammeCollageAnimation({
             <div data-pc-mask className="absolute overflow-hidden bg-ink outline outline-[0.62cqw] outline-ink" style={WINDOW}>
               <Image
                 src={programme.imageUrl}
+                unoptimized={isDraftFile(programme.imageUrl)}
                 alt={programme.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 14vw, (min-width: 768px) 24vw, 40vw"
@@ -263,7 +265,7 @@ export function ProgrammeCollageAnimation({
                 <p className="sr-only">{caption}</p>
               </>
             ) : (
-              <p className="whitespace-nowrap font-hand text-[clamp(0.95rem,4.4cqw,1.5rem)] font-medium italic tracking-[0.04em] text-[#474746]">{caption}</p>
+              <p className="text-balance font-hand text-[clamp(0.95rem,4.4cqw,1.5rem)] leading-tight font-medium italic tracking-[0.04em] text-[#474746]">{caption}</p>
             )}
           </div>
         </div>

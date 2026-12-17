@@ -1,9 +1,11 @@
 import { SmoothScroll } from '@/components/animations/SmoothScroll';
 import { PgdaFooter } from '@/components/sections/pgdam/PgdaFooter';
 import { PgdaHeader } from '@/components/sections/pgdam/PgdaHeader';
+import { getPgdaPage } from '@/services/pgda.service';
 
 /** PGDA micro-site: its own header and footer instead of the club's. */
-export default function PgdaLayout({ children }: { children: React.ReactNode }) {
+export default async function PgdaLayout({ children }: { children: React.ReactNode }) {
+  const { content } = await getPgdaPage();
   return (
     <SmoothScroll>
       <a
@@ -13,7 +15,7 @@ export default function PgdaLayout({ children }: { children: React.ReactNode }) 
       >
         Skip to content
       </a>
-      <PgdaHeader />
+      <PgdaHeader nav={content.nav} />
       <main id="main">{children}</main>
       <PgdaFooter />
     </SmoothScroll>

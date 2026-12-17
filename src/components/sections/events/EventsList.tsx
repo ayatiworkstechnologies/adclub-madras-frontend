@@ -7,21 +7,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { Pagination } from '@/components/ui/Pagination';
 import { cn } from '@/lib/utils/cn';
 import type { ClubEvent, EventFilter, EventsListSection } from '@/types/events';
+import { currentEvents } from '@/lib/events/timing';
 import { formatDate, formatTimeRange } from './event-format';
 
 
-/** Today as `YYYY-MM-DD` in local time, for the "Upcoming" filter. */
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-
 function applyFilter(events: ClubEvent[], filter: EventFilter) {
   if (filter === 'all') return events;
-  if (filter === 'upcoming') {
-    const now = today();
-    return events.filter((e) => e.date >= now);
-  }
+  // On now or still to come at the club's local time, soonest first.
+  if (filter === 'upcoming') return currentEvents(events);
   return events.filter((e) => e.pillar === filter);
 }
 

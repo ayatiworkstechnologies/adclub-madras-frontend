@@ -1,4 +1,5 @@
-import type { AdvertisingStoryContent } from '@/types/homepage';
+import { cn } from '@/lib/utils/cn';
+import type { StorySections } from '@/types/homepage';
 import { AdvertisingDNA } from './AdvertisingDNA';
 import { Maddys } from './Maddys';
 
@@ -10,14 +11,16 @@ import { Maddys } from './Maddys';
  * torn yellow paper (-z-10) sit beneath the content of *both* sections, so
  * there is no rectangular seam between them. The paper itself comes from the
  * page-level `.paper-tile` sheet. `--dp` is one design pixel of the 1440
- * artboard, used by both sections at >=1024px.
+ * artboard, used by both sections at >=1024px. When only one of the two is
+ * published, the shared green artwork is cut off at the edge of the story.
  */
-export function AdvertisingStory({ content }: { content: AdvertisingStoryContent }) {
+export function AdvertisingStory({ content }: { content: StorySections }) {
+  const { advertisingDna, maddys, decorativeAssets } = content;
   return (
-    <div className="@container relative isolate overflow-x-clip">
+    <div className={cn('@container relative isolate', advertisingDna && maddys ? 'overflow-x-clip' : 'overflow-clip')}>
       <div className="[--dp:calc(min(100cqw,1440px)/1440)]">
-        <AdvertisingDNA content={content.advertisingDna} />
-        <Maddys content={content.maddys} greenBand={content.decorativeAssets.greenBand} />
+        {advertisingDna && <AdvertisingDNA content={advertisingDna} />}
+        {maddys && <Maddys content={maddys} greenBand={decorativeAssets.greenBand} />}
       </div>
     </div>
   );

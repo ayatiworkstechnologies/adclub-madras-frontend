@@ -182,11 +182,6 @@ export const pgdamContent = {
     phone: { label: '+91 82487 17152', href: 'tel:+918248717152' },
     form: {
       title: 'Register Your Interest',
-      fields: [
-        { name: 'name', label: 'Full Name', type: 'text', autoComplete: 'name' },
-        { name: 'mobile', label: 'Mobile Number', type: 'tel', autoComplete: 'tel' },
-        { name: 'email', label: 'Email Address', type: 'email', autoComplete: 'email' },
-      ],
       profileLabel: 'Select Your Profile',
       profiles: ['Final-year student / fresh graduate', 'Working professional', 'Entrepreneur / career switcher'],
       submit: 'Submit Enquiry',

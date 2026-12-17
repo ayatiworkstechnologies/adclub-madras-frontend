@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { HighlightShape } from '@/components/brand/OutlineHighlightWord';
 import { MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
 import type { LegendaryJourneySection } from '@/types/about';
-import type { HeadingLine } from '@/types/homepage';
 import { AboutHeading } from './AboutHeading';
 import { dp, fs } from './design-units';
 import { CREATIVE_HIGHLIGHT } from './legacy-artwork';
@@ -41,8 +40,6 @@ export function LegendaryJourney({ content }: { content: LegendaryJourneySection
   const moments = content.moments;
   const moment = moments[index];
 
-  const solidWord = content.heading.replace(new RegExp(content.highlightedWord, 'i'), '').trim().toUpperCase();
-  const lines: HeadingLine[] = [{ segments: [{ text: solidWord }, { text: content.highlightedWord, emphasis: 'outline-highlight' }] }];
 
   useHeadingReveal(root);
 
@@ -107,7 +104,7 @@ export function LegendaryJourney({ content }: { content: LegendaryJourneySection
         <AboutHeading
           id={titleId}
           text={content.heading}
-          lines={lines}
+          lines={content.headingLines}
           shape={JOURNEY_SHAPE}
           stackBelow="md"
           className="text-center max-md:[&>span]:flex max-md:[&>span]:flex-col max-md:[&>span]:items-center lg:absolute lg:left-[calc(50%+var(--dp)*2)] lg:top-[calc(var(--dp)*82)] lg:-translate-x-1/2"

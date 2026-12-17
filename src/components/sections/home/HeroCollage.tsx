@@ -1,4 +1,5 @@
 import { getImageProps } from 'next/image';
+import { isDraftFile } from '@/lib/cms/media';
 import type { ImageAsset } from '@/types/homepage';
 
 /**
@@ -30,6 +31,7 @@ export function HeroCollage({ image }: { image: ImageAsset }) {
     width: image.width,
     height: image.height,
     sizes: '(min-width: 1024px) 69vw, 100vw',
+    unoptimized: isDraftFile(image.src),
   });
   // Shared srcset/sizes; only the base image is announced and prioritised.
   const { alt, loading: _loading, ...shared } = props;

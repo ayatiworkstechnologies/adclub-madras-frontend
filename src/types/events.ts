@@ -65,6 +65,8 @@ export interface ClubEvent {
   title: string;
   /** ISO date, `YYYY-MM-DD`. */
   date: string;
+  /** Last day of an event over several days. */
+  endDate?: string;
   /** Display times, e.g. "6:00 PM". */
   startTime: string;
   endTime?: string;
@@ -81,6 +83,9 @@ export interface ClubEvent {
   /** Extra information lines (rules, eligibility…). */
   notes?: string[];
   cta: LinkItem;
+  /** Search and sharing overrides from the CMS. */
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export type EventFilter = 'all' | 'upcoming' | EventPillar;
@@ -106,6 +111,10 @@ export interface EventsPageContent {
   pillars: EventsPillarsSection;
   list: EventsListSection;
 }
+
+/** The page as drawn. From the CMS, a section that is not published is absent; without
+ * the list, no event is public. The banner stays in code. */
+export type EventsPageSections = Pick<EventsPageContent, 'banner'> & Partial<Omit<EventsPageContent, 'banner'>>;
 
 /** Shared artwork and labels for every event detail page (`/events/{slug}`). */
 export interface EventDetailContent {
