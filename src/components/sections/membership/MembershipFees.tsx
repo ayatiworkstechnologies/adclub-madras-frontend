@@ -32,6 +32,11 @@ function Ticket({ tier, ticket }: { tier: MembershipTier; ticket: MembershipFees
           <span data-count={total}>{rupees(total)}</span>
         </p>
       </div>
+      {tier.eligibility && (
+        <p className="mx-auto mt-3 max-w-[90%] whitespace-pre-line text-center font-display text-[0.95rem] font-medium leading-snug text-[#333] lg:mt-[calc(var(--dp)*14)] lg:text-[max(13px,calc(var(--dp)*15))]">
+          {tier.eligibility}
+        </p>
+      )}
     </li>
   );
 }

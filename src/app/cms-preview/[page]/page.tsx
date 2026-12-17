@@ -24,6 +24,14 @@ import { galleryDetailContent } from '@/data/gallery';
 import { galleryFromCms } from '@/lib/cms/gallery';
 import { withEvents as albumsWithEvents } from '@/services/gallery.service';
 import { getEvents } from '@/services/events.service';
+import { MembershipSections } from '@/components/sections/membership/MembershipSections';
+import { membershipFromCms } from '@/lib/cms/membership';
+import { PageBanner } from '@/components/sections/PageBanner';
+import { CareersBoard } from '@/components/sections/careers/CareersBoard';
+import { HeadlineList } from '@/components/sections/headline/HeadlineList';
+import { PressList } from '@/components/sections/press/PressList';
+import { careersFromCms } from '@/lib/cms/careers';
+import { headlineFromCms, pressFromCms } from '@/lib/cms/news';
 import type { PublishedPage } from '@/types/content';
 
 type Props = { params: Promise<{ page: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -73,6 +81,46 @@ async function Gallery({ content, query }: ViewProps) {
   return <main className={frame}>{grid && <GalleryGrid content={{ ...grid, albums: shown }} linkPrefix="/cms-preview/gallery?album=" />}</main>;
 }
 
+function Membership({ content }: { content: PublishedPage }) {
+  return (
+    <main>
+      <MembershipSections content={membershipFromCms(content, { draft: true })} />
+    </main>
+  );
+}
+
+const SHEET = 'paper-tile @container relative overflow-x-clip [--dp:calc(min(100cqw,1440px)/1440)]';
+
+function Careers({ content }: { content: PublishedPage }) {
+  const page = careersFromCms(content, { draft: true });
+  return (
+    <main className={SHEET}>
+      <PageBanner content={page.banner} />
+      {page.careers && <CareersBoard content={page.careers} />}
+    </main>
+  );
+}
+
+function Press({ content }: { content: PublishedPage }) {
+  const page = pressFromCms(content, { draft: true });
+  return (
+    <main className={SHEET}>
+      <PageBanner content={page.banner} />
+      {page.list && <PressList content={page.list} />}
+    </main>
+  );
+}
+
+function Headline({ content }: { content: PublishedPage }) {
+  const page = headlineFromCms(content, { draft: true });
+  return (
+    <main className={SHEET}>
+      <PageBanner content={page.banner} />
+      {page.headline && <HeadlineList content={page.headline} />}
+    </main>
+  );
+}
+
 function About({ content }: { content: PublishedPage }) {
   return (
     <main>
@@ -99,6 +147,10 @@ const PAGES: Record<string, ComponentType<ViewProps>> = {
   homepage: Homepage,
   events: Events,
   gallery: Gallery,
+  membership: Membership,
+  careers: Careers,
+  press: Press,
+  headline: Headline,
   about: About,
   pgda: Pgda,
   adtalks: Programme,

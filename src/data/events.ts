@@ -41,7 +41,6 @@ export const eventsContent: EventsPageContent = {
         programmes: [
           {
             title: 'MADDYs',
-            href: '/maddys',
             description:
               'One full night (and sometimes day) of celebrating advertising every year between May and July. The MADDYs are the Oscars of Chennai’s ad world, where agencies proudly showcase craft, creativity, and campaigns that made the year unforgettable.',
           },

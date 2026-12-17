@@ -38,3 +38,9 @@ export interface PressPageContent {
   banner: PageBannerContent;
   list: PressListSection;
 }
+
+/** What the page draws: the list is absent while it is not published. */
+export interface PressPageSections {
+  banner: PageBannerContent;
+  list?: PressListSection;
+}

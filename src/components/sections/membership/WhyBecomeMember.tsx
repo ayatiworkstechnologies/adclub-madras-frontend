@@ -4,6 +4,7 @@ import { useRef, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { AboutHeading } from '@/components/sections/about/AboutHeading';
 import { useHeadingReveal } from '@/components/sections/about/useHeadingReveal';
+import { isDraftFile } from '@/lib/cms/media';
 import { cn } from '@/lib/utils/cn';
 import type { BenefitTone, MembershipBenefit, MembershipBenefitsSection } from '@/types/membership';
 import { MEMBERSHIP_HIGHLIGHT } from './UnitedByCreativity';
@@ -76,6 +77,7 @@ function BenefitCard({ benefit, index }: { benefit: MembershipBenefit; index: nu
                 alt={benefit.icon.alt}
                 width={benefit.icon.width}
                 height={benefit.icon.height}
+                unoptimized={isDraftFile(benefit.icon.src)}
                 className="-mt-[6cqw] h-auto w-[34cqw] shrink-0"
               />
             </div>

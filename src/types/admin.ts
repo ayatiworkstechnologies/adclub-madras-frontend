@@ -65,16 +65,23 @@ export interface MediaLimits {
 
 /** `spam` is what the website's form took for a robot, or what someone marked as such. */
 export type EnquiryStatus = 'new' | 'contacted' | 'closed' | 'spam';
+export type EnquirySource = 'pgda' | 'contact';
 
 /** Someone who filled in a form on the website. */
 export interface EnquiryItem {
   id: number;
-  source: 'pgda';
+  source: EnquirySource;
   status: EnquiryStatus;
   name: string;
   email: string;
+  /** The contact number, from either form. */
   mobile: string;
+  /** PGDA only. */
   profile: string;
+  /** Contact form only; may be empty. */
+  company: string;
+  /** Contact form only. */
+  message: string;
   note: string;
   created_at: string;
   handled_at: string | null;

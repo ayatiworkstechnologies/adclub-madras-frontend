@@ -188,7 +188,14 @@ function HistoryBody({ section, chosen, onChoose }: BodyProps) {
             <Skeleton className="h-5 w-2/3" />
           </LoadingRegion>
         ) : (
-          <ReadOnlyFields fields={section.fields} data={detail.data} media={detail.media} />
+          <>
+            {detail.problems.length > 0 && (
+              <p className="mb-4 border-l-4 border-danger pl-3">
+                {detail.problems.length === 1 ? 'One value breaks' : `${detail.problems.length} values break`} rules made since this version was saved. Restoring keeps them and marks the fields to fix.
+              </p>
+            )}
+            <ReadOnlyFields fields={section.fields} data={detail.data} media={detail.media} />
+          </>
         )}
       </div>
     </div>

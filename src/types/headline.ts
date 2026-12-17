@@ -31,3 +31,9 @@ export interface HeadlinePageContent {
   banner: PageBannerContent;
   headline: HeadlineSection;
 }
+
+/** What the page draws: the list is absent while it is not published. */
+export interface HeadlinePageSections {
+  banner: PageBannerContent;
+  headline?: HeadlineSection;
+}

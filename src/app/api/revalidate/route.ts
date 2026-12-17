@@ -4,9 +4,13 @@ import { after } from 'next/server';
 import { contentTag } from '@/lib/cms/tags';
 import { CMS_API_URL } from '@/lib/config/server';
 import { loadPublishedAbout } from '@/services/about.service';
+import { loadPublishedCareers } from '@/services/careers.service';
+import { loadPublishedHeadline } from '@/services/headline.service';
+import { loadPublishedPress } from '@/services/press.service';
 import { loadPublishedEvents } from '@/services/events.service';
 import { loadPublishedGallery } from '@/services/gallery.service';
 import { loadPublishedHomepage } from '@/services/homepage.service';
+import { loadPublishedMembership } from '@/services/membership.service';
 import { loadPublishedPgda } from '@/services/pgda.service';
 import { loadPublishedProgramme } from '@/services/programmes.service';
 
@@ -15,6 +19,10 @@ const LOADERS: Record<string, (apiUrl: string, timeout: number) => Promise<unkno
   homepage: loadPublishedHomepage,
   about: loadPublishedAbout,
   pgda: loadPublishedPgda,
+  membership: loadPublishedMembership,
+  careers: loadPublishedCareers,
+  press: loadPublishedPress,
+  headline: loadPublishedHeadline,
   // Also refreshes the homepage tickets, which are cached under the same tag.
   events: loadPublishedEvents,
   // Also refreshes the homepage collage and album pages, cached under the same tag.

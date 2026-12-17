@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Mail, MapPin, Phone, ReceiptText } from 'lucide-react';
@@ -9,6 +9,7 @@ import { AboutHeading } from '@/components/sections/about/AboutHeading';
 import { useHeadingReveal } from '@/components/sections/about/useHeadingReveal';
 import { MEMBERSHIP_HIGHLIGHT } from '@/components/sections/membership/UnitedByCreativity';
 import { GREEN_FIELD, GREEN_FORM_GRID, GreenField, GreenFormPanel, GreenSubmit } from '@/components/ui/GreenForm';
+import { ApiRequestError } from '@/lib/api/client';
 import { postContact } from '@/lib/api/contact';
 import { contactSchema, type ContactInput } from '@/lib/validators/contact';
 import type { ContactSection as ContactSectionContent } from '@/types/contact';
@@ -50,30 +51,56 @@ export function ContactSection({ content }: { content: ContactSectionContent }) 
   );
 }
 
+/** How long the form has been open; robots are quicker than people. */
+const secondsSince = (start: number) => (Date.now() - start) / 1000;
+
+const FIELDS = ['name', 'company', 'email', 'phone', 'message'] as const;
+
+/** Messages for single fields in the server's answer. */
+function fieldProblems(error: ApiRequestError): [(typeof FIELDS)[number], string][] {
+  const detail = (error.body as { detail?: unknown } | undefined)?.detail;
+  if (error.status !== 422 || !Array.isArray(detail)) return [];
+  return detail.flatMap(({ loc, msg }: { loc: unknown[]; msg: string }): [(typeof FIELDS)[number], string][] => {
+    const name = FIELDS.find((field) => field === loc.at(-1));
+    if (!name) return [];
+    return [[name, name === 'email' ? 'Enter a valid email address' : msg]];
+  });
+}
+
 function ContactForm({ content }: { content: ContactSectionContent['form'] }) {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [problem, setProblem] = useState(content.errorMessage);
+  const opened = useRef(0);
   const {
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
-  } = useForm<ContactInput>({ resolver: zodResolver(contactSchema), defaultValues: { company: '' } });
+  } = useForm<ContactInput>({ resolver: zodResolver(contactSchema), defaultValues: { company: '', website: '' } });
   const f = content.fields;
+
+  useEffect(() => {
+    opened.current = Date.now();
+  }, []);
 
   const onSubmit = async (data: ContactInput) => {
     setStatus('idle');
     try {
-      await postContact(data);
+      await postContact({ ...data, seconds: secondsSince(opened.current) });
       setStatus('success');
       reset();
-    } catch {
-      setStatus('error');
+    } catch (e) {
+      const found = e instanceof ApiRequestError ? fieldProblems(e) : [];
+      found.forEach(([name, message], i) => setError(name, { message }, { shouldFocus: i === 0 }));
+      setProblem(e instanceof ApiRequestError && e.status === 429 ? e.message : content.errorMessage);
+      setStatus(found.length ? 'idle' : 'error');
     }
   };
 
   return (
     <GreenFormPanel>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className={GREEN_FORM_GRID}>
+      <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className={GREEN_FORM_GRID}>
         <GreenField label={f.name.label} required error={errors.name?.message}>
           {(p) => <input {...p} autoComplete="name" placeholder={f.name.placeholder} {...register('name')} className={GREEN_FIELD} />}
         </GreenField>
@@ -89,7 +116,11 @@ function ContactForm({ content }: { content: ContactSectionContent['form'] }) {
         <GreenField label={f.message.label} required error={errors.message?.message} className="sm:col-span-2">
           {(p) => <textarea {...p} rows={3} placeholder={f.message.placeholder} {...register('message')} className={cn(GREEN_FIELD, 'resize-y')} />}
         </GreenField>
-        <GreenSubmit label={content.submitLabel} submitting={isSubmitting} status={status} successMessage={content.successMessage} errorMessage={content.errorMessage} />
+        {/* For robots. People never see it, and neither do screen readers. */}
+        <div aria-hidden className="absolute size-0 overflow-hidden opacity-0">
+          <input type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+        </div>
+        <GreenSubmit label={content.submitLabel} submitting={isSubmitting} status={status} successMessage={content.successMessage} errorMessage={problem} />
       </form>
     </GreenFormPanel>
   );

@@ -105,6 +105,8 @@ export interface SectionDetail extends SectionSummary {
   revision: number | null;
   media: MediaById;
   missing_media: number;
+  /** Saved values that break rules made since they were saved: kept, and shown as errors. */
+  problems: { path: (string | number)[]; message: string }[];
   site_refreshed: SiteRefreshed;
 }
 
@@ -127,6 +129,7 @@ export interface RevisionPage {
 export interface RevisionDetail extends RevisionSummary {
   data: ContentData;
   media: MediaById;
+  problems: { path: (string | number)[]; message: string }[];
 }
 
 /** A media field as the website receives it. */

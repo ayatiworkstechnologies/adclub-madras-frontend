@@ -11,12 +11,14 @@ import { useHeadingReveal } from '@/components/sections/about/useHeadingReveal';
 import { MEMBERSHIP_HIGHLIGHT } from '@/components/sections/membership/UnitedByCreativity';
 import { GREEN_FIELD, GREEN_FORM_GRID, GreenField, GreenFormPanel, GreenSubmit } from '@/components/ui/GreenForm';
 import { postJob } from '@/lib/api/careers';
+import { isDraftFile } from '@/lib/cms/media';
 import { jobPostSchema, type JobPostInput } from '@/lib/validators/careers';
 import type { CareersSection, JobPosting } from '@/types/careers';
 
 /**
- * Careers: heading and intro, the "Latest Jobs" board, then the "Post a Job"
- * form on the green panel with underlined fields (approved form design).
+ * Careers: heading and intro, then the "Latest Jobs" board. Listings are entered by the club's
+ * staff in the CMS. The public "Post a Job" form (green panel, approved design) is switched off
+ * because nothing receives its submissions yet; its code is kept below for when it is.
  */
 export function CareersBoard({ content }: { content: CareersSection }) {
   const ref = useRef<HTMLElement>(null);
@@ -38,7 +40,6 @@ export function CareersBoard({ content }: { content: CareersSection }) {
 
       <div className="mt-10 space-y-12 lg:mt-[calc(var(--dp)*56)] lg:space-y-[calc(var(--dp)*72)]">
         <JobsBoard content={content.jobs} />
-        <PostJobForm content={content.form} />
       </div>
     </section>
   );
@@ -82,12 +83,18 @@ function JobCard({ job, applyLabel }: { job: JobPosting; applyLabel: string }) {
   return (
     <li className="border border-ink/25 bg-ivory p-5 text-ink">
       <div className="flex items-start gap-4">
-        {job.logo && <Image src={job.logo.src} alt={job.logo.alt} width={48} height={48} className="size-12 shrink-0 border border-ink/15 object-contain" />}
+        {job.logo && <Image src={job.logo.src} alt={job.logo.alt} width={48} height={48} unoptimized={isDraftFile(job.logo.src)} className="size-12 shrink-0 border border-ink/15 object-contain" />}
         <div className="min-w-0">
           <p className="w-fit bg-ink px-1.5 py-1 font-display text-[0.625rem] font-bold uppercase leading-none text-ivory">{job.jobType}</p>
           <h4 className="mt-2 font-display text-[1.1rem] font-bold not-italic normal-case leading-snug">{job.title}</h4>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[0.8rem] font-medium text-ink/70">
-            <span>{job.companyName}</span>
+            {job.website ? (
+              <a href={job.website} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {job.companyName}
+              </a>
+            ) : (
+              <span>{job.companyName}</span>
+            )}
             <span className="inline-flex items-center gap-1">
               <MapPin aria-hidden size={13} />
               {job.location}
@@ -107,7 +114,8 @@ function JobCard({ job, applyLabel }: { job: JobPosting; applyLabel: string }) {
   );
 }
 
-function PostJobForm({ content }: { content: CareersSection['form'] }) {
+/** Switched off: see the note on `CareersBoard`. */
+export function PostJobForm({ content }: { content: CareersSection['form'] }) {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const {
     register,

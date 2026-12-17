@@ -49,3 +49,9 @@ export interface CareersPageContent {
   banner: PageBannerContent;
   careers: CareersSection;
 }
+
+/** What the page draws: the job board is absent while it is not published. */
+export interface CareersPageSections {
+  banner: PageBannerContent;
+  careers?: CareersSection;
+}

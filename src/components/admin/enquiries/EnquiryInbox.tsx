@@ -16,10 +16,11 @@ import { listEnquiries, type EnquiryQuery } from '@/lib/api/enquiries';
 import { cn } from '@/lib/utils/cn';
 import type { EnquiryItem, EnquiryPage } from '@/types/admin';
 import { EnquiryDetails } from './EnquiryDetails';
-import { EnquiryTag, STATUS_OPTIONS } from './status';
+import { EnquiryTag, SOURCE_LABELS, SOURCE_OPTIONS, STATUS_OPTIONS } from './status';
 
-const EVERYTHING: EnquiryQuery = { search: '', status: '', page: 1 };
+const EVERYTHING: EnquiryQuery = { search: '', status: '', source: '', page: 1 };
 const FILTER = [{ value: '', label: 'All except spam' }, ...STATUS_OPTIONS];
+const FORMS = [{ value: '', label: 'Every form' }, ...SOURCE_OPTIONS];
 
 /** Enquiries from the website's forms: search, filter, read and handle. */
 export function EnquiryInbox({ canManage }: { canManage: boolean }) {
@@ -78,7 +79,16 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
         </button>
       ),
     },
-    { id: 'profile', header: 'Profile', cell: (e) => e.profile },
+    {
+      id: 'about',
+      header: 'Form',
+      cell: (e) => (
+        <>
+          <span className="block">{SOURCE_LABELS[e.source] ?? e.source}</span>
+          <span className="block max-w-[22rem] truncate text-base text-ink/75">{e.source === 'pgda' ? e.profile : e.company || e.message}</span>
+        </>
+      ),
+    },
     {
       id: 'contact',
       header: 'Contact',
@@ -95,18 +105,21 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
 
   return (
     <>
-      <PageHeader title="Enquiries" description="People who filled in the PGDA form on the website. Personal details: share them only with those who answer." />
+      <PageHeader title="Enquiries" description="Messages from the Contact page and enquiries from the PGDA page. Personal details: share them only with those who answer." />
       <Panel title={data && data.new > 0 ? `${data.new} waiting for an answer` : 'Received enquiries'} padded={false}>
         <FilterBar
-          searchLabel="Search by name, number, email, profile or note"
+          searchLabel="Search by name, number, email, company, message, profile or note"
           search={search}
           onSearch={(value) => {
             setSearch(value);
             clearTimeout(timer.current);
             timer.current = setTimeout(() => setQuery((q) => ({ ...q, search: value.trim(), page: 1 })), 300);
           }}
-          filters={[{ id: 'status', label: 'Status', value: query.status, options: FILTER }]}
-          onFilter={(_, value) => setQuery((q) => ({ ...q, status: value as EnquiryQuery['status'], page: 1 }))}
+          filters={[
+            { id: 'source', label: 'Form', value: query.source, options: FORMS },
+            { id: 'status', label: 'Status', value: query.status, options: FILTER },
+          ]}
+          onFilter={(id, value) => setQuery((q) => ({ ...q, [id]: value, page: 1 }))}
           onClear={clear}
         />
         {error && !loading ? (
@@ -122,15 +135,15 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
               rowKey={(e) => e.id}
               loading={!data}
               empty={
-                query.search || query.status ? (
+                query.search || query.status || query.source ? (
                   <AdminEmpty
                     icon={<SearchX aria-hidden size={32} strokeWidth={1.5} />}
                     title="No enquiries match"
-                    description="Try a different word or status."
+                    description="Try a different word, form or status."
                     action={<AdminButton onClick={clear}>Clear filters</AdminButton>}
                   />
                 ) : (
-                  <AdminEmpty icon={<Inbox aria-hidden size={32} strokeWidth={1.5} />} title="No enquiries yet" description="They appear here as soon as someone sends the form on the PGDA page." />
+                  <AdminEmpty icon={<Inbox aria-hidden size={32} strokeWidth={1.5} />} title="No enquiries yet" description="They appear here as soon as someone sends the form on the Contact or PGDA page." />
                 )
               }
             />

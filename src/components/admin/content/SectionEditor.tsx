@@ -35,13 +35,16 @@ const moment = (at: string | null, by: string | null) => at && `${formatDateTime
 /**
  * Edits one section of a page, or one record of a collection: draft, preview, publish, history. Works for any, because the backend describes the fields.
  */
+/** Saved values that break rules made since they were saved, as field errors. */
+const problemsByPath = (detail: SectionDetail) => Object.fromEntries(detail.problems.map((p) => [p.path.join('.'), p.message]));
+
 export function SectionEditor({ initial, abilities }: { initial: SectionDetail; abilities: ContentAbilities }) {
   const notify = useToast();
   const router = useRouter();
   const [section, setSection] = useState(initial);
   const [values, setValues] = useState(initial.data);
   const [media, setMedia] = useState(initial.media);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string, string>>(() => problemsByPath(initial));
   const [conflict, setConflict] = useState<ContentConflict | null>(null);
   const [task, setTask] = useState<Task | null>(null);
   const [asking, setAsking] = useState<'publish' | 'unpublish' | 'delete' | null>(null);
@@ -81,7 +84,7 @@ export function SectionEditor({ initial, abilities }: { initial: SectionDetail; 
     setSection(next);
     setValues(next.data);
     setMedia(next.media);
-    setErrors({});
+    setErrors(problemsByPath(next));
     setConflict(null);
     setFormKey((n) => n + 1);
   };
@@ -241,6 +244,13 @@ export function SectionEditor({ initial, abilities }: { initial: SectionDetail; 
               </AdminButton>
             )}
           </div>
+        </div>
+      )}
+
+      {section.problems.length > 0 && (
+        <div role="alert" className="mb-6 border-2 border-danger bg-white px-4 py-3 sm:px-5">
+          <p className="font-bold">Some saved values no longer fit the rules for this {noun}.</p>
+          <p>They are kept as they were. Fix the marked fields, then save. Nothing changes on the website until you publish.</p>
         </div>
       )}
 

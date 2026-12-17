@@ -79,7 +79,7 @@ export function EnquiryDetails({ item, open, canManage, onClose, onDone }: Props
         }
       >
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 [overflow-wrap:anywhere] [&_dt]:text-ink/75">
-          <dt>Mobile</dt>
+          <dt>{item.source === 'pgda' ? 'Mobile' : 'Phone'}</dt>
           <dd>
             <a href={`tel:${item.mobile}`} className="font-semibold underline underline-offset-4">
               {item.mobile}
@@ -91,10 +91,23 @@ export function EnquiryDetails({ item, open, canManage, onClose, onDone }: Props
               {item.email}
             </a>
           </dd>
-          <dt>Profile</dt>
-          <dd>{item.profile}</dd>
+          {item.source === 'pgda' ? (
+            <>
+              <dt>Profile</dt>
+              <dd>{item.profile}</dd>
+            </>
+          ) : (
+            <>
+              <dt>Company</dt>
+              <dd>{item.company || 'Not given'}</dd>
+              <dt>Message</dt>
+              <dd className="whitespace-pre-line">{item.message}</dd>
+            </>
+          )}
           <dt>Received</dt>
-          <dd>{formatDateTime(item.created_at)}, from the PGDA page</dd>
+          <dd>
+            {formatDateTime(item.created_at)}, from the {item.source === 'pgda' ? 'PGDA' : 'Contact'} page
+          </dd>
           {item.handled_at && (
             <>
               <dt>Last change</dt>

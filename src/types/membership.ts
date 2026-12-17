@@ -1,8 +1,8 @@
 /**
  * Membership page content contracts.
  *
- * The boundary between content (local data today, the FastAPI CMS later) and
- * the UI. Every artwork piece (bubbles, tickets, laurels, icons) is an image
+ * The boundary between content (the CMS page `membership`, or local data without
+ * CMS_ENABLED) and the UI. Every artwork piece (bubbles, tickets, laurels, icons) is an image
  * in `public/images/membership/` so designers can swap them without code.
  */
 
@@ -53,6 +53,8 @@ export interface MembershipTier {
   fee: number;
   /** GST rate in percent. The payable total is derived from fee + GST. */
   gstRate: number;
+  /** Who can join, shown under the ticket when given. */
+  eligibility?: string;
 }
 
 export interface MembershipFeesSection {
@@ -66,6 +68,9 @@ export interface MembershipFeesSection {
   tiers: MembershipTier[];
   cta: CtaLink;
 }
+
+/** The page as the CMS gives it: a section that is not published is absent and is not drawn. */
+export type MembershipPageSections = Partial<MembershipPageContent>;
 
 export interface MembershipPageContent {
   banner: PageBannerContent;

@@ -148,7 +148,7 @@ export const homepageContent: HomepageContent = {
         'For over four decades, MADDYs has celebrated excellence in advertising, recognising outstanding creative ideas and the talent behind them.',
         'The awards continue to bring together advertising professionals and creative agencies, encouraging innovation and recognising exceptional work.',
       ],
-      cta: { label: 'Explore MADDYS', href: '/maddys' },
+      cta: { label: 'Explore MADDYS', href: '/events' },
       pencilImage: {
         src: '/images/home/maddys/pencil.webp',
         alt: 'Golden pencil engraved “MADDYS 2026, 44th Madras Advertising Club Awards”',

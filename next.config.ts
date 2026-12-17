@@ -21,6 +21,13 @@ const nextConfig: NextConfig = {
       { source: "/admin/about", destination: "/admin/pages/about", permanent: false },
       { source: "/admin/programmes", destination: "/admin/pages/pgda", permanent: false },
       { source: "/admin/events", destination: "/admin/pages/events/events", permanent: false },
+      { source: "/admin/membership", destination: "/admin/pages/membership", permanent: false },
+      { source: "/admin/careers", destination: "/admin/pages/careers/listings", permanent: false },
+      { source: "/admin/news", destination: "/admin/pages/press/articles", permanent: false },
+      { source: "/admin/press", destination: "/admin/pages/press/articles", permanent: false },
+      { source: "/admin/headline", destination: "/admin/pages/headline/issues", permanent: false },
+      // MADDYS is not part of this release; links in published content lead to the calendar.
+      { source: "/maddys", destination: "/events", permanent: false },
       { source: "/admin/gallery", destination: "/admin/pages/gallery/albums", permanent: false },
       { source: "/member", destination: "/member/dashboard", permanent: false },
       { source: "/programmes/pgdam", destination: "/pgda/2026-2027", permanent: false },
@@ -34,7 +41,7 @@ const nextConfig: NextConfig = {
   // time is cheap: the answer is an empty 304 while nothing changed, and the server cache stays.
   async headers() {
     const ask = [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }];
-    return ["/", "/about", "/events", "/events/:slug", "/gallery", "/gallery/:slug", "/pgda/2026-2027", "/programmes/:programme(adtalks|sparks|workshops)"].map((source) => ({ source, headers: ask }));
+    return ["/", "/about", "/events", "/events/:slug", "/gallery", "/gallery/:slug", "/membership", "/careers", "/press", "/headline", "/pgda/2026-2027", "/programmes/:programme(adtalks|sparks|workshops)"].map((source) => ({ source, headers: ask }));
   },
   // Browser API calls stay same-origin and are proxied to FastAPI.
   async rewrites() {

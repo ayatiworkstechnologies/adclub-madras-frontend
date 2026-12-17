@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
 import type { PageBannerContent } from '@/types/about';
+import { isDraftFile } from '@/lib/cms/media';
 
 const dp = (value: number) => `calc(var(--dp) * ${value})`;
 
@@ -78,6 +79,7 @@ export function PageBanner({
               width={content.image.width}
               height={content.image.height}
               priority
+              unoptimized={isDraftFile(content.image.src)}
               sizes="100vw"
               className="size-full object-contain md:object-cover md:object-center"
             />
@@ -89,6 +91,7 @@ export function PageBanner({
             width={content.image.width}
             height={content.image.height}
             priority
+            unoptimized={isDraftFile(content.image.src)}
             sizes="100vw"
             className="size-full object-cover object-[66%_50%] md:object-center"
           />
