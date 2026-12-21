@@ -119,6 +119,7 @@ export const MenuOverlay = forwardRef<HTMLDivElement, MenuOverlayProps>(function
               </div>
             ))}
 
+            {content.contact && (
             <div data-menu-meta className="sm:col-span-2 lg:col-span-1">
               <h2 className="mb-3 font-display text-sm font-semibold uppercase not-italic tracking-[0.2em] text-yellow">
                 {content.contact.title}
@@ -142,19 +143,14 @@ export const MenuOverlay = forwardRef<HTMLDivElement, MenuOverlayProps>(function
                 </p>
               </address>
             </div>
+            )}
 
-            <div data-menu-meta className="flex flex-wrap items-center gap-6 sm:col-span-2 lg:col-span-1">
-              <Link
-                href={content.memberCta.href}
-                onClick={onNavigate}
-                aria-label={content.memberCta.ariaLabel}
-                className="inline-flex h-11 items-center gap-2 border-2 border-ink bg-yellow px-6 font-display text-base font-semibold text-ink shadow-[-4px_4px_0_0_var(--ink)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[-6px_6px_0_0_var(--ink)]"
-              >
-                {content.memberCta.label}
-                <ArrowUpRight aria-hidden className="size-4" strokeWidth={2.5} />
-              </Link>
-              <p className="font-hand text-2xl text-yellow md:text-3xl">{content.menuTagline}</p>
-            </div>
+            {/* Members Login returns with the Member Portal, after this release. */}
+            {content.menuTagline && (
+              <div data-menu-meta className="flex flex-wrap items-center gap-6 sm:col-span-2 lg:col-span-1">
+                <p className="font-hand text-2xl text-yellow md:text-3xl">{content.menuTagline}</p>
+              </div>
+            )}
           </aside>
         </div>
       </div>

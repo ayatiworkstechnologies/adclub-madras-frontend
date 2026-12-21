@@ -46,7 +46,6 @@ export const eventsContent: EventsPageContent = {
           },
           {
             title: 'AdTalks',
-            href: '/programmes/adtalks',
             description:
               'Offline meet-ups typically on the last Friday of the month. A leading voice from the industry ecosystem (creative, marketing, digital, media, innovation) shares insights over an evening that feels more like a conversation than a lecture.',
           },
@@ -57,7 +56,6 @@ export const eventsContent: EventsPageContent = {
           },
           {
             title: 'Sparks',
-            href: '/programmes/sparks',
             description:
               'Fortnightly online sessions with speakers from across India and the globe. Twenty sessions a year, typically on the 2nd and 4th Thursday, designed to ignite fresh thinking and keep you plugged into the pulse of the industry.',
           },

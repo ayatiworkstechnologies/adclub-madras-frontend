@@ -13,6 +13,10 @@ import { useGSAP } from '@gsap/react';
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, SplitText, useGSAP);
   gsap.defaults({ ease: 'expo.out', duration: 1 });
+  // Shared reveals (headings, banners, the MADDYS pencil) animate optional parts, such as a
+  // highlight or a sub-line, that some sections leave out. A tween of nothing does nothing;
+  // GSAP's "target not found" console warning for it is noise.
+  gsap.config({ nullTargetWarn: false });
   // Mobile URL-bar show/hide resizes the viewport; don't refresh triggers for it.
   ScrollTrigger.config({ ignoreMobileResize: true });
 }

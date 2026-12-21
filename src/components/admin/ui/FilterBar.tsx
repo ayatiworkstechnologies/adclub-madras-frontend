@@ -1,7 +1,8 @@
 'use client';
 
-import { useId } from 'react';
-import { Search } from 'lucide-react';
+import { useId, useState } from 'react';
+import { ChevronDown, Search } from 'lucide-react';
+import { cn } from '@/lib/utils/cn';
 import { AdminButton } from './Button';
 import { SelectField, type SelectOption } from './Field';
 
@@ -22,10 +23,15 @@ interface Props {
   onClear: () => void;
 }
 
-/** Search and dropdown filters above a table. Controlled: the page owns the values. */
+/**
+ * Search and dropdown filters above a table. Controlled: the page owns the values.
+ * On phones the dropdowns fold behind a Filters button, so the list starts on the first screen.
+ */
 export function FilterBar({ searchLabel, search, onSearch, filters = [], onFilter, onClear }: Props) {
   const id = useId();
-  const active = search !== '' || filters.some((f) => f.value !== f.options[0]?.value);
+  const [open, setOpen] = useState(false);
+  const chosen = filters.filter((f) => f.value !== f.options[0]?.value).length;
+  const active = search !== '' || chosen > 0;
   return (
     <div role="search" className="flex flex-wrap items-end gap-3 border-b-2 border-ink p-4 sm:px-5">
       <div className="min-w-0 grow basis-64">
@@ -37,9 +43,17 @@ export function FilterBar({ searchLabel, search, onSearch, filters = [], onFilte
           <input id={id} type="search" value={search} onChange={(e) => onSearch(e.target.value)} className="h-11 w-full border-2 border-ink bg-white pr-3 pl-10 text-body" />
         </div>
       </div>
-      {filters.map((f) => (
-        <SelectField key={f.id} label={f.label} value={f.value} options={f.options} onChange={(e) => onFilter?.(f.id, e.target.value)} className="grow basis-40 sm:max-w-56" />
-      ))}
+      {filters.length > 0 && (
+        <AdminButton variant="secondary" aria-expanded={open} aria-controls={`${id}-filters`} onClick={() => setOpen(!open)} className="sm:hidden">
+          {chosen > 0 ? `Filters (${chosen})` : 'Filters'}
+          <ChevronDown aria-hidden size={18} className={cn('transition-transform', open && 'rotate-180')} />
+        </AdminButton>
+      )}
+      <div id={`${id}-filters`} className={cn('w-full flex-col gap-3 sm:contents', open ? 'flex' : 'max-sm:hidden')}>
+        {filters.map((f) => (
+          <SelectField key={f.id} label={f.label} value={f.value} options={f.options} onChange={(e) => onFilter?.(f.id, e.target.value)} className="sm:max-w-56 sm:grow sm:basis-40" />
+        ))}
+      </div>
       <AdminButton variant="quiet" disabled={!active} onClick={onClear}>
         Clear filters
       </AdminButton>

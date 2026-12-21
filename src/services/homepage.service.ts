@@ -1,18 +1,23 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CMS_API_URL } from '@/lib/config/server';
-import { headerContent, homepageContent } from '@/data/homepage';
+import { homepageContent } from '@/data/homepage';
 import { homepageFromCms } from '@/lib/cms/homepage';
 import { fetchPublishedPage } from '@/lib/cms/published';
 import { contentTag } from '@/lib/cms/tags';
-import { getFeaturedEvents } from './events.service';
+import { getFeaturedEvents, type FeaturedEvents } from './events.service';
 import { getHomepageGallery } from './gallery.service';
 import type { PublishedSeo } from '@/types/content';
-import type { EventItem, GalleryImage, HeaderContent, HomepageSections } from '@/types/homepage';
+import type { GalleryImage, HomepageSections } from '@/types/homepage';
 
-/** Puts the published events that are on now or still to come on the tickets. */
-export function withEvents(content: HomepageSections, events: EventItem[]): HomepageSections {
+/**
+ * Puts the featured events on the tickets. Past events (none is on now or coming up) take the
+ * section's "Recent Events" heading; the tickets and their design stay the same.
+ */
+export function withEvents(content: HomepageSections, { events, recent }: FeaturedEvents): HomepageSections {
   const section = content.upcomingEvents;
-  return section ? { ...content, upcomingEvents: { ...section, events } } : content;
+  if (!section) return content;
+  const heading = recent && section.recentHeading ? section.recentHeading : {};
+  return { ...content, upcomingEvents: { ...section, ...heading, events } };
 }
 
 /** Puts the published albums' covers in the collage. `undefined` (no CMS) keeps the design's prints. */
@@ -52,9 +57,4 @@ export async function getHomepage(): Promise<{ content: HomepageSections; seo: P
   cacheLife({ stale: 30, revalidate: 300, expire: 60 * 60 * 24 * 365 });
   const { content, seo } = await loadPublishedHomepage(CMS_API_URL);
   return { content: await withOtherPages(content), seo };
-}
-
-/** Local until Site Settings is in the CMS. */
-export async function getHeaderContent(): Promise<HeaderContent> {
-  return headerContent;
 }

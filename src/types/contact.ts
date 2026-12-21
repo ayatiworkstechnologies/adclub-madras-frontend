@@ -19,7 +19,8 @@ export interface ContactSection {
     successMessage: string;
     errorMessage: string;
   };
-  office: {
+  /** From the site settings; absent while the contact details are unpublished. */
+  office?: {
     name: string;
     addressLines: string[];
     phones: string[];

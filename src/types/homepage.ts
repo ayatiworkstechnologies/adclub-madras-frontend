@@ -38,18 +38,19 @@ export interface ContactDetails {
   email: string;
 }
 
+/** The header and its menu, from the site settings. Optional parts are absent while unpublished. */
 export interface HeaderContent {
-  logo: { title: string; href: string };
-  contactCta: CtaLink;
+  /** `image` is an uploaded logo; without it the drawn logo is shown. */
+  logo: { title: string; href: string; image?: ImageAsset };
+  contactCta?: CtaLink;
   menuLabel: { open: string; close: string };
   /** Large links in the full-screen menu. */
   primaryLinks: LinkItem[];
   /** Smaller grouped links in the menu side column. */
   secondaryGroups: NavGroup[];
-  contact: ContactDetails & { title: string };
-  memberCta: CtaLink;
+  contact?: ContactDetails & { title: string };
   /** Handwritten line shown in the menu. */
-  menuTagline: string;
+  menuTagline?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -357,10 +358,12 @@ export interface UpcomingEventsSection {
   headingLines: HeadingLine[];
   highlightedWord: string;
   description: string;
-  /** Published events on now or still to come, soonest first; the composition shows at most four. */
+  /** Published events on now or still to come, soonest first; else the latest past ones. The composition shows at most four. */
   events: EventItem[];
-  /** Shown when no upcoming event is published. */
+  /** Shown when no event is published. */
   emptyMessage: string;
+  /** Used instead of the heading above when the tickets show past events ("Recent Events."). */
+  recentHeading?: Pick<UpcomingEventsSection, 'heading' | 'headingLines' | 'highlightedWord'>;
   ctaLabel: string;
   ctaUrl: string;
   decorativeAssets: {

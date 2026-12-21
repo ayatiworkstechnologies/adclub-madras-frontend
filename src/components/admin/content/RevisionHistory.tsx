@@ -109,10 +109,14 @@ function HistoryBody({ section, chosen, onChoose }: BodyProps) {
         if (controller.signal.aborted) return;
         setList(found);
         setError(null);
+        // Opens on the newest version, so the history never starts empty.
+        if (chosen === null && found.items[0]) onChoose(found.items[0].number);
       },
       (e: unknown) => !controller.signal.aborted && setError(adminErrorMessage(e, LOAD_FAILED)),
     );
     return () => controller.abort();
+    // `chosen` only matters for the first answer; reading it again would reload the list on every choice.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug, key, page, attempt]);
 
   useEffect(() => {
@@ -194,6 +198,7 @@ function HistoryBody({ section, chosen, onChoose }: BodyProps) {
                 {detail.problems.length === 1 ? 'One value breaks' : `${detail.problems.length} values break`} rules made since this version was saved. Restoring keeps them and marks the fields to fix.
               </p>
             )}
+            {chosen === section.revision && <p className="mb-4 text-base text-ink/75">This is the latest saved version.</p>}
             <ReadOnlyFields fields={section.fields} data={detail.data} media={detail.media} />
           </>
         )}

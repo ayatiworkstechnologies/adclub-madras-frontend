@@ -27,10 +27,12 @@ function ModuleRow({ module: m }: { module: AdminModule }) {
 
 /** Everything the user's role covers, and whether it can be used yet. */
 export function ModuleDirectory({ permissions }: { permissions: string[] }) {
+  const groups = visibleGroups(permissions);
+  const pending = groups.some((g) => g.modules.some((m) => !m.available));
   return (
-    <Panel title="CMS sections" description="Sections marked Soon are not available yet.">
+    <Panel title="CMS sections" description={pending ? 'Sections marked Soon are not available yet.' : undefined}>
       <div className="space-y-6">
-        {visibleGroups(permissions).map((group) => (
+        {groups.map((group) => (
           <section key={group.label}>
             <h3 className="border-b border-ink/25 pb-1.5 text-lg font-semibold text-green normal-case not-italic">{group.label}</h3>
             <ul className="grid gap-x-10 @2xl:grid-cols-2 @5xl:grid-cols-3">

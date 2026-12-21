@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown, LogOut } from 'lucide-react';
+import { ChevronDown, KeyRound, LogOut } from 'lucide-react';
 import { AdminButton } from '@/components/admin/ui/Button';
 import { useToast } from '@/components/admin/ui/Toaster';
 import { roleLabels } from '@/lib/admin/modules';
 import { logout } from '@/lib/api/auth';
 import { cn } from '@/lib/utils/cn';
 import type { CurrentUser } from '@/types';
+import { ChangePasswordDialog } from './ChangePasswordDialog';
 
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/);
@@ -18,6 +19,7 @@ const initials = (name: string) => {
 export function ProfileMenu({ user }: { user: CurrentUser }) {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
+  const [changing, setChanging] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -78,12 +80,24 @@ export function ProfileMenu({ user }: { user: CurrentUser }) {
           {roles && <p className="mt-2 font-semibold text-green">{roles}</p>}
         </div>
         <div className="p-2">
+          <AdminButton
+            variant="quiet"
+            onClick={() => {
+              setOpen(false);
+              setChanging(true);
+            }}
+            className="w-full justify-start!"
+          >
+            <KeyRound aria-hidden size={18} />
+            Change password
+          </AdminButton>
           <AdminButton variant="quiet" busy={pending} busyLabel="Logging out…" onClick={onLogout} className="w-full justify-start!">
             <LogOut aria-hidden size={18} />
             Log out
           </AdminButton>
         </div>
       </div>
+      <ChangePasswordDialog open={changing} onClose={() => setChanging(false)} />
     </div>
   );
 }

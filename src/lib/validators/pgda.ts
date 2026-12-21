@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 
 /** PGDA enquiry. The server checks the same rules again. */
 export const pgdaEnquirySchema = z.object({

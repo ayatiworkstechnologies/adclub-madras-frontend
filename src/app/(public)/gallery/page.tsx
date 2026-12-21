@@ -4,8 +4,13 @@ import { GalleryGrid } from '@/components/sections/gallery/GalleryGrid';
 import { galleryContent } from '@/data/gallery';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { getGalleryPage } from '@/services/gallery.service';
+import { publicMetadata } from '@/lib/seo/site';
 
 export async function generateMetadata(): Promise<Metadata> {
+  return publicMetadata('/gallery', await pageMetadata());
+}
+
+async function pageMetadata(): Promise<Metadata> {
   return contentMetadata((await getGalleryPage()).seo, {
     title: 'Gallery',
     description: 'A glimpse of our events: photos from the talks, awards, workshops and community moments of the Advertising Club Madras.',

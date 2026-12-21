@@ -22,3 +22,11 @@ export const hasUnpublished = (status: SectionStatus) => status === 'draft' || s
 export const previewPath = (slug: string) => `/cms-preview/${slug}`;
 /** Previews share one tab, so it is refreshed rather than multiplied. */
 export const PREVIEW_TAB = 'cms-preview';
+
+/** One plain sentence under the status: what is saved, and what is on the website. */
+export function stateLine(status: SectionStatus, dirty: boolean, canPublish: boolean): string {
+  if (dirty) return 'You have changes that are not saved yet';
+  if (status === 'published') return 'The website shows this version';
+  if (status === 'empty') return 'Nothing saved yet';
+  return canPublish ? 'Saved as a draft. Publish to put it on the website' : 'Saved as a draft. A publisher puts it on the website';
+}

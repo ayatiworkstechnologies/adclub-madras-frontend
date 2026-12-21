@@ -127,13 +127,13 @@ html.lenis body { height: auto; }
 
 /*
  * Pre-hydration animation states.
- * `html.js` is set by an inline script before first paint, so server-rendered
- * content never flashes before GSAP takes over. Elements are only hidden when
- * motion is allowed; GSAP adds `is-anim-ready` to the scope once it owns the
- * initial state. The fallback keyframe reveals content if scripts never run.
+ * Applied before first paint when scripts can run (`scripting: enabled`), so server-rendered
+ * content never flashes before GSAP takes over (browsers without the query show it at once).
+ * Elements are only hidden when motion is allowed; GSAP adds `is-anim-ready` to the scope
+ * once it owns the initial state. The fallback keyframe reveals content if scripts never run.
  */
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-anim-scope]:not(.is-anim-ready) [data-anim-hide] {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-anim-scope]:not(.is-anim-ready) [data-anim-hide] {
     opacity: 0;
     animation: anim-fallback-reveal 0.6s 3.5s forwards;
   }

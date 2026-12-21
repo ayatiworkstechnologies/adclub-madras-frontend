@@ -1,7 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { requireMember } from '@/lib/auth/session';
-import { getHeaderContent } from '@/services/homepage.service';
+import { siteSettings } from '@/data/settings';
 
 const common = [
   { label: 'Dashboard', href: '/member/dashboard' },
@@ -18,6 +19,8 @@ const common = [
 // prerender/instant validation (Next 16 Cache Components migration step).
 export const instant = false;
 
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
   const user = await requireMember();
 
@@ -29,7 +32,8 @@ export default async function MemberLayout({ children }: { children: React.React
         ? [...common, { label: 'PGDA materials', href: '/member/resources/pgda' }]
         : common;
 
-  const header = await getHeaderContent();
+  // The member area (a later module) does not depend on the CMS.
+  const header = siteSettings.header;
 
   return (
     <>

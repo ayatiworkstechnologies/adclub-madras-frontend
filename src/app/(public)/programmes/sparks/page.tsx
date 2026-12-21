@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ProgrammeSections } from '@/components/sections/programmes/ProgrammeSections';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { SITE_METADATA } from '@/lib/constants/site-metadata';
@@ -14,5 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SparksPage() {
   const { content } = await getProgrammePage('sparks');
-  return <ProgrammeSections content={content ?? { title: TITLE, paragraphs: [] }} />;
+  // No page until the CMS has published content for it.
+  if (!content) notFound();
+  return <ProgrammeSections content={content} />;
 }

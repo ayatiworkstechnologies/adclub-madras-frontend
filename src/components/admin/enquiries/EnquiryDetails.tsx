@@ -6,8 +6,10 @@ import { ConfirmDialog, Dialog } from '@/components/admin/ui/Dialog';
 import { SelectField, TextAreaField } from '@/components/admin/ui/Field';
 import { formatDateTime } from '@/lib/admin/format';
 import { adminErrorMessage } from '@/lib/api/adminError';
+import { API_BASE_PATH } from '@/lib/config/api';
 import { deleteEnquiry, updateEnquiry } from '@/lib/api/enquiries';
 import type { EnquiryItem, EnquiryStatus } from '@/types/admin';
+import { JobDecision } from './JobDecision';
 import { EnquiryTag, STATUS_OPTIONS } from './status';
 
 const NOTE_MAX = 2000;
@@ -16,16 +18,18 @@ interface Props {
   item: EnquiryItem;
   open: boolean;
   canManage: boolean;
+  /** May turn a submitted job into a listing, or reject it. */
+  canHandleJobs: boolean;
   onClose: () => void;
   /** Something changed on the server; the text says what. */
   onDone: (message: string) => void;
 }
 
 /** One enquiry, with its status and an internal note. */
-export function EnquiryDetails({ item, open, canManage, onClose, onDone }: Props) {
+export function EnquiryDetails({ item, open, canManage, canHandleJobs, onClose, onDone }: Props) {
   const [status, setStatus] = useState<EnquiryStatus>(item.status);
   const [note, setNote] = useState(item.note);
-  const [busy, setBusy] = useState<'save' | 'delete' | null>(null);
+  const [busy, setBusy] = useState<'save' | 'delete' | 'draft' | 'reject' | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -98,15 +102,33 @@ export function EnquiryDetails({ item, open, canManage, onClose, onDone }: Props
             </>
           ) : (
             <>
+              {item.source === 'job' && (
+                <>
+                  <dt>Job title</dt>
+                  <dd>{item.profile}</dd>
+                </>
+              )}
               <dt>Company</dt>
               <dd>{item.company || 'Not given'}</dd>
-              <dt>Message</dt>
+              <dt>{item.source === 'job' ? 'Details' : 'Message'}</dt>
               <dd className="whitespace-pre-line">{item.message}</dd>
+              {item.logo_id && (
+                <>
+                  <dt>Logo</dt>
+                  <dd>
+                    <a href={`${API_BASE_PATH}/admin/media/${item.logo_id}/files/original`} target="_blank" rel="noopener noreferrer" className="inline-block">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a private file, read with the session */}
+                      <img src={`${API_BASE_PATH}/admin/media/${item.logo_id}/files/thumb`} alt={`Logo of ${item.company}`} className="max-h-24 max-w-full border border-ink/25 object-contain" />
+                    </a>
+                    <span className="block text-base text-ink/75">In the Media Library, private until its job is published.</span>
+                  </dd>
+                </>
+              )}
             </>
           )}
           <dt>Received</dt>
           <dd>
-            {formatDateTime(item.created_at)}, from the {item.source === 'pgda' ? 'PGDA' : 'Contact'} page
+            {formatDateTime(item.created_at)}, from the {{ pgda: 'PGDA', contact: 'Contact', job: 'Careers' }[item.source]} page
           </dd>
           {item.handled_at && (
             <>
@@ -128,6 +150,7 @@ export function EnquiryDetails({ item, open, canManage, onClose, onDone }: Props
             </>
           )}
         </dl>
+        {item.job && <JobDecision item={item} job={item.job} canHandle={canHandleJobs} busy={busy} onBusy={setBusy} onError={setError} onDone={onDone} />}
         {canManage && (
           <div className="mt-5 space-y-4 border-t border-ink/25 pt-5">
             <SelectField label="Status" value={status} options={STATUS_OPTIONS} disabled={busy !== null} onChange={(e) => setStatus(e.target.value as EnquiryStatus)} />

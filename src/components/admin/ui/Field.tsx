@@ -57,11 +57,21 @@ export function TextField({ label, hint, error, className, required, ...rest }: 
   );
 }
 
+/** Grows with its text (where the browser supports it), from `rows` lines up to most of the screen, so nothing typed is hidden. */
 export function TextAreaField({ label, hint, error, className, required, rows = 4, ...rest }: FieldProps & ComponentProps<'textarea'>) {
   const id = useId();
   return (
     <Field id={id} label={label} hint={hint} error={error} required={required} className={className}>
-      <textarea id={id} rows={rows} aria-required={required || undefined} aria-invalid={!!error} aria-describedby={describedBy(id, hint, error)} className={cn(control(error), 'block py-2')} {...rest} />
+      <textarea
+        id={id}
+        rows={rows}
+        aria-required={required || undefined}
+        aria-invalid={!!error}
+        aria-describedby={describedBy(id, hint, error)}
+        style={{ minHeight: `calc(${rows}lh + 1rem + 4px)` }}
+        className={cn(control(error), 'block max-h-[70vh] py-2 [field-sizing:content]')}
+        {...rest}
+      />
     </Field>
   );
 }

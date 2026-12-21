@@ -1,4 +1,8 @@
-import { Check, UserRound } from 'lucide-react';
+import Link from 'next/link';
+import { BriefcaseBusiness, Check, FileCheck2, ScrollText, UserRound } from 'lucide-react';
+import { activityColumns } from '@/components/admin/audit/columns';
+import { StatusTag } from '@/components/admin/content/status';
+import { JobTag } from '@/components/admin/enquiries/status';
 import { DataTable, type Column } from '@/components/admin/ui/DataTable';
 import { Panel } from '@/components/admin/ui/Panel';
 import { LoadingRegion, Skeleton } from '@/components/admin/ui/Skeleton';
@@ -6,7 +10,7 @@ import { AdminEmpty, AdminError } from '@/components/admin/ui/States';
 import { formatDateTime } from '@/lib/admin/format';
 import { adminGet } from '@/lib/api/admin.server';
 import { cn } from '@/lib/utils/cn';
-import type { DashboardSummary as Summary, RecentSignIn } from '@/types/admin';
+import type { DashboardSummary as Summary, RecentDraft, RecentJob, RecentSignIn } from '@/types/admin';
 
 const signInColumns: Column<RecentSignIn>[] = [
   { id: 'name', header: 'Name', cell: (r) => <span className="font-semibold">{r.full_name}</span> },
@@ -14,8 +18,53 @@ const signInColumns: Column<RecentSignIn>[] = [
   { id: 'time', header: 'Last login', align: 'right', cell: (r) => <time dateTime={r.last_login_at}>{formatDateTime(r.last_login_at)}</time> },
 ];
 
+const link = 'underline decoration-ink/40 underline-offset-4 hover:decoration-ink';
+
+const draftColumns: Column<RecentDraft>[] = [
+  {
+    id: 'draft',
+    header: 'Draft',
+    cell: (d) => (
+      <>
+        <Link href={`/admin/pages/${d.page_slug}/${d.key}`} className={cn('font-semibold', link)}>
+          {d.label}
+        </Link>
+        <span className="block text-base text-ink/75">{d.page_title}</span>
+      </>
+    ),
+  },
+  { id: 'status', header: 'Status', cell: (d) => <StatusTag status={d.status} /> },
+  {
+    id: 'saved',
+    header: 'Last saved',
+    align: 'right',
+    cell: (d) => (
+      <>
+        {d.updated_at && <time dateTime={d.updated_at}>{formatDateTime(d.updated_at)}</time>}
+        {d.updated_by && <span className="block text-base text-ink/75">by {d.updated_by}</span>}
+      </>
+    ),
+  },
+];
+
+const jobColumns: Column<RecentJob>[] = [
+  {
+    id: 'job',
+    header: 'Job',
+    cell: (j) => (
+      <>
+        <span className="font-semibold">{j.title}</span>
+        <span className="block text-base text-ink/75">{j.company}</span>
+      </>
+    ),
+  },
+  { id: 'state', header: 'Status', cell: (j) => <JobTag state={j.state} /> },
+  { id: 'time', header: 'Received', align: 'right', cell: (j) => <time dateTime={j.created_at}>{formatDateTime(j.created_at)}</time> },
+];
+
 interface Figure {
   label: string;
+  href?: string;
   value: number;
   note?: string;
   alert?: boolean;
@@ -24,11 +73,17 @@ interface Figure {
 /** One ruled strip of figures, rather than a card for each number. */
 function Figures({ items }: { items: Figure[] }) {
   return (
-    <dl className="grid border-2 border-ink bg-white md:grid-cols-3">
+    <dl className={cn('grid border-2 border-ink bg-white', items.length === 2 && 'md:grid-cols-2', items.length === 3 && 'md:grid-cols-3')}>
       {items.map((item, i) => (
         <div key={item.label} className={cn('flex flex-row-reverse items-center justify-end gap-4 px-5 py-4', i > 0 && 'border-ink max-md:border-t-2 md:border-l-2')}>
           <dt className="min-w-0 leading-tight font-semibold">
-            {item.label}
+            {item.href ? (
+              <Link href={item.href} className={link}>
+                {item.label}
+              </Link>
+            ) : (
+              item.label
+            )}
             {item.note && <span className="block text-base font-normal text-ink/75">{item.note}</span>}
           </dt>
           <dd className={cn('min-w-8 text-center font-poster text-[2.75rem] leading-none tabular-nums', item.alert ? 'text-danger' : 'text-green')}>{item.value}</dd>
@@ -54,10 +109,83 @@ export async function DashboardSummary() {
     );
   }
 
-  const { own_access, accounts, security } = result.data;
+  const { own_access, accounts, security, content, enquiries, activity } = result.data;
+  const waiting: Figure[] = [
+    ...(content ? [{ label: 'Drafts to publish', value: content.drafts, href: '/admin/pages', note: content.drafts > 0 ? 'Not on the website yet' : 'Everything is published' }] : []),
+    ...(enquiries
+      ? [
+          { label: 'New enquiries', value: enquiries.new, href: '/admin/enquiries', note: 'Waiting for an answer' },
+          { label: 'Jobs to check', value: enquiries.jobs_waiting, href: '/admin/enquiries?source=job', note: 'Sent from the Careers page' },
+        ]
+      : []),
+  ];
 
   return (
     <div className="space-y-6 lg:space-y-8">
+      {waiting.length > 0 && <Figures items={waiting} />}
+
+      {content && (
+        <Panel title="Published content" description="On the website now, counted from the CMS.">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 @2xl:grid-cols-4 @5xl:grid-cols-6">
+            {[{ href: '/admin/pages', label: 'Page sections', published: content.sections_published }, ...content.collections.map((c) => ({ ...c, href: `/admin/pages/${c.page_slug}/${c.key}` }))].map((c) => (
+              <div key={c.href} className="flex flex-col-reverse justify-end border-l-4 border-yellow pl-3">
+                <dt className="leading-tight">
+                  <Link href={c.href} className={link}>
+                    {c.label}
+                  </Link>
+                </dt>
+                <dd className="text-2xl leading-tight font-bold tabular-nums">{c.published}</dd>
+              </div>
+            ))}
+          </dl>
+        </Panel>
+      )}
+
+      <div className={cn('grid items-start gap-6 lg:gap-8', content && enquiries && 'xl:grid-cols-2')}>
+        {content && (
+          <Panel title="Latest drafts" padded={false}>
+            <DataTable
+              caption="Drafts that are not on the website, newest first"
+              columns={draftColumns}
+              rows={content.recent_drafts}
+              rowKey={(d) => `${d.page_slug}/${d.key}`}
+              empty={<AdminEmpty icon={<FileCheck2 aria-hidden size={32} strokeWidth={1.5} />} title="No drafts waiting" description="Saved changes appear here until they are published." />}
+            />
+          </Panel>
+        )}
+        {enquiries && (
+          <Panel title="Job submissions" padded={false}>
+            <DataTable
+              caption="Jobs sent from the Careers page, newest first"
+              columns={jobColumns}
+              rows={enquiries.recent_jobs}
+              rowKey={(j) => j.id}
+              empty={<AdminEmpty icon={<BriefcaseBusiness aria-hidden size={32} strokeWidth={1.5} />} title="No jobs sent yet" description="Jobs that companies send from the Careers page appear here." />}
+            />
+          </Panel>
+        )}
+      </div>
+
+      {activity && (
+        <Panel
+          title="Recent activity"
+          padded={false}
+          actions={
+            <Link href="/admin/audit-log" className={cn('font-semibold', link)}>
+              See all activity
+            </Link>
+          }
+        >
+          <DataTable
+            caption="Latest changes in the CMS"
+            columns={activityColumns}
+            rows={activity}
+            rowKey={(a) => a.id}
+            empty={<AdminEmpty icon={<ScrollText aria-hidden size={32} strokeWidth={1.5} />} title="No activity yet" description="Changes appear here as soon as someone makes them." />}
+          />
+        </Panel>
+      )}
+
       {accounts && security && (
         <Figures
           items={[

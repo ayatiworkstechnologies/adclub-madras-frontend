@@ -10,6 +10,8 @@ export interface Column<Row> {
   align?: 'left' | 'right';
   /** Needs `onSort` on the table. */
   sortable?: boolean;
+  /** Width on wide screens, e.g. `@xl:w-48`, so tables on one screen line up. */
+  width?: string;
 }
 
 export interface Sort {
@@ -57,7 +59,7 @@ export function DataTable<Row>({ caption, columns, rows, rowKey, empty, loading 
                   role="columnheader"
                   scope="col"
                   aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined}
-                  className={cn('font-bold @xl:px-5 @xl:py-2.5', canSort ? 'px-4 pt-2 sm:px-5' : '@max-xl:sr-only', right(c))}
+                  className={cn('font-bold @xl:px-5 @xl:py-2.5', canSort ? 'px-4 pt-2 sm:px-5' : '@max-xl:sr-only', right(c), c.width)}
                 >
                   {canSort ? (
                     <button type="button" onClick={() => onSort({ id: c.id, direction: sorted === 'asc' ? 'desc' : 'asc' })} className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 hover:underline">

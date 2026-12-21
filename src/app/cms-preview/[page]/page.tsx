@@ -31,6 +31,11 @@ import { CareersBoard } from '@/components/sections/careers/CareersBoard';
 import { HeadlineList } from '@/components/sections/headline/HeadlineList';
 import { PressList } from '@/components/sections/press/PressList';
 import { careersFromCms } from '@/lib/cms/careers';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { PolicyView } from '@/components/sections/legal/PolicyPage';
+import { legalFromCms, POLICIES, type PolicyKey } from '@/lib/cms/legal';
+import { settingsFromCms } from '@/lib/cms/settings';
 import { headlineFromCms, pressFromCms } from '@/lib/cms/news';
 import type { PublishedPage } from '@/types/content';
 
@@ -121,6 +126,44 @@ function Headline({ content }: { content: PublishedPage }) {
   );
 }
 
+/** The header, menu and footer with the draft settings, around a note. */
+function Settings({ content }: { content: PublishedPage }) {
+  const settings = settingsFromCms(content);
+  return (
+    <>
+      {/* Not sticky here: the preview bar holds the top. */}
+      <div className="relative">
+        <Header content={{ ...settings.header, logo: { ...settings.header.logo, image: settings.logo } }} />
+      </div>
+      <main id="main" className="paper-tile">
+        <p className="mx-auto max-w-page px-gutter py-24 text-lg">
+          Every page shows this header and footer. Open the menu to check its links. Page titles end with “{settings.seo?.title || settings.name}”.
+        </p>
+      </main>
+      <Footer settings={settings} />
+    </>
+  );
+}
+
+/** One policy at a time, chosen with `?policy=`. */
+function Legal({ content, query }: ViewProps) {
+  const pages = legalFromCms(content);
+  const keys = Object.keys(POLICIES) as PolicyKey[];
+  const policy = keys.find((k) => k === query.policy) ?? keys[0];
+  return (
+    <main>
+      <nav aria-label="Policies" className="flex flex-wrap gap-4 border-b-2 border-ink bg-ivory px-4 py-3 sm:px-6">
+        {keys.map((k) => (
+          <Link key={k} href={`/cms-preview/legal?policy=${k}`} aria-current={k === policy ? 'page' : undefined} className="font-bold underline-offset-4 aria-[current=page]:underline">
+            {pages.documents[k]?.title ?? POLICIES[k].design.title}
+          </Link>
+        ))}
+      </nav>
+      <PolicyView policy={policy} pages={pages} />
+    </main>
+  );
+}
+
 function About({ content }: { content: PublishedPage }) {
   return (
     <main>
@@ -148,6 +191,8 @@ const PAGES: Record<string, ComponentType<ViewProps>> = {
   events: Events,
   gallery: Gallery,
   membership: Membership,
+  settings: Settings,
+  legal: Legal,
   careers: Careers,
   press: Press,
   headline: Headline,

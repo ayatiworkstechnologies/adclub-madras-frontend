@@ -38,12 +38,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: the inline script below adds the `js` class before hydration.
-    <html lang="en" className={`${barlow.variable} ${fjalla.variable} ${caveat.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Marks JS as available before first paint so animated elements can start hidden (see globals.css). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    // No inline script: globals.css asks the browser whether scripts run (`scripting: enabled`).
+    // React warns about a <script> element whenever it renders this layout in the browser,
+    // which it does on "page not found" pages.
+    <html lang="en" className={`${barlow.variable} ${fjalla.variable} ${caveat.variable}`}>
       <body>{children}</body>
     </html>
   );

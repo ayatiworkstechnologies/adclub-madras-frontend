@@ -35,7 +35,7 @@ export function ContactSection({ content }: { content: ContactSectionContent }) 
 
       <div className="mt-10 grid items-stretch gap-10 lg:mt-[calc(var(--dp)*50)] lg:grid-cols-[1.65fr_1fr] lg:gap-[calc(var(--dp)*40)]">
         <ContactForm content={content.form} />
-        <OfficeCard office={content.office} />
+        {content.office && <OfficeCard office={content.office} />}
       </div>
 
       <div className="mt-12 border-2 border-ink shadow-hard lg:mt-[calc(var(--dp)*64)]">
@@ -43,6 +43,7 @@ export function ContactSection({ content }: { content: ContactSectionContent }) 
           src={content.mapEmbedUrl}
           title={content.mapTitle}
           loading="lazy"
+          allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
           className="block h-[22rem] w-full grayscale-[35%] lg:h-[calc(var(--dp)*440)]"
         />
@@ -126,7 +127,7 @@ function ContactForm({ content }: { content: ContactSectionContent['form'] }) {
   );
 }
 
-function OfficeCard({ office }: { office: ContactSectionContent['office'] }) {
+function OfficeCard({ office }: { office: NonNullable<ContactSectionContent['office']> }) {
   return (
     <aside className="relative">
       {/* Ink corner bracket, as on the Gallery and Press grids. */}
@@ -155,17 +156,21 @@ function OfficeCard({ office }: { office: ContactSectionContent['office'] }) {
           </Row>
           <Row icon={<Mail aria-hidden size={18} />} term="Email">
             {office.emails.map((email) => (
-              <a key={email} href={`mailto:${email}`} className="link-underline block w-fit break-all">
+              <a key={email} href={`mailto:${email}`} className="link-underline flex min-h-6 w-fit items-center break-all">
                 {email}
               </a>
             ))}
           </Row>
-          <Row icon={<ReceiptText aria-hidden size={18} />} term="PAN No">
-            {office.pan}
-          </Row>
-          <Row icon={<ReceiptText aria-hidden size={18} />} term="GST No">
-            {office.gst}
-          </Row>
+          {office.pan && (
+            <Row icon={<ReceiptText aria-hidden size={18} />} term="PAN No">
+              {office.pan}
+            </Row>
+          )}
+          {office.gst && (
+            <Row icon={<ReceiptText aria-hidden size={18} />} term="GST No">
+              {office.gst}
+            </Row>
+          )}
         </dl>
       </div>
     </aside>
@@ -174,12 +179,13 @@ function OfficeCard({ office }: { office: ContactSectionContent['office'] }) {
 
 function Row({ icon, term, children }: { icon: ReactNode; term: string; children: ReactNode }) {
   return (
-    <div className="flex gap-4">
-      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-yellow">{icon}</span>
-      <div className="min-w-0">
-        <dt className="font-bold uppercase text-[#168961]">{term}</dt>
-        <dd className="mt-1 font-medium">{children}</dd>
-      </div>
+    // A list row holds only its term and value; the icon sits in the term, in the left margin.
+    <div className="relative min-w-0 pl-[3.25rem]">
+      <dt className="font-bold uppercase text-[#168961]">
+        <span className="absolute left-0 top-0 mt-0.5 grid size-9 place-items-center rounded-full border-2 border-ink bg-yellow">{icon}</span>
+        {term}
+      </dt>
+      <dd className="mt-1 font-medium">{children}</dd>
     </div>
   );
 }

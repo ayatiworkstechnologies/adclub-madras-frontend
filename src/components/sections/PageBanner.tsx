@@ -1,10 +1,11 @@
 'use client';
 
 import { Fragment, useRef } from 'react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { EASE, MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
 import type { PageBannerContent } from '@/types/about';
+import type { ImageAsset } from '@/types/homepage';
 import { isDraftFile } from '@/lib/cms/media';
 
 const dp = (value: number) => `calc(var(--dp) * ${value})`;
@@ -28,13 +29,21 @@ export function PageBanner({
   content,
   className,
   taglineClassName,
+  pageHeading = true,
 }: {
   content: PageBannerContent;
   className?: string;
+  /**
+   * The headline is the page's `h1`. Detail pages (one event, one album) set this to false:
+   * their own title is the `h1`, and the banner's headline becomes a paragraph that looks the same.
+   */
+  pageHeading?: boolean;
   /** Replaces the tagline's default md+ position (top right, its longest line ending on the content edge). */
   taglineClassName?: string;
 }) {
   const root = useRef<HTMLElement>(null);
+  const Headline = pageHeading ? 'h1' : 'p';
+  const headlineText = content.headingLines.join(' ');
   const crumbs = content.breadcrumbs;
   const mobile = content.mobileImage;
   const headings = content.mobileHeadingLines
@@ -71,19 +80,7 @@ export function PageBanner({
         }`}
       >
         {mobile ? (
-          <picture className="block size-full">
-            <source media="(max-width: 767px)" srcSet={mobile.src} />
-            <Image
-              src={content.image.src}
-              alt={content.image.alt}
-              width={content.image.width}
-              height={content.image.height}
-              priority
-              unoptimized={isDraftFile(content.image.src)}
-              sizes="100vw"
-              className="size-full object-contain md:object-cover md:object-center"
-            />
-          </picture>
+          <ArtDirected wide={content.image} portrait={mobile} />
         ) : (
           <Image
             src={content.image.src}
@@ -115,7 +112,8 @@ export function PageBanner({
         </p>
         )}
 
-        <h1 id="page-banner-title" aria-label={content.headingLines.join(' ')} className={`${HEADLINE} ${
+        {/* HEADLINE sets every property the base `h1` style would, so both elements look the same. */}
+        <Headline id="page-banner-title" aria-label={pageHeading ? headlineText : undefined} className={`${HEADLINE} ${
             mobile ? 'max-md:absolute max-md:top-[calc(var(--mp)*125)] max-md:text-[calc(var(--mp)*47)]' : 'max-md:mt-3 max-md:text-[clamp(3.25rem,15vw,5.5rem)]'
           } md:absolute md:top-[calc(var(--dp)*195.3)] md:text-[calc(var(--dp)*126)]`}>
           {headings.map(({ lines, className: visibility }) => (
@@ -127,7 +125,9 @@ export function PageBanner({
               ))}
             </span>
           ))}
-        </h1>
+          {/* A paragraph cannot take aria-label, so its words are given to screen readers here. */}
+          {!pageHeading && <span className="sr-only">{headlineText}</span>}
+        </Headline>
 
         {content.tagline && (
         <p
@@ -169,5 +169,24 @@ export function PageBanner({
         </nav>
       </div>
     </section>
+  );
+}
+
+/**
+ * The wide artwork from 768px and the portrait one below, both resized by Next.js. Only the
+ * picture the screen needs is downloaded, first in line (the banner is usually the largest paint).
+ */
+function ArtDirected({ wide, portrait }: { wide: ImageAsset; portrait: ImageAsset }) {
+  const look = (image: ImageAsset, sizes: string) =>
+    getImageProps({ src: image.src, alt: wide.alt, width: image.width, height: image.height, sizes, unoptimized: isDraftFile(image.src), fetchPriority: 'high', loading: 'eager' }).props;
+  const { srcSet: wideSet, ...img } = look(wide, '100vw');
+  const { srcSet: portraitSet } = look(portrait, '(max-width: 767px) min(100vw, 34rem)');
+  return (
+    <picture className="block size-full">
+      <source media="(min-width: 768px)" srcSet={wideSet ?? wide.src} sizes="100vw" />
+      <source media="(max-width: 767px)" srcSet={portraitSet ?? portrait.src} sizes="(max-width: 767px) min(100vw, 34rem)" />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- `alt` comes with the props. */}
+      <img {...img} className="size-full object-contain md:object-cover md:object-center" />
+    </picture>
   );
 }

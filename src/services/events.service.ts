@@ -4,7 +4,7 @@ import { eventsFromCms } from '@/lib/cms/events';
 import { fetchPublishedPage } from '@/lib/cms/published';
 import { contentTag } from '@/lib/cms/tags';
 import { CMS_API_URL } from '@/lib/config/server';
-import { currentEvents } from '@/lib/events/timing';
+import { currentEvents, latestEvents } from '@/lib/events/timing';
 import { MAX_FEATURED_EVENTS } from '@/lib/utils/events';
 import type { PublishedSeo } from '@/types/content';
 import type { ClubEvent, EventsPageSections } from '@/types/events';
@@ -54,9 +54,22 @@ export async function getEventBySlug(slug: string): Promise<ClubEvent | undefine
   return find((await loadPublishedEvents(CMS_API_URL)).content.list?.events);
 }
 
-/** For the homepage tickets: events on now or still to come, soonest first. */
-export function featuredEvents(events: ClubEvent[], now = Date.now()): EventItem[] {
-  return currentEvents(events, now)
+/** The homepage tickets, and whether they are past events (headed "Recent Events"). */
+export interface FeaturedEvents {
+  events: EventItem[];
+  recent: boolean;
+}
+
+/**
+ * For the homepage tickets: events on now or still to come, soonest first, at most four. When
+ * there are none, the four latest published events, newest first, so the tickets always show;
+ * the section is then headed as recent events. Only an empty calendar shows the section's
+ * "coming soon" message.
+ */
+export function featuredEvents(events: ClubEvent[], now = Date.now()): FeaturedEvents {
+  const current = currentEvents(events, now);
+  const recent = current.length === 0;
+  const shown = (recent ? latestEvents(events) : current)
     .slice(0, MAX_FEATURED_EVENTS)
     .map((event) => ({
       id: event.id,
@@ -69,13 +82,14 @@ export function featuredEvents(events: ClubEvent[], now = Date.now()): EventItem
       location: event.venue,
       href: event.cta.href,
     }));
+  return { events: shown, recent: recent && shown.length > 0 };
 }
 
 /**
  * The homepage's upcoming events, worked out again at least every five minutes so that an
  * event leaves the homepage soon after it ends. Publishing an event refreshes it at once.
  */
-export async function getFeaturedEvents(): Promise<EventItem[]> {
+export async function getFeaturedEvents(): Promise<FeaturedEvents> {
   'use cache';
   cacheTag(contentTag('events'));
   cacheLife({ stale: 30, revalidate: 300, expire: 60 * 60 * 24 * 365 });

@@ -2,8 +2,13 @@ import type { Metadata } from 'next';
 import { MembershipSections } from '@/components/sections/membership/MembershipSections';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { getMembershipPage } from '@/services/membership.service';
+import { publicMetadata } from '@/lib/seo/site';
 
 export async function generateMetadata(): Promise<Metadata> {
+  return publicMetadata('/membership', await pageMetadata());
+}
+
+async function pageMetadata(): Promise<Metadata> {
   return contentMetadata((await getMembershipPage()).seo, {
     title: 'Membership',
     description:

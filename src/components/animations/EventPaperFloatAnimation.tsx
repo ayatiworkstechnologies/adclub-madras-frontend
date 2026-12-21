@@ -73,7 +73,7 @@ export function EventPaperFloatAnimation({ events, label, pushpin, className }: 
           <Image src={fragment.src} alt="" width={fragment.w} height={fragment.h} sizes="52px" className="block h-auto w-full" />
         </div>
       ))}
-      <ul aria-label="Featured upcoming events" className="relative grid grid-cols-1 items-start gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 lg:static lg:block">
+      <ul aria-label="Featured events" className="relative grid grid-cols-1 items-start gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 lg:static lg:block">
         {featured.map((event, index) => (
           <EventPaper key={event.id} event={event} slot={PAPER_SLOTS[index]} label={label} pushpin={pushpin} />
         ))}

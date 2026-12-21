@@ -47,7 +47,15 @@ const sections = z.object({
     second_button_label: text,
     second_button_link: text,
   }),
-  'upcoming-events': z.object({ heading: text, description: text, button_label: text, button_link: text, empty_message: text }),
+  'upcoming-events': z.object({
+    heading: text,
+    // Absent from content saved before the field existed; the API then gives its default.
+    recent_heading: text.optional(),
+    description: text,
+    button_label: text,
+    button_link: text,
+    empty_message: text,
+  }),
   gallery: z.object({ heading: text, description: text, button_label: text, button_link: text }),
 });
 
@@ -174,6 +182,13 @@ export function homepageFromCms(page: PublishedPage, { draft = false } = {}): Ho
       heading: plain(events.heading),
       headingLines: headingLines(events.heading, 'outline-highlight'),
       highlightedWord: highlighted(events.heading),
+      recentHeading: events.recent_heading
+        ? {
+            heading: plain(events.recent_heading),
+            headingLines: headingLines(events.recent_heading, 'outline-highlight'),
+            highlightedWord: highlighted(events.recent_heading),
+          }
+        : undefined,
       description: events.description,
       emptyMessage: events.empty_message,
       ctaLabel: events.button_label,

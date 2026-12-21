@@ -55,16 +55,16 @@ export const ADMIN_GROUPS: AdminModuleGroup[] = [
   {
     label: 'Management',
     modules: [
-      { slug: 'enquiries', label: 'Enquiries', description: 'Contact form messages and PGDA enquiries', icon: Inbox, permission: 'enquiries.view', available: true },
+      { slug: 'enquiries', label: 'Enquiries', description: 'Contact messages, PGDA enquiries and submitted jobs', icon: Inbox, permission: 'enquiries.view', available: true },
       { slug: 'media', label: 'Media Library', description: 'Images and documents used on the site', icon: FolderOpen, permission: 'media.view', available: true },
-      { slug: 'users', label: 'Users & Roles', description: 'CMS accounts and what they can do', icon: UsersRound, permission: 'users.view', available: false },
+      { slug: 'users', label: 'Users & Roles', description: 'CMS accounts and what they can do', icon: UsersRound, permission: 'users.view', available: true },
     ],
   },
   {
     label: 'Settings',
     modules: [
-      { slug: 'settings', label: 'Site Settings', description: 'Contact details, menus and social links', icon: Settings2, permission: 'settings.manage', available: false },
-      { slug: 'audit-log', label: 'Audit Logs', description: 'Who changed what, and when', icon: ScrollText, permission: 'audit.view', available: false },
+      { slug: 'settings', label: 'Site Settings', description: 'Identity, menus, footer, contact details, social links and policies', icon: Settings2, permission: 'content.view', available: true },
+      { slug: 'audit-log', label: 'Audit Logs', description: 'Who changed what, and when', icon: ScrollText, permission: 'audit.view', available: true },
     ],
   },
 ];

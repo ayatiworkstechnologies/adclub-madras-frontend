@@ -2,8 +2,13 @@ import type { Metadata } from 'next';
 import { EventsSections } from '@/components/sections/events/EventsSections';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { getEventsPage } from '@/services/events.service';
+import { publicMetadata } from '@/lib/seo/site';
 
 export async function generateMetadata(): Promise<Metadata> {
+  return publicMetadata('/events', await pageMetadata());
+}
+
+async function pageMetadata(): Promise<Metadata> {
   return contentMetadata((await getEventsPage()).seo, {
     title: 'Ad ‘Clubbin’ Calendar',
     description:

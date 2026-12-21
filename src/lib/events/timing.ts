@@ -49,3 +49,8 @@ export function currentEvents<T extends TimedEvent>(events: T[], now: number = D
     .filter((event) => eventTiming(event, now) !== 'past')
     .sort((a, b) => clubInstant(a.date, clockMinutes(a.startTime) ?? 0) - clubInstant(b.date, clockMinutes(b.startTime) ?? 0));
 }
+
+/** The most recent events first, for when nothing is on or ahead. */
+export function latestEvents<T extends TimedEvent>(events: T[]): T[] {
+  return events.toSorted((a, b) => clubInstant(b.date, clockMinutes(b.startTime) ?? 0) - clubInstant(a.date, clockMinutes(a.startTime) ?? 0));
+}

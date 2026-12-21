@@ -3,8 +3,13 @@ import { PageBanner } from '@/components/sections/PageBanner';
 import { CareersBoard } from '@/components/sections/careers/CareersBoard';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { getCareersPage } from '@/services/careers.service';
+import { publicMetadata } from '@/lib/seo/site';
 
 export async function generateMetadata(): Promise<Metadata> {
+  return publicMetadata('/careers', await pageMetadata());
+}
+
+async function pageMetadata(): Promise<Metadata> {
   return contentMetadata((await getCareersPage()).seo, {
     title: 'Careers & Job Opportunities',
     description:

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,14 +11,15 @@ import { useHeadingReveal } from '@/components/sections/about/useHeadingReveal';
 import { MEMBERSHIP_HIGHLIGHT } from '@/components/sections/membership/UnitedByCreativity';
 import { GREEN_FIELD, GREEN_FORM_GRID, GreenField, GreenFormPanel, GreenSubmit } from '@/components/ui/GreenForm';
 import { postJob } from '@/lib/api/careers';
+import { ApiRequestError } from '@/lib/api/client';
 import { isDraftFile } from '@/lib/cms/media';
 import { jobPostSchema, type JobPostInput } from '@/lib/validators/careers';
 import type { CareersSection, JobPosting } from '@/types/careers';
 
 /**
  * Careers: heading and intro, then the "Latest Jobs" board. Listings are entered by the club's
- * staff in the CMS. The public "Post a Job" form (green panel, approved design) is switched off
- * because nothing receives its submissions yet; its code is kept below for when it is.
+ * staff in the CMS. Below it, the public "Post a Job" form (green panel): staff receive its
+ * submissions under Enquiries, and nothing goes on the board by itself.
  */
 export function CareersBoard({ content }: { content: CareersSection }) {
   const ref = useRef<HTMLElement>(null);
@@ -40,6 +41,7 @@ export function CareersBoard({ content }: { content: CareersSection }) {
 
       <div className="mt-10 space-y-12 lg:mt-[calc(var(--dp)*56)] lg:space-y-[calc(var(--dp)*72)]">
         <JobsBoard content={content.jobs} />
+        <PostJobForm content={content.form} />
       </div>
     </section>
   );
@@ -114,36 +116,60 @@ function JobCard({ job, applyLabel }: { job: JobPosting; applyLabel: string }) {
   );
 }
 
-/** Switched off: see the note on `CareersBoard`. */
-export function PostJobForm({ content }: { content: CareersSection['form'] }) {
+/** How long the form has been open; robots are quicker than people. */
+const secondsSince = (start: number) => (Date.now() - start) / 1000;
+
+const FIELDS = Object.keys(jobPostSchema.shape) as (keyof JobPostInput)[];
+
+/** Messages for single fields in the server's answer. */
+function fieldProblems(error: ApiRequestError): [keyof JobPostInput, string][] {
+  const detail = (error.body as { detail?: unknown } | undefined)?.detail;
+  if (error.status !== 422 || !Array.isArray(detail)) return [];
+  return detail.flatMap(({ loc, msg }: { loc: unknown[]; msg: string }): [keyof JobPostInput, string][] => {
+    const name = FIELDS.find((field) => field === loc.at(-1));
+    return name ? [[name, name.includes('email') ? 'Enter a valid email address' : msg]] : [];
+  });
+}
+
+function PostJobForm({ content }: { content: CareersSection['form'] }) {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [problem, setProblem] = useState(content.errorMessage);
+  const opened = useRef(0);
   const {
     register,
     handleSubmit,
     reset,
+    setError,
     control,
     formState: { errors, isSubmitting },
   } = useForm<JobPostInput>({
     resolver: zodResolver(jobPostSchema),
-    defaultValues: { website: '', tagline: '', video: '', twitter_username: '' },
+    defaultValues: { website: '', tagline: '', video: '', twitter_username: '', fax: '' },
   });
   const logo = useWatch({ control, name: 'logo' });
   const logoName = logo && logo.length ? logo[0].name : '';
 
+  useEffect(() => {
+    opened.current = Date.now();
+  }, []);
+
   const onSubmit = async (data: JobPostInput) => {
     setStatus('idle');
     try {
-      await postJob(data);
+      await postJob(data, secondsSince(opened.current));
       setStatus('success');
       reset();
-    } catch {
-      setStatus('error');
+    } catch (e) {
+      const found = e instanceof ApiRequestError ? fieldProblems(e) : [];
+      found.forEach(([name, message], i) => setError(name, { message }, { shouldFocus: i === 0 }));
+      setProblem(e instanceof ApiRequestError && e.status === 429 ? e.message : content.errorMessage);
+      setStatus(found.length ? 'idle' : 'error');
     }
   };
 
   return (
     <GreenFormPanel title={content.title} subtitle={content.subtitle}>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn(GREEN_FORM_GRID, 'mt-8 lg:mt-[calc(var(--dp)*40)]')}>
+      <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className={cn(GREEN_FORM_GRID, 'mt-8 lg:mt-[calc(var(--dp)*40)]')}>
         <GreenField label="Your Email" required error={errors.email?.message}>
           {(p) => <input {...p} type="email" autoComplete="email" placeholder="Enter Your Email" {...register('email')} className={GREEN_FIELD} />}
         </GreenField>
@@ -182,13 +208,13 @@ export function PostJobForm({ content }: { content: CareersSection['form'] }) {
         <GreenField label="Website" error={errors.website?.message}>
           {(p) => <input {...p} type="url" placeholder="Enter Website URL" {...register('website')} className={GREEN_FIELD} />}
         </GreenField>
-        <GreenField label="Tagline">
+        <GreenField label="Tagline" error={errors.tagline?.message}>
           {(p) => <input {...p} placeholder="Enter Tagline" {...register('tagline')} className={GREEN_FIELD} />}
         </GreenField>
         <GreenField label="Video URL" error={errors.video?.message}>
           {(p) => <input {...p} type="url" placeholder="Enter Video URL" {...register('video')} className={GREEN_FIELD} />}
         </GreenField>
-        <GreenField label="Twitter Username">
+        <GreenField label="Twitter Username" error={errors.twitter_username?.message}>
           {(p) => <input {...p} placeholder="Enter Twitter Username" {...register('twitter_username')} className={GREEN_FIELD} />}
         </GreenField>
         <GreenField label="Company Logo" required error={errors.logo?.message as string | undefined} className="sm:col-span-2">
@@ -196,12 +222,16 @@ export function PostJobForm({ content }: { content: CareersSection['form'] }) {
             <label className={cn(GREEN_FIELD, 'flex cursor-pointer items-center gap-3 focus-within:border-yellow')}>
               <Upload aria-hidden size={18} className="shrink-0 text-yellow" />
               <span className={cn('truncate', !logoName && 'text-ivory/85')}>{logoName || 'Upload company logo'}</span>
-              <input {...p} type="file" accept="image/*" {...register('logo')} className="sr-only" />
+              <input {...p} type="file" accept="image/png,image/jpeg,image/webp" {...register('logo')} className="sr-only" />
             </label>
           )}
         </GreenField>
 
-        <GreenSubmit label={content.submitLabel} submitting={isSubmitting} status={status} successMessage={content.successMessage} errorMessage={content.errorMessage} />
+        {/* For robots. People never see it, and neither do screen readers. */}
+        <div aria-hidden className="absolute size-0 overflow-hidden opacity-0">
+          <input type="text" tabIndex={-1} autoComplete="off" {...register('fax')} />
+        </div>
+        <GreenSubmit label={content.submitLabel} submitting={isSubmitting} status={status} successMessage={content.successMessage} errorMessage={problem} />
       </form>
     </GreenFormPanel>
   );

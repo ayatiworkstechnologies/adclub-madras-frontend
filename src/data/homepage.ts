@@ -1,5 +1,4 @@
-import { FOOTER_EVENTS, FOOTER_PROGRAMMES, NAV, SITE } from '@/lib/constants/nav';
-import type { HeaderContent, HomepageContent } from '@/types/homepage';
+import type { HomepageContent } from '@/types/homepage';
 
 /**
  * Local homepage content.
@@ -8,25 +7,6 @@ import type { HeaderContent, HomepageContent } from '@/types/homepage';
  * here, never inside components. `homepage.service.ts` decides whether this
  * data or the CMS response is served.
  */
-
-export const headerContent: HeaderContent = {
-  logo: { title: `${SITE.name}, home`, href: '/' },
-  contactCta: { label: 'Contact', href: '/contact' },
-  menuLabel: { open: 'Menu', close: 'Close' },
-  primaryLinks: NAV,
-  secondaryGroups: [
-    { title: 'Programmes', links: FOOTER_PROGRAMMES },
-    { title: 'Events', links: FOOTER_EVENTS },
-  ],
-  contact: {
-    title: 'Visit the club',
-    address: SITE.address,
-    phones: SITE.phone,
-    email: SITE.email,
-  },
-  memberCta: { label: 'Members Login', href: '/login' },
-  menuTagline: 'Disrupt with distinction.',
-};
 
 export const homepageContent: HomepageContent = {
   hero: {
@@ -148,7 +128,7 @@ export const homepageContent: HomepageContent = {
         'For over four decades, MADDYs has celebrated excellence in advertising, recognising outstanding creative ideas and the talent behind them.',
         'The awards continue to bring together advertising professionals and creative agencies, encouraging innovation and recognising exceptional work.',
       ],
-      cta: { label: 'Explore MADDYS', href: '/events' },
+      cta: { label: 'Explore Events', href: '/events' },
       pencilImage: {
         src: '/images/home/maddys/pencil.webp',
         alt: 'Golden pencil engraved “MADDYS 2026, 44th Madras Advertising Club Awards”',
@@ -292,10 +272,15 @@ export const homepageContent: HomepageContent = {
     heading: 'Upcoming Events.',
     headingLines: [{ segments: [{ text: 'UPCOMING' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
     highlightedWord: 'EVENTS.',
+    recentHeading: {
+      heading: 'Recent Events.',
+      headingLines: [{ segments: [{ text: 'RECENT' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
+      highlightedWord: 'EVENTS.',
+    },
     description: 'Discover upcoming talks, creative sessions, and industry conversations that inspire, connect, and engage.',
     // Filled in from the published calendar: see `getFeaturedEvents()` in `src/services/events.service.ts`.
     events: [],
-    emptyMessage: 'New talks and sessions are being scheduled. See the full calendar for what’s coming up.',
+    emptyMessage: 'New events coming soon',
     ctaLabel: 'View All Events',
     ctaUrl: '/events',
     decorativeAssets: {

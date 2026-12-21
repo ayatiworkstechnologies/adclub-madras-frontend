@@ -41,7 +41,7 @@ export const careersContent: CareersPageContent = {
       subtitle: 'Fill the role details below',
       jobTypes: ['Full Time', 'Part Time', 'Internship'],
       submitLabel: 'Submit Job',
-      successMessage: 'Job submitted successfully!',
+      successMessage: 'Job submitted successfully! It will appear here once the club approves it.',
       errorMessage: 'Something went wrong. Please try again.',
     },
   },

@@ -3,8 +3,13 @@ import { PageBanner } from '@/components/sections/PageBanner';
 import { PressList } from '@/components/sections/press/PressList';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { getPressPage } from '@/services/press.service';
+import { publicMetadata } from '@/lib/seo/site';
 
 export async function generateMetadata(): Promise<Metadata> {
+  return publicMetadata('/press', await pageMetadata());
+}
+
+async function pageMetadata(): Promise<Metadata> {
   return contentMetadata((await getPressPage()).seo, {
     title: 'Press Release',
     description:

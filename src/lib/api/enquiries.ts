@@ -25,4 +25,8 @@ export function listEnquiries(query: EnquiryQuery, signal?: AbortSignal) {
 /** Changes only what is given. */
 export const updateEnquiry = (id: number, changes: { status?: EnquiryStatus; note?: string }) =>
   api<EnquiryItem>(`${BASE}/${id}`, { method: 'PATCH', body: JSON.stringify(changes) });
+/** Makes a careers listing from a submitted job, as a draft. `check` names the fields to look at. */
+export const createJobDraft = (id: number) => api<{ key: string; check: string[] }>(`${BASE}/${id}/job`, { method: 'POST' });
+/** Turns a submitted job down, and deletes the draft made from it. */
+export const rejectJob = (id: number) => api<EnquiryItem>(`${BASE}/${id}/job/reject`, { method: 'POST' });
 export const deleteEnquiry = (id: number) => api<void>(`${BASE}/${id}`, { method: 'DELETE' });

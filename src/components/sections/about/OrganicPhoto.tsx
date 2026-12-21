@@ -1,7 +1,9 @@
 'use client';
 
 import { useId, useRef, type CSSProperties } from 'react';
+import { getImageProps } from 'next/image';
 import { MEDIA, gsap, useGSAP } from '@/components/animations/gsap';
+import { isDraftFile } from '@/lib/cms/media';
 import { cn } from '@/lib/utils/cn';
 import type { ImageAsset } from '@/types/homepage';
 import { ORGANIC_FRAME as F } from './legacy-artwork';
@@ -62,6 +64,10 @@ export function OrganicPhoto({ photo, className, style }: { photo: ImageAsset; c
     { scope: ref },
   );
 
+  // An SVG <image> takes one address, so it gets the optimised copy for a sharp 2x display
+  // (the photo is never wider than about 480px) rather than the full-size upload.
+  const href = isDraftFile(photo.src) ? photo.src : getImageProps({ src: photo.src, alt: '', width: 480, height: Math.round((480 * F.image.height) / F.image.width) }).props.src;
+
   return (
     <div ref={ref} data-organic-photo className={cn('relative', className)} style={style}>
       <svg
@@ -80,7 +86,7 @@ export function OrganicPhoto({ photo, className, style }: { photo: ImageAsset; c
           <g data-op-enter>
             <g data-op-hover>
               <image
-                href={photo.src}
+                href={href}
                 x={F.image.x}
                 y={F.image.y}
                 width={F.image.width}

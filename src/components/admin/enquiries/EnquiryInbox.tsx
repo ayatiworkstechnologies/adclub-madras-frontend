@@ -14,18 +14,18 @@ import { formatDateTime } from '@/lib/admin/format';
 import { adminErrorMessage } from '@/lib/api/adminError';
 import { listEnquiries, type EnquiryQuery } from '@/lib/api/enquiries';
 import { cn } from '@/lib/utils/cn';
-import type { EnquiryItem, EnquiryPage } from '@/types/admin';
+import type { EnquiryItem, EnquiryPage, EnquirySource } from '@/types/admin';
 import { EnquiryDetails } from './EnquiryDetails';
-import { EnquiryTag, SOURCE_LABELS, SOURCE_OPTIONS, STATUS_OPTIONS } from './status';
+import { EnquiryTag, JobTag, SOURCE_LABELS, SOURCE_OPTIONS, STATUS_OPTIONS } from './status';
 
 const EVERYTHING: EnquiryQuery = { search: '', status: '', source: '', page: 1 };
 const FILTER = [{ value: '', label: 'All except spam' }, ...STATUS_OPTIONS];
 const FORMS = [{ value: '', label: 'Every form' }, ...SOURCE_OPTIONS];
 
 /** Enquiries from the website's forms: search, filter, read and handle. */
-export function EnquiryInbox({ canManage }: { canManage: boolean }) {
+export function EnquiryInbox({ canManage, canHandleJobs, initialSource }: { canManage: boolean; canHandleJobs: boolean; initialSource: EnquirySource | '' }) {
   const notify = useToast();
-  const [query, setQuery] = useState(EVERYTHING);
+  const [query, setQuery] = useState<EnquiryQuery>({ ...EVERYTHING, source: initialSource });
   const [search, setSearch] = useState('');
   const [version, setVersion] = useState(0);
   const [result, setResult] = useState<{ key: string; data: EnquiryPage | null; error: string | null }>({ key: '', data: null, error: null });
@@ -85,7 +85,7 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
       cell: (e) => (
         <>
           <span className="block">{SOURCE_LABELS[e.source] ?? e.source}</span>
-          <span className="block max-w-[22rem] truncate text-base text-ink/75">{e.source === 'pgda' ? e.profile : e.company || e.message}</span>
+          <span className="block max-w-[22rem] truncate text-base text-ink/75">{e.source === 'contact' ? e.company || e.message : e.profile}</span>
         </>
       ),
     },
@@ -100,12 +100,19 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
       ),
     },
     { id: 'received', header: 'Received', cell: (e) => formatDateTime(e.created_at) },
-    { id: 'status', header: 'Status', cell: (e) => <EnquiryTag status={e.status} /> },
+    { id: 'status', header: 'Status', cell: (e) => (
+        <span className="inline-flex flex-wrap gap-1.5 @max-xl:justify-end">
+          {/* Spam has no job to decide on. */}
+          {!(e.job && e.status === 'new') && <EnquiryTag status={e.status} />}
+          {e.job && e.status !== 'spam' && <JobTag state={e.job.state} />}
+        </span>
+      ),
+    },
   ];
 
   return (
     <>
-      <PageHeader title="Enquiries" description="Messages from the Contact page and enquiries from the PGDA page. Personal details: share them only with those who answer." />
+      <PageHeader title="Enquiries" description="Messages from the Contact page, PGDA enquiries, and jobs sent from the Careers page. Personal details: share them only with those who answer." />
       <Panel title={data && data.new > 0 ? `${data.new} waiting for an answer` : 'Received enquiries'} padded={false}>
         <FilterBar
           searchLabel="Search by name, number, email, company, message, profile or note"
@@ -143,7 +150,7 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
                     action={<AdminButton onClick={clear}>Clear filters</AdminButton>}
                   />
                 ) : (
-                  <AdminEmpty icon={<Inbox aria-hidden size={32} strokeWidth={1.5} />} title="No enquiries yet" description="They appear here as soon as someone sends the form on the Contact or PGDA page." />
+                  <AdminEmpty icon={<Inbox aria-hidden size={32} strokeWidth={1.5} />} title="No enquiries yet" description="They appear here as soon as someone sends a form on the Contact, PGDA or Careers page." />
                 )
               }
             />
@@ -151,7 +158,7 @@ export function EnquiryInbox({ canManage }: { canManage: boolean }) {
           </div>
         )}
       </Panel>
-      {details && <EnquiryDetails key={details.visit} item={details.item} open={details.open} canManage={canManage} onClose={close} onDone={done} />}
+      {details && <EnquiryDetails key={details.visit} item={details.item} open={details.open} canManage={canManage} canHandleJobs={canHandleJobs} onClose={close} onDone={done} />}
     </>
   );
 }

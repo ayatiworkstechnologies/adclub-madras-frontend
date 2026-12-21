@@ -4,7 +4,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { ArrowCta } from '@/components/ui/ArrowCta';
 import { cn } from '@/lib/utils/cn';
-import { FOOTER_CREDIT, FOOTER_EVENTS, FOOTER_PROGRAMMES, FOOTER_QUICK_LINKS, LEGAL, SITE, SOCIAL } from '@/lib/constants/nav';
+import { isDraftFile } from '@/lib/cms/media';
+import type { SiteSettings } from '@/types/settings';
 
 /* Desktop artboard helpers (1440 design, footer starts at y = 6043). */
 const dp = (value: number) => `calc(var(--dp) * ${value})`;
@@ -12,6 +13,8 @@ const artLeft = (x: number) => `calc(50% + var(--dp) * ${x - 720})`;
 /** Absolute desktop placement as CSS vars, consumed by `lg:left-(--fx) lg:top-(--fy)`. */
 const place = (x: number, y: number) => ({ '--fx': artLeft(x), '--fy': dp(y) }) as CSSProperties;
 const PLACED = 'lg:absolute lg:left-(--fx) lg:top-(--fy)';
+/** Desktop x of the three link columns. */
+const COLUMN_X = [395, 615, 835];
 
 const SOCIAL_ICONS = {
   LinkedIn: {
@@ -63,12 +66,16 @@ function LinkColumn({ title, links, x }: { title: string; links: { label: string
  * Desktop (>=1024px) reproduces the 1440 artboard (517px tall) with `--dp`:
  * the yellow stadium ring bleeding off the left edge around the logo and
  * tagline, four ruled columns (Quick Links, Programmes, Events, Address),
- * the social icons, the Contact / Member Login buttons, and the torn green
- * strip with the copyright, legal links and credit. Below 1024px the same
- * parts stack: ring + brand, a two/four-column link grid, contact block, strip.
+ * the social icons, the Contact button, and the torn green strip with the
+ * copyright, legal links and credit. Below 1024px the same parts stack: ring +
+ * brand, a two/four-column link grid, contact block, strip. Everything comes from
+ * the site settings; a part whose settings are unpublished is left out. Members
+ * Login returns with the Member Portal, after this release.
  */
-export function Footer() {
-  const phones = SITE.phone.map((p) => ({ label: p.replace(/^(\d{3}) /, '$1 - '), href: `tel:${p.replace(/\s+/g, '')}` }));
+export function Footer({ settings }: { settings: SiteSettings }) {
+  const { name, footer, contact, social } = settings;
+  const phones = (contact?.phones ?? []).map((p) => ({ label: p.replace(/^(\d{3}) /, '$1 - '), href: `tel:${p.replace(/\s+/g, '')}` }));
+  const legal = footer?.legalLinks ?? [];
   return (
     <footer className="@container paper-tile relative isolate overflow-x-clip text-ink">
       <div className="relative [--dp:calc(min(100cqw,1440px)/1440)] lg:h-[calc(var(--dp)*517)]">
@@ -84,27 +91,35 @@ export function Footer() {
               className="absolute -left-(--gutter) top-1/2 h-10 w-5 -translate-y-1/2 rounded-r-full bg-yellow lg:left-0 lg:top-[calc(var(--dp)*138)] lg:h-[calc(var(--dp)*78)] lg:w-[calc(var(--dp)*39.1)] lg:translate-y-0"
             />
             <div className={cn('relative', PLACED)} style={place(102, 101)}>
-              <Link href="/" aria-label={`${SITE.name}, home`} className="block w-fit rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-                <Logo title={SITE.name} className="h-auto w-[7.5rem] lg:w-[calc(var(--dp)*136)]" />
+              <Link href="/" aria-label={`${name}, home`} className="block w-fit rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+                {settings.logo ? (
+                  <Image src={settings.logo.src} alt={name} width={settings.logo.width} height={settings.logo.height} unoptimized={isDraftFile(settings.logo.src)} className="h-auto w-[7.5rem] lg:w-[calc(var(--dp)*136)]" />
+                ) : (
+                  <Logo title={name} className="h-auto w-[7.5rem] lg:w-[calc(var(--dp)*136)]" />
+                )}
               </Link>
-              <p className="mt-3 max-w-[12.5rem] font-display text-base font-bold capitalize leading-[1.1875] tracking-[0.04em] lg:mt-[calc(var(--dp)*14.6)] lg:max-w-[calc(var(--dp)*200)] lg:text-[max(14px,calc(var(--dp)*16))]">
-                {SITE.tagline}
-              </p>
+              {settings.tagline && (
+                <p className="mt-3 max-w-[12.5rem] font-display text-base font-bold capitalize leading-[1.1875] tracking-[0.04em] lg:mt-[calc(var(--dp)*14.6)] lg:max-w-[calc(var(--dp)*200)] lg:text-[max(14px,calc(var(--dp)*16))]">
+                  {settings.tagline}
+                </p>
+              )}
             </div>
           </div>
         </div>
 
         {/* ---------------- Link columns + address ---------------- */}
         <div className="container-frame mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-[1fr_1fr_1fr_auto] lg:static lg:mt-0 lg:block lg:p-0">
-          <LinkColumn title="Quick Links" links={FOOTER_QUICK_LINKS} x={395} />
-          <LinkColumn title="Programmes" links={FOOTER_PROGRAMMES} x={615} />
-          <LinkColumn title="Events" links={FOOTER_EVENTS} x={835} />
+          {/* Three columns fit the desktop artboard. */}
+          {(footer?.columns ?? []).slice(0, COLUMN_X.length).map((column, i) => (
+            <LinkColumn key={i} title={column.title} links={column.links} x={COLUMN_X[i]} />
+          ))}
 
           <div className={cn('col-span-2 sm:col-span-3 md:col-span-1', PLACED)} style={place(1055, 47)}>
-            <ColumnHeading inset={3.6}>Address</ColumnHeading>
+            {footer && <ColumnHeading inset={3.6}>{footer.addressTitle}</ColumnHeading>}
+            {contact && (
             <address className={cn(TEXT, 'mt-3 space-y-3 not-italic lg:mt-[calc(var(--dp)*12)] lg:space-y-[calc(var(--dp)*16)]')}>
               <p>
-                {SITE.addressLines.map((line) => (
+                {contact.addressLines.map((line) => (
                   <span key={line} className="block">
                     {line}
                   </span>
@@ -121,15 +136,17 @@ export function Footer() {
                 ))}
               </p>
               <p>
-                <a href={`mailto:${SITE.email}`} className={cn(LINK, '[overflow-wrap:anywhere] md:[overflow-wrap:normal]')}>
-                  {SITE.email}
+                <a href={`mailto:${contact.email}`} className={cn(LINK, '[overflow-wrap:anywhere] md:[overflow-wrap:normal]')}>
+                  {contact.email}
                 </a>
               </p>
             </address>
+            )}
 
             {/* Social */}
+            {social && (
             <ul aria-label="Social media" className="mt-8 flex items-center gap-3 lg:absolute lg:left-0 lg:top-[calc(var(--dp)*200)] lg:mt-0 lg:gap-[calc(var(--dp)*12.1)]">
-              {SOCIAL.map((s) => {
+              {social.map((s) => {
                 const icon = SOCIAL_ICONS[s.label];
                 const svg = (
                   <svg viewBox={icon.viewBox} aria-hidden className="h-6 w-auto lg:h-[calc(var(--dp)*24)]">
@@ -139,7 +156,7 @@ export function Footer() {
                 return (
                   <li key={s.label}>
                     {s.href ? (
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${SITE.name} on ${s.label}`} className="block rounded-xs transition-[color,translate] duration-300 hover:-translate-y-0.5 hover:text-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${name} on ${s.label}`} className="block rounded-xs transition-[color,translate] duration-300 hover:-translate-y-0.5 hover:text-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
                         {svg}
                       </a>
                     ) : (
@@ -151,37 +168,41 @@ export function Footer() {
                 );
               })}
             </ul>
+            )}
           </div>
         </div>
 
-        {/* ---------------- Contact / Member Login ---------------- */}
-        <div className="container-frame mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 pl-[calc(var(--gutter)+6px)] lg:static lg:mt-0 lg:block lg:p-0">
-          <div className={PLACED} style={place(1055, 320)}>
-            <ArrowCta cta={{ label: 'Contact', href: '/contact' }} frame="offset" arrow={false} press />
+        {/* ---------------- Contact button ---------------- */}
+        {footer?.button && (
+          <div className="container-frame mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 pl-[calc(var(--gutter)+6px)] lg:static lg:mt-0 lg:block lg:p-0">
+            <div className={PLACED} style={place(1055, 320)}>
+              <ArrowCta cta={footer.button} frame="offset" arrow={false} press />
+            </div>
           </div>
-          <div className={PLACED} style={place(1217, 320)}>
-            <ArrowCta cta={{ label: 'Members Login', href: '/login' }} frame="offset" tone="ink" arrow={false} press />
-          </div>
-        </div>
+        )}
 
         {/* ---------------- Torn green strip ---------------- */}
         <div className="relative mt-14 pb-7 pt-14 lg:absolute lg:inset-x-0 lg:top-[calc(var(--dp)*405.2)] lg:mt-0 lg:h-[calc(var(--dp)*111.8)] lg:p-0">
           <Image src="/images/footer/green-strip.webp" alt="" fill sizes="100vw" className="pointer-events-none -z-10 object-cover object-top" />
           <div className="container-frame flex flex-col items-center gap-4 text-center font-display text-base font-medium leading-none text-white md:flex-row md:flex-wrap md:justify-between md:text-left lg:static lg:block lg:p-0 lg:text-[max(14px,calc(var(--dp)*18))]">
             <p className={cn('uppercase', PLACED)} style={place(48, 48.3)}>
-              {SITE.name} &copy; {SITE.year}
+              {footer && (
+                <>
+                  {name} &copy; {footer.copyrightYear}
+                </>
+              )}
             </p>
             <ul className={cn('flex flex-col items-center gap-2 sm:flex-row sm:gap-0', PLACED)} style={place(417, 46)}>
-              {LEGAL.map((l, i) => (
-                <li key={l.href} className={cn('flex h-[1.5em] items-center', i > 0 && 'sm:border-l sm:border-white/70 sm:pl-[max(0.9rem,calc(var(--dp)*24))]', i < LEGAL.length - 1 && 'sm:pr-[max(0.9rem,calc(var(--dp)*25))]')}>
+              {legal.map((l, i) => (
+                <li key={l.href} className={cn('flex h-[1.5em] items-center', i > 0 && 'sm:border-l sm:border-white/70 sm:pl-[max(0.9rem,calc(var(--dp)*24))]', i < legal.length - 1 && 'sm:pr-[max(0.9rem,calc(var(--dp)*25))]')}>
                   <Link href={l.href} className={cn(LINK, 'hover:text-yellow focus-visible:text-yellow')}>
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className={cn('flex items-center gap-[max(5px,calc(var(--dp)*6))] uppercase', PLACED)} style={place(1013, 43.8)}>
-              {FOOTER_CREDIT}
+            <p className={cn('flex items-center gap-[max(5px,calc(var(--dp)*6))] uppercase', PLACED, !footer?.credit && 'invisible')} style={place(1013, 43.8)}>
+              {footer?.credit}
               <Image src="/images/footer/credit-rocket.webp" alt="" width={88} height={88} sizes="24px" className="size-5 rounded-[2px] lg:size-[calc(var(--dp)*22)]" />
             </p>
           </div>

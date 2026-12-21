@@ -6,7 +6,7 @@ import { headingLines, media, plain } from './parts';
 
 /**
  * Turns the CMS page `careers` (`content/careers.py` in the backend) into the shape the page
- * draws. The banner, the board's look and the (switched-off) Post a Job form come from the
+ * draws. The banner, the board's look and the Post a Job form come from the
  * website's code. The board is drawn only when its introduction and its copy are published.
  */
 

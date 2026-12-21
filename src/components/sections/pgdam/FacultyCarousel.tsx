@@ -74,12 +74,13 @@ export function FacultyCarousel({ slides, label }: { slides: ReactNode[]; label:
         if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
       }}
     >
-      <ul className="relative h-[17rem] lg:h-[calc(var(--dp)*290)]">
+      {/* Slides are groups (the carousel pattern), which a list item may not be: plain boxes. */}
+      <div className="relative h-[17rem] lg:h-[calc(var(--dp)*290)]">
         {slides.map((slide, i) => {
           const d = offsetOf(i);
           const near = Math.abs(d) <= 1;
           return (
-            <li
+            <div
               key={i}
               role="group"
               aria-roledescription="slide"
@@ -97,10 +98,10 @@ export function FacultyCarousel({ slides, label }: { slides: ReactNode[]; label:
               }}
             >
               {slide}
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
 
       <ul className="relative z-20 mt-2 flex flex-wrap items-center justify-center gap-2.5 pb-1 lg:mt-[calc(var(--dp)*10)]" aria-label="Choose a mentor">
         {slides.map((_, i) => (

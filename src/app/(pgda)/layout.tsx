@@ -1,11 +1,16 @@
+import { preload } from 'react-dom';
 import { SmoothScroll } from '@/components/animations/SmoothScroll';
 import { PgdaFooter } from '@/components/sections/pgdam/PgdaFooter';
 import { PgdaHeader } from '@/components/sections/pgdam/PgdaHeader';
 import { getPgdaPage } from '@/services/pgda.service';
+import { getSiteSettings } from '@/services/settings.service';
 
 /** PGDA micro-site: its own header and footer instead of the club's. */
 export default async function PgdaLayout({ children }: { children: React.ReactNode }) {
-  const { content } = await getPgdaPage();
+  const [{ content }, settings] = await Promise.all([getPgdaPage(), getSiteSettings()]);
+  // The paper behind the page is often its largest paint, but the browser only finds it in the
+  // stylesheet. Asking for it with the HTML saves that wait.
+  preload('/textures/paper-sheet.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <SmoothScroll>
       <a
@@ -17,7 +22,7 @@ export default async function PgdaLayout({ children }: { children: React.ReactNo
       </a>
       <PgdaHeader nav={content.nav} />
       <main id="main">{children}</main>
-      <PgdaFooter />
+      <PgdaFooter settings={settings} />
     </SmoothScroll>
   );
 }

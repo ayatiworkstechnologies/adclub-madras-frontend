@@ -1,16 +1,9 @@
-import type { Metadata } from 'next';
-import { PageBanner } from '@/components/sections/PageBanner';
-import { LegalDocument } from '@/components/sections/legal/LegalDocument';
-import { legalNav, refundContent } from '@/data/legal';
+import { PolicyPage, policyMetadata } from '@/components/sections/legal/PolicyPage';
+import { publicMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = { title: 'Refund and Cancellation' };
+export const generateMetadata = async () => publicMetadata('/refund-cancellation', await policyMetadata('refund-cancellation'));
 
-/** Refund and Cancellation. One paper sheet behind every section; `--dp` is one 1440-artboard pixel. */
-export default function Page() {
-  return (
-    <div className="paper-tile @container relative overflow-x-clip [--dp:calc(min(100cqw,1440px)/1440)]">
-      <PageBanner content={refundContent.banner} />
-      <LegalDocument content={refundContent} nav={legalNav} />
-    </div>
-  );
+/** From the CMS when it is on. */
+export default function RefundPage() {
+  return <PolicyPage policy="refund-cancellation" />;
 }

@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: 'Edit content' };
 export default async function EditSection({ params }: Props) {
   const [{ permissions }, { page, section }] = await Promise.all([requireAdmin(), params]);
   const base = `/content/pages/${encodeURIComponent(page)}`;
-  const abilities = contentAbilities(permissions);
+  const abilities = contentAbilities(permissions, page);
   const result = await adminGet<SectionDetail>(`${base}/sections/${encodeURIComponent(section)}`);
   if (!result.ok) {
     if (result.reason === 'missing') {

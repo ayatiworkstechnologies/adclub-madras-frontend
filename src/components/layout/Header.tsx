@@ -1,9 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
+import { isDraftFile } from '@/lib/cms/media';
 import { Magnetic } from '@/components/animations/Magnetic';
 import { useLenis } from '@/components/animations/SmoothScroll';
 import { EASE, MEDIA, gsap, ScrollTrigger, useGSAP } from '@/components/animations/gsap';
@@ -21,9 +22,11 @@ const outsideRegions = () =>
   );
 
 export function Header({ content }: { content: HeaderContent }) {
-  const pathname = usePathname();
   const lenis = useLenis();
   const [open, setOpen] = useState(false);
+  // Marks the current page in the menu. Read when the menu opens, not with `usePathname()`: that
+  // hook here makes Next.js fail to render event and album pages again after a publish.
+  const [pathname, setPathname] = useState('');
 
   const headerRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -33,7 +36,10 @@ export function Header({ content }: { content: HeaderContent }) {
   const openRef = useRef(open);
 
   const close = useCallback(() => setOpen(false), []);
-  const toggle = useCallback(() => setOpen((v) => !v), []);
+  const toggle = useCallback(() => {
+    setPathname(window.location.pathname);
+    setOpen((v) => !v);
+  }, []);
 
   /* ------------------------------------------------------------------ */
   /* Entrance, scroll-aware bar and the menu timeline                    */
@@ -59,10 +65,10 @@ export function Header({ content }: { content: HeaderContent }) {
         const ctas = q('[data-header-cta]');
         gsap.set(mark, { transformOrigin: '50% 100%', transformBox: 'fill-box' });
         const intro = gsap.timeline({ defaults: { ease: EASE.out }, delay: 0.1 });
-        intro
-          .from(mark, { yPercent: -60, rotate: -24, autoAlpha: 0, duration: 1.2 })
-          .from(word, { yPercent: 40, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.15)
-          .from(ctas, { y: -24, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.25);
+        intro.from(mark, { yPercent: -60, rotate: -24, autoAlpha: 0, duration: 1.2 });
+        // An uploaded logo has no separate lettering.
+        if (word.length) intro.from(word, { yPercent: 40, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.15);
+        intro.from(ctas, { y: -24, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.25);
         header.classList.add('is-anim-ready');
 
         // Scroll-aware: hide while reading down, reveal on any scroll up.
@@ -234,14 +240,29 @@ export function Header({ content }: { content: HeaderContent }) {
             data-anim-hide
             className="group/logo block text-ink"
           >
-            <Logo
-              aria-hidden
-              title={content.logo.title}
-              className="h-11 w-auto md:h-[60px] [&_[data-logo-mark]]:origin-bottom [&_[data-logo-mark]]:transition-transform [&_[data-logo-mark]]:duration-500 [&_[data-logo-mark]]:ease-(--ease-out-expo) [&_[data-logo-mark]]:[transform-box:fill-box] group-hover/logo:[&_[data-logo-mark]]:-translate-y-0.5 group-hover/logo:[&_[data-logo-mark]]:-rotate-6"
-            />
+            {content.logo.image ? (
+              // An uploaded logo enters like the drawn mark does.
+              <Image
+                data-logo-mark
+                src={content.logo.image.src}
+                alt=""
+                width={content.logo.image.width}
+                height={content.logo.image.height}
+                priority
+                unoptimized={isDraftFile(content.logo.image.src)}
+                className="h-11 w-auto md:h-[60px]"
+              />
+            ) : (
+              <Logo
+                aria-hidden
+                title={content.logo.title}
+                className="h-11 w-auto md:h-[60px] [&_[data-logo-mark]]:origin-bottom [&_[data-logo-mark]]:transition-transform [&_[data-logo-mark]]:duration-500 [&_[data-logo-mark]]:ease-(--ease-out-expo) [&_[data-logo-mark]]:[transform-box:fill-box] group-hover/logo:[&_[data-logo-mark]]:-translate-y-0.5 group-hover/logo:[&_[data-logo-mark]]:-rotate-6"
+              />
+            )}
           </Link>
 
           <div className="flex items-center gap-4 md:gap-8">
+            {content.contactCta && (
             <span data-header-cta data-anim-hide className="hidden sm:inline-block">
               <Magnetic>
                 <Link
@@ -256,6 +277,7 @@ export function Header({ content }: { content: HeaderContent }) {
                 </Link>
               </Magnetic>
             </span>
+            )}
             <span data-header-cta data-anim-hide className="inline-block">
               <Magnetic>
                 <MenuButton

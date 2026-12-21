@@ -1,16 +1,9 @@
-import type { Metadata } from 'next';
-import { PageBanner } from '@/components/sections/PageBanner';
-import { LegalDocument } from '@/components/sections/legal/LegalDocument';
-import { legalNav, privacyContent } from '@/data/legal';
+import { PolicyPage, policyMetadata } from '@/components/sections/legal/PolicyPage';
+import { publicMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = { title: 'Privacy Policy' };
+export const generateMetadata = async () => publicMetadata('/privacy-policy', await policyMetadata('privacy-policy'));
 
-/** Privacy Policy. One paper sheet behind every section; `--dp` is one 1440-artboard pixel. */
-export default function Page() {
-  return (
-    <div className="paper-tile @container relative overflow-x-clip [--dp:calc(min(100cqw,1440px)/1440)]">
-      <PageBanner content={privacyContent.banner} />
-      <LegalDocument content={privacyContent} nav={legalNav} />
-    </div>
-  );
+/** From the CMS when it is on. */
+export default function PrivacyPolicyPage() {
+  return <PolicyPage policy="privacy-policy" />;
 }

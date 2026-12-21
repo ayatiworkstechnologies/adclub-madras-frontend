@@ -6,6 +6,8 @@ import { CMS_API_URL } from '@/lib/config/server';
 import { loadPublishedAbout } from '@/services/about.service';
 import { loadPublishedCareers } from '@/services/careers.service';
 import { loadPublishedHeadline } from '@/services/headline.service';
+import { loadPublishedLegal } from '@/services/legal.service';
+import { loadPublishedSettings } from '@/services/settings.service';
 import { loadPublishedPress } from '@/services/press.service';
 import { loadPublishedEvents } from '@/services/events.service';
 import { loadPublishedGallery } from '@/services/gallery.service';
@@ -23,6 +25,10 @@ const LOADERS: Record<string, (apiUrl: string, timeout: number) => Promise<unkno
   careers: loadPublishedCareers,
   press: loadPublishedPress,
   headline: loadPublishedHeadline,
+  // Every public page shows the settings, so this refreshes them all. They also decide which
+  // albums the gallery shows (see `ALSO`).
+  settings: (...args) => Promise.all([loadPublishedSettings(...args), loadPublishedGallery(...args)]),
+  legal: loadPublishedLegal,
   // Also refreshes the homepage tickets, which are cached under the same tag.
   events: loadPublishedEvents,
   // Also refreshes the homepage collage and album pages, cached under the same tag.
@@ -31,6 +37,9 @@ const LOADERS: Record<string, (apiUrl: string, timeout: number) => Promise<unkno
   sparks: (...args) => loadPublishedProgramme('sparks', ...args),
   workshops: (...args) => loadPublishedProgramme('workshops', ...args),
 };
+
+/** Other pages whose content depends on this one. */
+const ALSO: Record<string, string[]> = { settings: ['gallery'] };
 
 /** Longer than a page that is being rebuilt can still wait for the CMS (`fetchPublishedPage`). */
 const LATE_REBUILD_MS = 10_000;
@@ -71,12 +80,13 @@ export async function POST(request: Request) {
     return reply(502, 'The new version did not load');
   }
 
-  revalidateTag(contentTag(page), { expire: 0 });
+  const expire = () => [page, ...(ALSO[page] ?? [])].forEach((name) => revalidateTag(contentTag(name), { expire: 0 }));
+  expire();
   // A routine rebuild that read the CMS just before this change may finish just after it, and
   // would store the old version as if it were new. Expiring again removes that one too.
   after(async () => {
     await new Promise((resolve) => setTimeout(resolve, LATE_REBUILD_MS));
-    revalidateTag(contentTag(page), { expire: 0 });
+    expire();
   });
   return reply(200, 'Refreshed');
 }

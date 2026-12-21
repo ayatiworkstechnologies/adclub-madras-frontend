@@ -48,7 +48,6 @@ export function useHeroAnimation(scope: RefObject<HTMLElement | null>) {
           const tab = q('[data-hero-tab]');
           const circle = q('[data-hero-circle]');
           const desc = q('[data-hero-desc]');
-          const swash = q('[data-hero-swash]');
           const collage = q('[data-hero-collage]');
           const base = q('[data-collage-base]');
 
@@ -57,7 +56,6 @@ export function useHeroAnimation(scope: RefObject<HTMLElement | null>) {
           gsap.set(tab, { scaleY: 0, transformOrigin: '50% 100%' });
           gsap.set(circle, { y: 0, scale: 0.2, yPercent: -30, autoAlpha: 1 });
           gsap.set(desc, { clipPath: 'inset(-20% 100% -20% 0%)', autoAlpha: 1 });
-          gsap.set(swash, { clipPath: 'inset(0% 100% 0% 0%)', autoAlpha: 1 });
           gsap.set(collage, { y: 0, scale: 1.08, yPercent: 4, transformOrigin: '60% 70%' });
           root.classList.add('is-anim-ready');
 
@@ -93,11 +91,7 @@ export function useHeroAnimation(scope: RefObject<HTMLElement | null>) {
             );
           }
 
-          tl.to(desc, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.4, ease: 'power2.inOut' }, 0.95).to(
-            swash,
-            { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power2.inOut' },
-            1.9,
-          );
+          tl.to(desc, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.4, ease: 'power2.inOut' }, 0.95);
 
           /* ---------------- 2. Idle float ---------------- */
           // Created up front (inside the context, so they are reverted on unmount) and started by the intro.

@@ -1,11 +1,22 @@
+import { preload } from 'react-dom';
+import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/animations/SmoothScroll';
-import { getHeaderContent } from '@/services/homepage.service';
+import { siteMetadata } from '@/lib/cms/site-metadata';
+import { getSiteSettings } from '@/services/settings.service';
+
+/** Default title, description, sharing image and tab icon, from the site settings. Pages override them. */
+export async function generateMetadata(): Promise<Metadata> {
+  return siteMetadata(await getSiteSettings());
+}
 
 // Smooth scrolling is scoped to the public site only; /admin and /member keep native scrolling.
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const header = await getHeaderContent();
+  const settings = await getSiteSettings();
+  // The paper behind the page is often its largest paint, but the browser only finds it in the
+  // stylesheet. Asking for it with the HTML saves that wait.
+  preload('/textures/paper-sheet.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <SmoothScroll>
       <a
@@ -15,9 +26,9 @@ export default async function PublicLayout({ children }: { children: React.React
       >
         Skip to content
       </a>
-      <Header content={header} />
+      <Header content={{ ...settings.header, logo: { ...settings.header.logo, image: settings.logo } }} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer settings={settings} />
     </SmoothScroll>
   );
 }

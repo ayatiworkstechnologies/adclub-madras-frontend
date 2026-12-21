@@ -1,16 +1,9 @@
-import type { Metadata } from 'next';
-import { PageBanner } from '@/components/sections/PageBanner';
-import { LegalDocument } from '@/components/sections/legal/LegalDocument';
-import { legalNav, termsContent } from '@/data/legal';
+import { PolicyPage, policyMetadata } from '@/components/sections/legal/PolicyPage';
+import { publicMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = { title: 'Terms & Conditions' };
+export const generateMetadata = async () => publicMetadata('/terms', await policyMetadata('terms'));
 
-/** Terms & Conditions. One paper sheet behind every section; `--dp` is one 1440-artboard pixel. */
-export default function Page() {
-  return (
-    <div className="paper-tile @container relative overflow-x-clip [--dp:calc(min(100cqw,1440px)/1440)]">
-      <PageBanner content={termsContent.banner} />
-      <LegalDocument content={termsContent} nav={legalNav} />
-    </div>
-  );
+/** From the CMS when it is on. */
+export default function TermsPage() {
+  return <PolicyPage policy="terms" />;
 }

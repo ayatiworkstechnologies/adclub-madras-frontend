@@ -3,8 +3,13 @@ import { PageBanner } from '@/components/sections/PageBanner';
 import { HeadlineList } from '@/components/sections/headline/HeadlineList';
 import { contentMetadata } from '@/lib/cms/metadata';
 import { getHeadlinePage } from '@/services/headline.service';
+import { publicMetadata } from '@/lib/seo/site';
 
 export async function generateMetadata(): Promise<Metadata> {
+  return publicMetadata('/headline', await pageMetadata());
+}
+
+async function pageMetadata(): Promise<Metadata> {
   return contentMetadata((await getHeadlinePage()).seo, {
     title: 'Headline',
     description:

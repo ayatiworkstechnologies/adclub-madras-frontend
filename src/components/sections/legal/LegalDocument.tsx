@@ -32,8 +32,9 @@ export function LegalDocument({ content, nav }: { content: LegalPageContent; nav
       mm.add(MEDIA.motion, () => {
         const text = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('[data-legal-text]'));
         const headings = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('[data-legal-heading]'));
-        const cleanups = ANIMATIONS[content.animation](text, headings);
+        // Reveal first: a from() tween reads the end state, which must not be the CSS pre-hide.
         el.classList.add('is-anim-ready');
+        const cleanups = ANIMATIONS[content.animation](text, headings);
         return () => cleanups.forEach((fn) => fn());
       });
       mm.add(MEDIA.reduce, () => el.classList.add('is-anim-ready'));

@@ -94,7 +94,7 @@ export function UpcomingEvents({ content }: { content: UpcomingEventsSection }) 
             className="container-frame mt-12 lg:mt-0 lg:max-w-none lg:px-0"
           />
         ) : (
-          <p className="container-frame relative z-10 mt-12 font-display text-lg font-medium text-[#474746] lg:absolute lg:inset-x-0 lg:top-[calc(var(--dp)*300)] lg:mt-0 lg:text-center">
+          <p className="container-frame relative z-10 mt-12 font-display text-lg font-medium text-[#474746] lg:absolute lg:inset-x-0 lg:top-[calc(var(--dp)*385)] lg:mt-0 lg:text-center lg:text-[calc(var(--dp)*30)] lg:leading-tight">
             {content.emptyMessage}
           </p>
         )}

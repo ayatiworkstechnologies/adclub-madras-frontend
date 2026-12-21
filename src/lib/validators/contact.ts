@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 
 /** Contact form: name, company, email, contact number and message (company is optional). The server checks the same rules again. */
 export const contactSchema = z.object({

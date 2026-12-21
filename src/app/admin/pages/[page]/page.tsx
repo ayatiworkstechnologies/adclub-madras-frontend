@@ -18,5 +18,5 @@ export default async function PageSections({ params }: Props) {
     if (result.reason !== 'unavailable') notFound();
     return <AdminError title="The page did not load" description="The CMS server did not respond as expected." />;
   }
-  return <PageOverview initial={result.data} canPublish={contentAbilities(permissions).canPublish} />;
+  return <PageOverview initial={result.data} canPublish={contentAbilities(permissions, page).canPublish} />;
 }

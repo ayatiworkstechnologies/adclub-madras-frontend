@@ -30,10 +30,16 @@ export const mediaAbilities = (permissions: string[]) => ({
   canDelete: permissions.includes('media.delete'),
 });
 
-/** Which page-editing controls to show. The API enforces the same permissions itself. */
-export const contentAbilities = (permissions: string[]) => ({
-  canEdit: permissions.includes('content.edit'),
-  canPublish: permissions.includes('content.publish'),
-  canUpload: permissions.includes('media.upload'),
-});
+/** Pages shared by the whole website. Changing them takes a permission of its own. */
+const SETTINGS_PAGES = ['settings', 'legal'];
+
+/** Which page-editing controls to show on the CMS page `slug`. The API enforces the same permissions itself. */
+export const contentAbilities = (permissions: string[], slug: string) => {
+  const allowed = !SETTINGS_PAGES.includes(slug) || permissions.includes('settings.manage');
+  return {
+    canEdit: allowed && permissions.includes('content.edit'),
+    canPublish: allowed && permissions.includes('content.publish'),
+    canUpload: permissions.includes('media.upload'),
+  };
+};
 export type ContentAbilities = ReturnType<typeof contentAbilities>;

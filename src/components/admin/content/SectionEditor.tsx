@@ -17,7 +17,7 @@ import type { ContentData, ContentValue, SectionDetail } from '@/types/content';
 import { ContentFields, type FieldPath } from './ContentFields';
 import { PrivateMediaDialog, RefreshNotice } from './PublishNotices';
 import { RevisionHistory } from './RevisionHistory';
-import { hasUnpublished, PREVIEW_TAB, previewPath, StatusTag } from './status';
+import { hasUnpublished, PREVIEW_TAB, previewPath, stateLine, StatusTag } from './status';
 import { useOnReturn } from './useOnReturn';
 import { useUnsavedGuard } from './useUnsavedGuard';
 
@@ -261,7 +261,7 @@ export function SectionEditor({ initial, abilities }: { initial: SectionDetail; 
         <div className="mr-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <StatusTag status={section.status} />
           <p role="status" className="font-semibold">
-            {task === 'save' ? 'Saving…' : problemCount > 0 ? <span className="text-danger">{problemCount === 1 ? '1 field needs' : `${problemCount} fields need`} attention</span> : dirty ? 'Not saved' : section.revision ? 'Saved' : ''}
+            {task === 'save' ? 'Saving…' : problemCount > 0 ? <span className="text-danger">{problemCount === 1 ? '1 field needs' : `${problemCount} fields need`} attention</span> : stateLine(section.status, dirty, canPublish)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
