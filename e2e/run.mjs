@@ -109,7 +109,7 @@ let exitCode = 1;
 try {
   await step('environment', python, ['-m', 'scripts.e2e_environment', '--media', process.env.E2E_MEDIA_ROOT], { cwd: backend });
 
-  // The same uvicorn settings as production (deploy/systemd/adclub-api.service).
+  // The same uvicorn settings as production (adclub-api in backend deploy/pm2/ecosystem.config.js).
   const uvicorn = ['--host', '127.0.0.1', '--port', '8010', '--timeout-keep-alive', '75', '--proxy-headers', '--forwarded-allow-ips', '127.0.0.1'];
   run('api', python, ['-m', 'uvicorn', 'app.main:app', ...uvicorn], { cwd: backend, env: apiEnv, background: true });
   await waitFor(`${API}/api/v1/content/homepage`, 60);
