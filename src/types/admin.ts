@@ -189,6 +189,11 @@ export interface EnquiryItem {
   created_at: string;
   handled_at: string | null;
   handled_by: string | null;
+  /** The email to staff about it. Null for spam and for enquiries from before it was tracked. */
+  notify_status: 'pending' | 'sending' | 'sent' | 'failed' | 'off' | null;
+  /** The mail server's answer to the last failed attempt. */
+  notify_error: string;
+  notify_attempted_at: string | null;
 }
 
 export interface EnquiryPage {
