@@ -242,8 +242,8 @@ test('an upcoming event: private as a draft, shown alone in Upcoming Events once
     .toBe(404);
   await page.goto('/');
   await expect(page.locator(`#upcoming-events a[href="/events/${slug}"]`)).toHaveCount(0);
-  // Back to past events only: they are headed as recent.
-  await expect(page.locator('#upcoming-events').getByRole('heading', { level: 2 })).toHaveAccessibleName('Recent Events.');
+  // Back to past events only: still headed "Upcoming Events" (the default for past events since 22 Dec 2026).
+  await expect(page.locator('#upcoming-events').getByRole('heading', { level: 2 })).toHaveAccessibleName('Upcoming Events.');
   await cms.deleteRecord(api, 'events', off.key, off.version);
 });
 

@@ -9,7 +9,8 @@ const timed = (r: Record) => ({ ...r, date: r.start_date, endDate: r.end_date ||
 /**
  * The homepage tickets. Events on now or still to come, soonest first, at most four, headed
  * "Upcoming Events"; past events never appear beside them. With none to come, the four latest
- * events (the owner's decision of 21 Dec 2026), headed "Recent Events". The admin suite adds
+ * events (the owner's decision of 21 Dec 2026), under the section's heading for past events
+ * ("Upcoming Events" by default, the owner's decision of 22 Dec 2026). The admin suite adds
  * an upcoming event and checks this again.
  */
 test('the homepage event tickets show the right events under the right heading', async ({ page }) => {
@@ -28,7 +29,8 @@ test('the homepage event tickets show the right events under the right heading',
   // The published heading, without its highlighting stars; shown in capitals.
   const heading = (upcoming.length ? homepage.heading : homepage.recent_heading).replace(/\*/g, '');
   await expect(section.getByRole('heading', { level: 2 })).toHaveAccessibleName(heading);
-  await expect(page.getByRole('heading', { name: upcoming.length ? homepage.recent_heading.replace(/\*/g, '') : homepage.heading.replace(/\*/g, '') })).toHaveCount(0);
+  const other = (upcoming.length ? homepage.recent_heading : homepage.heading).replace(/\*/g, '');
+  if (other !== heading) await expect(page.getByRole('heading', { name: other })).toHaveCount(0);
 
   if (upcoming.length) {
     const past = new Set(events.filter((e) => eventTiming(e) === 'past').map((e) => `/events/${e.slug}`));

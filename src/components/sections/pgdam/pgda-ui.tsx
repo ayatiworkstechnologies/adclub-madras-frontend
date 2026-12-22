@@ -150,8 +150,9 @@ export function OffsetButton({
   ...rest
 }: { children: ReactNode; tone?: 'yellow' | 'ink' | 'clear'; className?: string } & ({ href: string } | { type: 'button' | 'submit'; disabled?: boolean })) {
   const cls = cn(
-    'inline-flex h-11 items-center justify-center gap-6 border-2 px-7 font-display text-[1.0625rem] font-bold leading-none tracking-[0.03em] transition-transform duration-200 active:translate-x-[-1px] active:translate-y-[2px]',
-    tone === 'yellow' && 'border-ink bg-yellow text-ink shadow-[-4px_4px_0_var(--ink)] hover:bg-ink hover:text-yellow',
+    'inline-flex h-11 items-center justify-center gap-6 border-2 px-7 font-display text-[1.0625rem] font-bold leading-none tracking-[0.03em] transition-[transform,translate,box-shadow] duration-200 active:translate-x-[-1px] active:translate-y-[2px]',
+    // Stays yellow on hover and presses toward its ink edge; an ink fill would merge with that edge.
+    tone === 'yellow' && 'border-ink bg-yellow text-ink shadow-[-4px_4px_0_var(--ink)] hover:translate-x-[-2px] hover:translate-y-[2px] hover:shadow-[-2px_2px_0_var(--ink)] focus-visible:translate-x-[-2px] focus-visible:translate-y-[2px] focus-visible:shadow-[-2px_2px_0_var(--ink)]',
     tone === 'ink' && 'border-yellow bg-[#2b2a29] text-ivory shadow-[-4px_4px_0_var(--yellow)] hover:bg-green',
     tone === 'clear' && 'border-ink bg-transparent text-ink shadow-[-3px_3px_0_var(--ink)] hover:bg-yellow',
     className,
