@@ -18,7 +18,7 @@ const FIELDS = [
 ] as const;
 
 const CONTROL =
-  'h-10 w-full border border-ivory/40 bg-transparent px-2.5 font-display text-[1.0625rem] font-medium outline-none focus:border-yellow aria-[invalid=true]:border-yellow lg:text-[max(15px,calc(var(--dp)*18))]';
+  'h-10 w-full border border-ivory/40 bg-transparent px-2.5 font-display text-[1.0625rem] font-medium outline-none focus:border-yellow focus-visible:shadow-none aria-[invalid=true]:border-yellow lg:text-[max(15px,calc(var(--dp)*18))]';
 
 /** Sits in the gap below its field, so the panel keeps its height. */
 function Problem({ id, children }: { id: string; children?: ReactNode }) {
