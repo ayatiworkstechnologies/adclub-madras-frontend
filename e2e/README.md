@@ -38,6 +38,7 @@ Set these first. Never commit them.
 - `E2E_PASSWORD`: at least 12 characters.
 - `E2E_REVALIDATE_SECRET`: any long random string.
 - `E2E_MEDIA_ROOT`: a folder outside the backend's media folder.
+- `E2E_DB_APP_PASSWORD` (optional, recommended): at least 16 characters. The API then runs as the limited production database account `e2e_app` (`scripts/create_app_user.py`), which is removed after the run.
 
 Then run:
 
