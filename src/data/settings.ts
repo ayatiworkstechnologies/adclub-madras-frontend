@@ -43,6 +43,7 @@ export const siteSettings: SiteSettings = {
   header: {
     logo: { title: `${CLUB_NAME}, home`, href: '/' },
     contactCta: { label: 'Contact', href: '/contact' },
+    memberCta: { label: 'Member Login', href: '/login' },
     menuLabel: { open: 'Menu', close: 'Close' },
     primaryLinks: NAV,
     secondaryGroups: [PROGRAMMES, EVENTS],
@@ -63,7 +64,10 @@ export const siteSettings: SiteSettings = {
     credit: 'Design & Development by Ayatiworks',
   },
   contact,
-  // Add the confirmed profile addresses in the CMS; until then the icons have no links.
-  social: [{ label: 'LinkedIn' }, { label: 'Instagram' }],
+  // The club's profiles, as on adclubmadras.com. The CMS (Site Settings > Social links) overrides them.
+  social: [
+    { label: 'LinkedIn', href: 'https://in.linkedin.com/company/advertising-club-madras' },
+    { label: 'Instagram', href: 'https://www.instagram.com/advertising_club_madras/' },
+  ],
   seo: null,
 };

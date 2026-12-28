@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/Input';
@@ -57,6 +58,17 @@ export default function LoginPage() {
             Log in
           </Button>
         </form>
+        <p className="mt-6 border-t border-ink/25 pt-4 text-caption">
+          Member accounts are coming soon. To join, see{' '}
+          <Link href="/membership" className="underline underline-offset-4">
+            Membership
+          </Link>{' '}
+          or{' '}
+          <Link href="/contact" className="underline underline-offset-4">
+            contact the secretariat
+          </Link>
+          .
+        </p>
       </div>
     </main>
   );

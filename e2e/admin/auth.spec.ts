@@ -76,10 +76,10 @@ test('a request from another site is refused even with a valid session', async (
 
 /** What each role sees in the sidebar (src/lib/admin/modules.ts and the role permissions). */
 const SIDEBAR: Record<Role, { shown: string[]; hidden: string[] }> = {
-  super_admin: { shown: ['Enquiries', 'Media Library', 'Users & Roles', 'Site Settings', 'Audit Logs'], hidden: [] },
-  admin: { shown: ['Enquiries', 'Media Library', 'Users & Roles', 'Site Settings', 'Audit Logs'], hidden: [] },
-  publisher: { shown: ['Enquiries', 'Media Library', 'Site Settings'], hidden: ['Users & Roles', 'Audit Logs'] },
-  editor: { shown: ['Media Library', 'Site Settings'], hidden: ['Enquiries', 'Users & Roles', 'Audit Logs'] },
+  super_admin: { shown: ['PGDA Content', 'PGDA Leads', 'PGDA Reports', 'Meta Ads Dashboard', 'Campaigns', 'Campaign Reports', 'Integration Settings', 'Enquiries', 'Media Library', 'Users & Roles', 'Site Settings', 'Audit Logs'], hidden: [] },
+  admin: { shown: ['PGDA Content', 'PGDA Leads', 'PGDA Reports', 'Meta Ads Dashboard', 'Campaigns', 'Campaign Reports', 'Integration Settings', 'Enquiries', 'Media Library', 'Users & Roles', 'Site Settings', 'Audit Logs'], hidden: [] },
+  publisher: { shown: ['PGDA Content', 'PGDA Leads', 'PGDA Reports', 'Meta Ads Dashboard', 'Campaigns', 'Campaign Reports', 'Enquiries', 'Media Library', 'Site Settings'], hidden: ['Integration Settings', 'Users & Roles', 'Audit Logs'] },
+  editor: { shown: ['PGDA Content', 'Media Library', 'Site Settings'], hidden: ['PGDA Leads', 'PGDA Reports', 'Meta Ads Dashboard', 'Campaigns', 'Campaign Reports', 'Integration Settings', 'Enquiries', 'Users & Roles', 'Audit Logs'] },
 };
 
 for (const role of ROLES) {

@@ -6,6 +6,7 @@ import { ChevronDown } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { ApiRequestError } from '@/lib/api/client';
 import { postPgdaEnquiry } from '@/lib/api/enquiries';
+import { forgetCampaign, storedCampaign } from '@/lib/utils/campaign';
 import { cn } from '@/lib/utils/cn';
 import { pgdaEnquirySchema, type PgdaEnquiryInput } from '@/lib/validators/pgda';
 import type { PgdaAdmissions } from '@/types/pgda';
@@ -73,7 +74,8 @@ export function EnquiryForm({ content, phone, preview }: Props) {
     setProblem('');
     if (preview) return setProblem('The form does not send from the preview.');
     try {
-      await postPgdaEnquiry({ ...input, seconds: (Date.now() - opened.current) / 1000 });
+      await postPgdaEnquiry({ ...input, ...storedCampaign(), seconds: (Date.now() - opened.current) / 1000 });
+      forgetCampaign();
       setSent(true);
     } catch (e) {
       const found = e instanceof ApiRequestError ? fieldProblems(e) : [];

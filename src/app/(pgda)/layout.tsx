@@ -1,5 +1,6 @@
 import { preload } from 'react-dom';
 import { SmoothScroll } from '@/components/animations/SmoothScroll';
+import { CampaignCapture } from '@/components/layout/CampaignCapture';
 import { PgdaFooter } from '@/components/sections/pgdam/PgdaFooter';
 import { PgdaHeader } from '@/components/sections/pgdam/PgdaHeader';
 import { getPgdaPage } from '@/services/pgda.service';
@@ -13,6 +14,7 @@ export default async function PgdaLayout({ children }: { children: React.ReactNo
   preload('/textures/paper-sheet.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <SmoothScroll>
+      <CampaignCapture />
       <a
         href="#main"
         data-skip-link

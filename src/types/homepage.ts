@@ -43,6 +43,8 @@ export interface HeaderContent {
   /** `image` is an uploaded logo; without it the drawn logo is shown. */
   logo: { title: string; href: string; image?: ImageAsset };
   contactCta?: CtaLink;
+  /** Before the contact button; in the menu on phones. */
+  memberCta?: CtaLink;
   menuLabel: { open: string; close: string };
   /** Large links in the full-screen menu. */
   primaryLinks: LinkItem[];

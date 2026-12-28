@@ -22,6 +22,9 @@ test('an event opens from the calendar on its own page', async ({ page }) => {
 
 test('every published event has its own page, headed by its title', async ({ request }) => {
   test.skip(test.info().project.name !== 'desktop-chromium', 'Content check, the same in every browser');
+  // 103 pages one after another. After a publish or a fresh test database, each is rebuilt on its
+  // first visit (about half a second), which leaves too little of the default 90 s.
+  test.setTimeout(180_000);
   const api = await publicApi();
   const events: { slug: string; title: string }[] = (await (await api.get('/api/v1/content/events')).json()).collections.events;
   expect(events.length).toBeGreaterThan(0);

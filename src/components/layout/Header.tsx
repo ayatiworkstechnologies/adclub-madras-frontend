@@ -262,6 +262,22 @@ export function Header({ content }: { content: HeaderContent }) {
           </Link>
 
           <div className="flex items-center gap-4 md:gap-8">
+            {content.memberCta && (
+            <span data-header-cta data-anim-hide className="hidden sm:inline-block">
+              <Magnetic>
+                <Link
+                  href={content.memberCta.href}
+                  aria-label={content.memberCta.ariaLabel}
+                  onClick={close}
+                  className="relative flex h-9 items-center border-2 border-ink bg-parchment px-6 font-display text-[15px] font-semibold leading-none text-ink shadow-[-3px_3px_0_0_var(--ink)] transition-shadow duration-300 hover:shadow-[-5px_5px_0_0_var(--ink)] md:h-10 md:px-[30px] md:text-base"
+                >
+                  <span data-magnetic-inner className="link-underline pb-0.5">
+                    {content.memberCta.label}
+                  </span>
+                </Link>
+              </Magnetic>
+            </span>
+            )}
             {content.contactCta && (
             <span data-header-cta data-anim-hide className="hidden sm:inline-block">
               <Magnetic>

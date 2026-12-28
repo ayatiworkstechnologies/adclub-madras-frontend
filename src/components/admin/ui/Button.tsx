@@ -14,7 +14,8 @@ const variants: Record<Variant, string> = {
 
 const sizes: Record<Size, string> = { md: 'min-h-11 px-4 text-body', sm: 'min-h-9 px-3 text-base' };
 
-const classes = (variant: Variant, size: Size, className?: string) =>
+/** For controls that are neither a button nor a page link, such as a file download. */
+export const adminButtonClass = (variant: Variant = 'secondary', size: Size = 'md', className?: string) =>
   cn(
     'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 border-2 font-semibold transition-colors',
     'disabled:pointer-events-none disabled:opacity-45',
@@ -41,12 +42,12 @@ export function AdminButton({
   ...rest
 }: ComponentProps<'button'> & Look & { busy?: boolean; busyLabel?: string }) {
   return (
-    <button type={type} disabled={disabled || busy} aria-busy={busy || undefined} className={classes(variant, size, className)} {...rest}>
+    <button type={type} disabled={disabled || busy} aria-busy={busy || undefined} className={adminButtonClass(variant, size, className)} {...rest}>
       {busy && busyLabel ? busyLabel : children}
     </button>
   );
 }
 
 export function AdminLinkButton({ variant = 'secondary', size = 'md', className, ...rest }: ComponentProps<typeof Link> & Look) {
-  return <Link className={classes(variant, size, className)} {...rest} />;
+  return <Link className={adminButtonClass(variant, size, className)} {...rest} />;
 }

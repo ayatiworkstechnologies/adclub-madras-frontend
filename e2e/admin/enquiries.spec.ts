@@ -93,6 +93,58 @@ test('the PGDA form sends an enquiry', async ({ page }) => {
   await expect(page.locator('form[aria-labelledby="pgda-form-title"]').getByRole('status')).toContainText('Thank you.');
 
   expect(await findEnquiry(who.email)).toMatchObject({ source: 'pgda', status: 'new' });
+  // A direct visit: the lead has no campaign, and the CMS calls it Direct / Unattributed.
+  const lead = await findLead(who.email);
+  expect(lead).toMatchObject({ lead_status: 'new', campaign: { source: '', medium: '', campaign: '', content: '', term: '' } });
+});
+
+interface Lead {
+  id: number;
+  name: string;
+  lead_status: string;
+  campaign: Record<'source' | 'medium' | 'campaign' | 'content' | 'term', string>;
+}
+
+async function findLead(email: string): Promise<Lead> {
+  const api = await adminApi('admin');
+  const page = await json<{ items: Lead[] }>(await api.get(`/api/v1/admin/pgda/leads?search=${encodeURIComponent(email)}`));
+  expect(page.items, `one lead from ${email}`).toHaveLength(1);
+  return page.items[0];
+}
+
+test('a PGDA enquiry is credited to the campaign link the visitor arrived by', async ({ page }) => {
+  const who = person('Campaign');
+  const campaign = `e2e-${stamp}`;
+  // The campaign link opens the home page; the visitor reaches PGDA through the site.
+  await page.goto(`/?utm_source=e2e-source&utm_medium=cpc&utm_campaign=${campaign}&utm_content=banner&utm_term=pgda%20course`);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('adclub:campaign'))).toContain(campaign);
+  await page.goto('/pgda/2026-2027');
+  const form = page.locator('form').filter({ has: page.locator('select[name="profile"]') });
+  await form.scrollIntoViewIfNeeded();
+  await form.locator('input[name="name"]').fill(who.name);
+  const opened = await pageClock(page);
+  await form.locator('input[name="mobile"]').fill(who.mobile);
+  await form.locator('input[name="email"]').fill(who.email);
+  const profile = await form.locator('select[name="profile"] option:not([disabled])').evaluateAll((o) => (o as HTMLOptionElement[]).map((x) => x.value).filter(Boolean));
+  await form.locator('select[name="profile"]').selectOption(profile[0]);
+  await afterTwoSeconds(page, opened);
+  const [response] = await Promise.all([submitted(page, 'pgda'), form.locator('button[type="submit"]').click()]);
+  expect(response.status()).toBe(201);
+  // Credited once: the next enquiry from this browser starts unattributed.
+  expect(await page.evaluate(() => localStorage.getItem('adclub:campaign'))).toBeNull();
+
+  const lead = await findLead(who.email);
+  expect(lead.campaign).toEqual({ source: 'e2e-source', medium: 'cpc', campaign, content: 'banner', term: 'pgda course' });
+
+  // The CMS: the lead is listed under its campaign, and the report counts it.
+  const admin = await (await page.context().browser()!.newContext({ storageState: authFile('admin') })).newPage();
+  await admin.goto('/admin/pgda/leads');
+  await admin.getByLabel('Campaign', { exact: true }).selectOption(campaign);
+  await expect(admin.getByRole('button', { name: who.name })).toBeVisible();
+  await admin.goto('/admin/pgda/reports');
+  await admin.getByLabel('Campaign', { exact: true }).selectOption(campaign);
+  await expect(admin.getByRole('region', { name: 'Summary' })).toContainText(/Total leads\s*1(?!\d)/);
+  await admin.context().close();
 });
 
 test('robots are kept but marked as spam: a filled hidden field, or a form sent too fast', async () => {

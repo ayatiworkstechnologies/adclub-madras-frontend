@@ -56,6 +56,9 @@ export default defineConfig({
       name: 'admin-chromium',
       testMatch: ADMIN,
       fullyParallel: false,
+      // One test at a time: the admin files edit the same content (Site Settings, Gallery), and two
+      // saves of one section from parallel workers make the second answer 409.
+      workers: 1,
       // Changes content, so e2e/run.mjs runs it after the public projects, in a second pass.
       dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'] },
@@ -77,11 +80,29 @@ export default defineConfig({
         FRONTEND_ORIGIN: WEB,
         FRONTEND_INTERNAL_URL: 'http://127.0.0.1:3010',
         REVALIDATE_SECRET: process.env.E2E_REVALIDATE_SECRET!,
+        // Lets Integration Settings store Meta details in the test database. Test-only.
+        CREDENTIALS_KEY: 'e2e-only-credentials-key-not-for-any-server-0123',
+        // Tests submit enquiries: no email may leave, whatever the backend .env holds. Meta is
+        // not connected, and an accidental call goes to a closed local port, never to Meta.
+        SMTP_HOST: '',
+        SMTP_USERNAME: '',
+        SMTP_PASSWORD: '',
+        ENQUIRY_NOTIFY_EMAILS: '',
+        ENQUIRY_NOTIFY_EMAILS_CONTACT: '',
+        ENQUIRY_NOTIFY_EMAILS_PGDA: '',
+        ENQUIRY_NOTIFY_EMAILS_JOB: '',
+        META_AD_ACCOUNT_ID: '',
+        META_ACCESS_TOKEN: '',
+        META_APP_ID: '',
+        META_APP_SECRET: '',
+        META_GRAPH_URL: 'http://127.0.0.1:9',
       },
     },
     {
       name: 'web',
-      command: 'node node_modules/next/dist/bin/next start -p 3010',
+      // Same keep-alive as production (deploy/pm2/ecosystem.config.js): Next's 5s default lets a
+      // client reuse a connection the server has just closed (ECONNRESET).
+      command: 'node node_modules/next/dist/bin/next start -p 3010 --keepAliveTimeout 75000',
       url: `${WEB}/login`,
       reuseExistingServer: !!process.env.E2E_REUSE_SERVERS,
       timeout: 120_000,

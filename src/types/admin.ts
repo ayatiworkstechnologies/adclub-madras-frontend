@@ -204,3 +204,288 @@ export interface EnquiryPage {
   /** Not answered yet, whatever the filters are. */
   new: number;
 }
+
+/** Where a PGDA enquirer stands, from first contact to enrolment. */
+export type LeadStatus = 'new' | 'contacted' | 'follow_up' | 'applied' | 'enrolled' | 'not_interested';
+
+/** The UTM parameters a PGDA enquiry arrived with. All empty: Direct / Unattributed. */
+export interface LeadCampaign {
+  source: string;
+  medium: string;
+  campaign: string;
+  content: string;
+  term: string;
+}
+
+export interface StaffMember {
+  id: number;
+  full_name: string;
+}
+
+export interface LeadNote {
+  id: number;
+  body: string;
+  author: string | null;
+  created_at: string;
+}
+
+/** A PGDA enquiry, seen as a lead. */
+export interface LeadItem {
+  id: number;
+  status: EnquiryStatus;
+  lead_status: LeadStatus;
+  name: string;
+  email: string;
+  mobile: string;
+  profile: string;
+  campaign: LeadCampaign;
+  assigned_to: StaffMember | null;
+  /** A date, `YYYY-MM-DD`. */
+  follow_up_on: string | null;
+  /** How many follow-up notes it has. */
+  notes: number;
+  created_at: string;
+  handled_at: string | null;
+  handled_by: string | null;
+  notify_status: EnquiryItem['notify_status'];
+}
+
+export interface LeadDetail extends LeadItem {
+  /** The one team note from the Enquiries screen. */
+  note: string;
+  /** Follow-up notes, newest first. */
+  history: LeadNote[];
+}
+
+export interface LeadPage {
+  items: LeadItem[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+export interface LeadFilterChoices {
+  /** An empty string stands for Direct / Unattributed. */
+  sources: string[];
+  campaigns: string[];
+}
+
+export interface ReportCount {
+  key: string;
+  label: string;
+  leads: number;
+  enrolled: number;
+}
+
+export interface TrendPoint {
+  /** The first day of the day, week (Monday) or month. */
+  start: string;
+  leads: number;
+  enrolled: number;
+}
+
+export interface CampaignReport {
+  date_from: string | null;
+  date_to: string | null;
+  total: number;
+  enrolled: number;
+  /** Enrolled as a share of all leads, 0 to 1. */
+  /** null: no leads in the period */
+  conversion: number | null;
+  by_status: ReportCount[];
+  by_source: ReportCount[];
+  by_campaign: ReportCount[];
+  daily: TrendPoint[];
+  weekly: TrendPoint[];
+  monthly: TrendPoint[];
+}
+
+/* --- Meta Ads (Digital Marketing) ------------------------------------------------------------ */
+
+export type MetaState = 'not_configured' | 'never_synced' | 'syncing' | 'connected' | 'needs_reconnecting' | 'error';
+
+export interface MetaAccount {
+  id: string;
+  name: string;
+  currency: string;
+  timezone: string;
+  status: string;
+}
+
+export interface MetaConnection {
+  state: MetaState;
+  configured: boolean;
+  api_version: string;
+  account: MetaAccount | null;
+  running: boolean;
+  last_success_at: string | null;
+  last_attempt_at: string | null;
+  last_error: string | null;
+  stale: boolean;
+  coverage_from: string | null;
+  coverage_to: string | null;
+  token_expires_at: string | null;
+  token_never_expires: boolean | null;
+  scopes: string[] | null;
+  warnings: string[];
+}
+
+/** null: Meta did not report it, or there was nothing to divide by. Never shown as 0. */
+export interface MetaMetrics {
+  spend: number | null;
+  impressions: number | null;
+  clicks: number | null;
+  link_clicks: number | null;
+  /** Link clicks ÷ impressions, a fraction */
+  ctr: number | null;
+  cpc: number | null;
+  meta_leads: number | null;
+  meta_cpl: number | null;
+  website_leads: number;
+  /** Website leads now at each stage (their current status) */
+  contacted: number;
+  follow_up: number;
+  applied: number;
+  enrolled: number;
+  website_cpl: number | null;
+  /** Spend ÷ enrolled */
+  cost_per_enrolment: number | null;
+  conversion: number | null;
+}
+
+/** The Meta details as Integration Settings shows them. The token and app secret never come back. */
+export interface MetaCredentials {
+  /** server: the API's settings file (read-only here); cms: entered in Integration Settings; null: none */
+  source: 'server' | 'cms' | null;
+  /** False until the server has CREDENTIALS_KEY */
+  can_save: boolean;
+  /** Saved, but this server can no longer decrypt them */
+  unreadable: boolean;
+  ad_account_id: string;
+  app_id: string;
+  /** The token's last 4 characters */
+  token_hint: string;
+  app_secret_set: boolean;
+  updated_at: string | null;
+  updated_by: string | null;
+}
+
+export interface MetaCredentialsInput {
+  ad_account_id: string;
+  /** Empty: keep the saved token */
+  access_token: string;
+  app_id: string;
+  /** Empty: keep the saved secret for the same app */
+  app_secret: string;
+}
+
+export interface MetaPoint {
+  start: string;
+  synced: boolean;
+  spend: number | null;
+  impressions: number | null;
+  reach: number | null;
+  link_clicks: number | null;
+  meta_leads: number | null;
+  website_leads: number;
+  enrolled: number;
+}
+
+export interface MetaPlatformRow {
+  key: string;
+  label: string;
+  metrics: MetaMetrics;
+}
+
+export interface MetaCampaignRow {
+  id: string;
+  name: string;
+  objective: string;
+  status: string;
+  effective_status: string;
+  adsets: number;
+  ads: number;
+  metrics: MetaMetrics;
+}
+
+interface MetaPeriod {
+  status: MetaConnection;
+  currency: string;
+  timezone: string;
+  date_from: string;
+  date_to: string;
+  coverage_from: string | null;
+  coverage_to: string | null;
+  complete: boolean;
+  reach: number | null;
+  reach_as_of: string | null;
+  daily: MetaPoint[];
+}
+
+export interface MetaReport extends MetaPeriod {
+  campaign: string;
+  totals: MetaMetrics;
+  weekly: MetaPoint[];
+  monthly: MetaPoint[];
+  platforms: MetaPlatformRow[];
+  campaigns: MetaCampaignRow[];
+}
+
+export interface MetaAdSetRow {
+  id: string;
+  name: string;
+  status: string;
+  effective_status: string;
+  optimization_goal: string;
+  ads: number;
+  metrics: MetaMetrics;
+}
+
+export interface MetaAdRow {
+  id: string;
+  name: string;
+  adset_id: string;
+  adset_name: string;
+  status: string;
+  effective_status: string;
+  metrics: MetaMetrics;
+}
+
+export interface MetaCampaignDetail extends MetaPeriod {
+  campaign: MetaCampaignRow;
+  start_time: string | null;
+  stop_time: string | null;
+  adsets: MetaAdSetRow[];
+  ads: MetaAdRow[];
+}
+
+export interface MetaSyncRun {
+  id: number;
+  kind: 'scheduled' | 'manual' | 'backfill';
+  status: 'running' | 'succeeded' | 'partial' | 'failed';
+  date_from: string;
+  date_to: string;
+  rows: number;
+  error_code: string;
+  message: string;
+  requested_by: string | null;
+  started_at: string;
+  finished_at: string | null;
+}
+
+export interface MetaCampaignLink {
+  id: number;
+  utm_campaign: string;
+  campaign_id: string;
+  campaign_name: string;
+  created_at: string;
+}
+
+export interface MetaIntegration {
+  status: MetaConnection;
+  runs: MetaSyncRun[];
+  links: MetaCampaignLink[];
+  unlinked: { utm_campaign: string; leads: number }[];
+  campaigns: { id: string; name: string }[];
+  url_parameters: string;
+}

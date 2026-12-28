@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { AdminButton } from './Button';
@@ -21,16 +21,20 @@ interface Props {
   filters?: Filter[];
   onFilter?: (id: string, value: string) => void;
   onClear: () => void;
+  /** More controls beside the dropdowns, such as dates. They fold away with them on phones. */
+  children?: ReactNode;
+  /** How many of those controls are set. */
+  extraChosen?: number;
 }
 
 /**
  * Search and dropdown filters above a table. Controlled: the page owns the values.
  * On phones the dropdowns fold behind a Filters button, so the list starts on the first screen.
  */
-export function FilterBar({ searchLabel, search, onSearch, filters = [], onFilter, onClear }: Props) {
+export function FilterBar({ searchLabel, search, onSearch, filters = [], onFilter, onClear, children, extraChosen = 0 }: Props) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const chosen = filters.filter((f) => f.value !== f.options[0]?.value).length;
+  const chosen = filters.filter((f) => f.value !== f.options[0]?.value).length + extraChosen;
   const active = search !== '' || chosen > 0;
   return (
     <div role="search" className="flex flex-wrap items-end gap-3 border-b-2 border-ink p-4 sm:px-5">
@@ -43,7 +47,7 @@ export function FilterBar({ searchLabel, search, onSearch, filters = [], onFilte
           <input id={id} type="search" value={search} onChange={(e) => onSearch(e.target.value)} className="h-11 w-full border-2 border-ink bg-white pr-3 pl-10 text-body" />
         </div>
       </div>
-      {filters.length > 0 && (
+      {(filters.length > 0 || children) && (
         <AdminButton variant="secondary" aria-expanded={open} aria-controls={`${id}-filters`} onClick={() => setOpen(!open)} className="sm:hidden">
           {chosen > 0 ? `Filters (${chosen})` : 'Filters'}
           <ChevronDown aria-hidden size={18} className={cn('transition-transform', open && 'rotate-180')} />
@@ -53,6 +57,7 @@ export function FilterBar({ searchLabel, search, onSearch, filters = [], onFilte
         {filters.map((f) => (
           <SelectField key={f.id} label={f.label} value={f.value} options={f.options} onChange={(e) => onFilter?.(f.id, e.target.value)} className="sm:max-w-56 sm:grow sm:basis-40" />
         ))}
+        {children}
       </div>
       <AdminButton variant="quiet" disabled={!active} onClick={onClear}>
         Clear filters

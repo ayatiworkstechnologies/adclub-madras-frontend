@@ -22,6 +22,9 @@ const sections = z.object({
   header: z.object({
     contact_label: text,
     contact_link: text,
+    // Absent from content saved before the button existed; the API fills them in.
+    member_label: text.default(''),
+    member_link: text.default(''),
     menu_label: text,
     close_label: text,
     links: z.array(link),
@@ -77,6 +80,7 @@ export function settingsFromCms(page: PublishedPage): SiteSettings {
     header: {
       logo: { title: `${name}, home`, href: '/' },
       contactCta: header?.contact_label && header.contact_link ? { label: header.contact_label, href: header.contact_link } : undefined,
+      memberCta: header?.member_label && header.member_link ? { label: header.member_label, href: header.member_link } : undefined,
       menuLabel: { open: header?.menu_label || 'Menu', close: header?.close_label || 'Close' },
       primaryLinks: shown(header?.links ?? []),
       secondaryGroups: groups,
