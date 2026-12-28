@@ -1,9 +1,13 @@
 import type { PgdaEnquiryInput } from '@/lib/validators/pgda';
 import type { EnquiryItem, EnquiryPage, EnquirySource, EnquiryStatus } from '@/types/admin';
+import type { Campaign } from '@/lib/utils/campaign';
 import { api } from './client';
 
-/** Sends a PGDA enquiry. `seconds` is how long the form was open, which helps to recognise robots. */
-export const postPgdaEnquiry = (input: PgdaEnquiryInput & { seconds: number }) => api<unknown>('/enquiries/pgda', { method: 'POST', body: JSON.stringify(input) });
+/**
+ * Sends a PGDA enquiry. `seconds` is how long the form was open, which helps to recognise robots.
+ * The UTM fields credit it to the campaign link the visitor followed; left out for a direct visit.
+ */
+export const postPgdaEnquiry = (input: PgdaEnquiryInput & { seconds: number } & Partial<Campaign>) => api<unknown>('/enquiries/pgda', { method: 'POST', body: JSON.stringify(input) });
 
 export interface EnquiryQuery {
   search: string;

@@ -119,6 +119,15 @@ export const MenuOverlay = forwardRef<HTMLDivElement, MenuOverlayProps>(function
               </div>
             ))}
 
+            {/* On phones the top bar has no room for it. */}
+            {content.memberCta && (
+              <div data-menu-meta className="sm:hidden">
+                <Link href={content.memberCta.href} onClick={onNavigate} className="link-underline font-display text-xl font-semibold leading-tight">
+                  {content.memberCta.label}
+                </Link>
+              </div>
+            )}
+
             {content.contact && (
             <div data-menu-meta className="sm:col-span-2 lg:col-span-1">
               <h2 className="mb-3 font-display text-sm font-semibold uppercase not-italic tracking-[0.2em] text-yellow">

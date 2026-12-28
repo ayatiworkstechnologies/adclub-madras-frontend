@@ -43,6 +43,8 @@ test('a publisher edits, guards, saves, previews, publishes and restores the hom
   const visitor = await (await browser.newContext()).newPage();
 
   await page.goto('/admin/pages/homepage/hero');
+  // Typing before React has taken over the server-rendered field puts the text in front of the old one.
+  await page.waitForLoadState('networkidle');
   const field = page.getByLabel('Introduction', { exact: true });
   await expect(field).toHaveValue(original.data.description);
   await field.fill(text);
@@ -120,6 +122,7 @@ test('two people editing the same section: the second save is refused, and nothi
   );
   for (const page of [first, second]) {
     await page.goto('/admin/pages/gallery/grid');
+    await page.waitForLoadState('networkidle'); // as above: let React take over the field first
     await expect(page.getByLabel('Text', { exact: true })).toHaveValue(original.data.text);
   }
   const mine = marker('first editor');
@@ -242,8 +245,8 @@ test('an upcoming event: private as a draft, shown alone in Upcoming Events once
     .toBe(404);
   await page.goto('/');
   await expect(page.locator(`#upcoming-events a[href="/events/${slug}"]`)).toHaveCount(0);
-  // Back to past events only: they are headed as recent.
-  await expect(page.locator('#upcoming-events').getByRole('heading', { level: 2 })).toHaveAccessibleName('Recent Events.');
+  // Back to past events only: still headed "Upcoming Events" (the default for past events since 22 Dec 2026).
+  await expect(page.locator('#upcoming-events').getByRole('heading', { level: 2 })).toHaveAccessibleName('Upcoming Events.');
   await cms.deleteRecord(api, 'events', off.key, off.version);
 });
 

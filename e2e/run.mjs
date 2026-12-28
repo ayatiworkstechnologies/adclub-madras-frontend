@@ -46,6 +46,21 @@ const apiEnv = {
   FRONTEND_ORIGIN: WEB,
   FRONTEND_INTERNAL_URL: 'http://127.0.0.1:3010',
   REVALIDATE_SECRET: process.env.E2E_REVALIDATE_SECRET,
+  // The same test-only values as playwright.config.ts: a fixed key for Meta details, no email
+  // whatever the backend .env holds, and no call to Meta.
+  CREDENTIALS_KEY: 'e2e-only-credentials-key-not-for-any-server-0123',
+  SMTP_HOST: '',
+  SMTP_USERNAME: '',
+  SMTP_PASSWORD: '',
+  ENQUIRY_NOTIFY_EMAILS: '',
+  ENQUIRY_NOTIFY_EMAILS_CONTACT: '',
+  ENQUIRY_NOTIFY_EMAILS_PGDA: '',
+  ENQUIRY_NOTIFY_EMAILS_JOB: '',
+  META_AD_ACCOUNT_ID: '',
+  META_ACCESS_TOKEN: '',
+  META_APP_ID: '',
+  META_APP_SECRET: '',
+  META_GRAPH_URL: 'http://127.0.0.1:9',
   // With E2E_DB_APP_PASSWORD the API uses the limited production account (scripts/create_app_user.py).
   ...(process.env.E2E_DB_APP_PASSWORD ? { DB_USER: 'e2e_app', DB_PASSWORD: process.env.E2E_DB_APP_PASSWORD } : {}),
 };
@@ -109,7 +124,7 @@ let exitCode = 1;
 try {
   await step('environment', python, ['-m', 'scripts.e2e_environment', '--media', process.env.E2E_MEDIA_ROOT], { cwd: backend });
 
-  // The same uvicorn settings as production (deploy/systemd/adclub-api.service).
+  // The same uvicorn settings as production (adclub-api in backend deploy/pm2/ecosystem.config.js).
   const uvicorn = ['--host', '127.0.0.1', '--port', '8010', '--timeout-keep-alive', '75', '--proxy-headers', '--forwarded-allow-ips', '127.0.0.1'];
   run('api', python, ['-m', 'uvicorn', 'app.main:app', ...uvicorn], { cwd: backend, env: apiEnv, background: true });
   await waitFor(`${API}/api/v1/content/homepage`, 60);
@@ -118,7 +133,8 @@ try {
   fs.rmSync(path.join(frontend, '.next/cache'), { recursive: true, force: true });
   await step('build', process.execPath, [next, 'build'], { env: webEnv });
 
-  run('web', process.execPath, [next, 'start', '-p', '3010'], { env: webEnv, background: true });
+  // --keepAliveTimeout as in production (deploy/pm2/ecosystem.config.js); Next's 5 s default resets reused connections.
+  run('web', process.execPath, [next, 'start', '-p', '3010', '--keepAliveTimeout', '75000'], { env: webEnv, background: true });
   await waitFor(`${WEB}/login`, 120);
 
   const reuse = { E2E_REUSE_SERVERS: '1' };

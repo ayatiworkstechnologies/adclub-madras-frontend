@@ -42,12 +42,13 @@ test('users and roles: every test account is listed with its role, and each role
 
 test('changes are written to the audit log, with who made them', async ({ browser }) => {
   const api = await adminApi('super_admin');
-  const original = await cms.section(api, 'gallery', 'grid');
-  await cms.save(api, 'gallery', 'grid', original.version, { ...original.data, text: marker('audit') });
+  // A section no other test edits: workers run in parallel, and a shared one answers 409 to whichever saves second.
+  const original = await cms.section(api, 'about', 'facilities');
+  await cms.save(api, 'about', 'facilities', original.version, { ...original.data, intro: marker('audit') });
   const log = await json(await api.get('/api/v1/admin/audit-logs?page_size=5'));
   expect(log.items[0]).toMatchObject({ administrator: 'E2E Super Admin' });
   expect(Date.now() - Date.parse(log.items[0].created_at)).toBeLessThan(60_000);
-  await republish(api, 'gallery', 'grid', original.data);
+  await republish(api, 'about', 'facilities', original.data);
 
   const page = await (await browser.newContext({ storageState: authFile('super_admin') })).newPage();
   await page.goto('/admin/audit-log');

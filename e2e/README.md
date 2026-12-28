@@ -31,6 +31,8 @@ database and media into that copy, then adds four test accounts with the passwor
 
 It only reads the development database.
 
+The test API never sends email and never calls Meta, whatever the backend `.env` holds: `playwright.config.ts` and `e2e/run.mjs` start it with the mail server and recipient lists empty, Meta not connected, and a fixed test-only `CREDENTIALS_KEY`.
+
 ## Running everything
 
 Set these first. Never commit them.

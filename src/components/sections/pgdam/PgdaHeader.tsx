@@ -38,7 +38,7 @@ export function PgdaHeader({ nav }: { nav: PgdaNav }) {
 
         <div className="flex items-center gap-1.5 sm:gap-3">
           {/* Back to the Advertising Club Madras site */}
-          <Link href="/" aria-label="Advertising Club Madras home" className="inline-flex h-10 items-center gap-2 border-2 border-ink bg-yellow px-2 font-display text-base font-bold leading-none text-ink shadow-[-3px_3px_0_var(--ink)] transition-colors hover:bg-ink hover:text-yellow sm:px-3 lg:h-[42px] lg:px-5">
+          <Link href="/" aria-label="Advertising Club Madras home" className="inline-flex h-10 items-center gap-2 border-2 border-ink bg-yellow px-2 font-display text-base font-bold leading-none text-ink shadow-[-3px_3px_0_var(--ink)] transition-[translate,box-shadow] duration-200 hover:translate-x-[-1.5px] hover:translate-y-[1.5px] hover:shadow-[-1.5px_1.5px_0_var(--ink)] focus-visible:translate-x-[-1.5px] focus-visible:translate-y-[1.5px] focus-visible:shadow-[-1.5px_1.5px_0_var(--ink)] sm:px-3 lg:h-[42px] lg:px-5">
             <House aria-hidden size={18} strokeWidth={2.2} />
             <span className="max-sm:sr-only">Home</span>
           </Link>

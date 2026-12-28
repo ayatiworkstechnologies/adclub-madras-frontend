@@ -53,7 +53,9 @@ export function useJourneyAnimation(scope: RefObject<HTMLElement | null>) {
         // The scroll-linked statement belongs to the pinned desktop layout.
         // On mobile it remains visible rather than relying on a trigger that can be skipped.
         mm.add(MEDIA.desktop, () => {
-          gsap.set(words, { yPercent: 105 });
+          // y: 0 clears an offset left by an earlier run (after moving between pages inside the
+          // site), which would otherwise keep the words below their masks once they have risen.
+          gsap.set(words, { y: 0, yPercent: 105 });
           gsap.set(paint, { scaleX: 0, transformOrigin: '0% 50%' });
           let introDone = false;
           let progress = 0;

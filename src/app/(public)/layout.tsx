@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/animations/SmoothScroll';
+import { CampaignCapture } from '@/components/layout/CampaignCapture';
 import { siteMetadata } from '@/lib/cms/site-metadata';
 import { getSiteSettings } from '@/services/settings.service';
 
@@ -19,6 +20,7 @@ export default async function PublicLayout({ children }: { children: React.React
   preload('/textures/paper-sheet.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <SmoothScroll>
+      <CampaignCapture />
       <a
         href="#main"
         data-skip-link

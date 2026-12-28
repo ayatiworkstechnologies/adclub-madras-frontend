@@ -273,8 +273,8 @@ export const homepageContent: HomepageContent = {
     headingLines: [{ segments: [{ text: 'UPCOMING' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
     highlightedWord: 'EVENTS.',
     recentHeading: {
-      heading: 'Recent Events.',
-      headingLines: [{ segments: [{ text: 'RECENT' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
+      heading: 'Upcoming Events.',
+      headingLines: [{ segments: [{ text: 'UPCOMING' }, { text: 'EVENTS.', emphasis: 'outline-highlight' }] }],
       highlightedWord: 'EVENTS.',
     },
     description: 'Discover upcoming talks, creative sessions, and industry conversations that inspire, connect, and engage.',

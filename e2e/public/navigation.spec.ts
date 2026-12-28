@@ -39,7 +39,28 @@ test('the logo leads home and the footer links to the policies', async ({ page }
   await expect(page.locator('h1').first()).toBeVisible();
 });
 
-test('Members Login stays hidden', async ({ page }) => {
+// The owner asked for a Member Login button on 23 Dec 2026. It leads to the sign-in page; nothing
+// links into the member area itself, which is a later module.
+test('Member Login leads to the sign-in page, and nothing links to the member area', async ({ page }) => {
   await openPublicPage(page, '/');
-  await expect(page.locator('a[href*="login"], a[href="/member"], a[href^="/member/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/member"], a[href^="/member/"]')).toHaveCount(0);
+  const header = page.getByRole('banner');
+  const button = header.getByRole('link', { name: 'Member Login' });
+  // The top bar shows it from 640 px (`sm`), once the header's entrance has run.
+  if (page.viewportSize()!.width >= 640) {
+    await button.click();
+  } else {
+    // Narrower than 640 px there is no room in the top bar: it is in the menu.
+    await header.getByRole('button', { name: 'Open menu' }).click();
+    await page.getByRole('dialog', { name: 'Site menu' }).getByRole('link', { name: 'Member Login' }).click();
+  }
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/log in/i);
+});
+
+test('the footer links to the club on LinkedIn and Instagram', async ({ page }) => {
+  await openPublicPage(page, '/');
+  const social = page.getByRole('list', { name: 'Social media' });
+  await expect(social.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://in.linkedin.com/company/advertising-club-madras');
+  await expect(social.getByRole('link', { name: /Instagram/ })).toHaveAttribute('href', 'https://www.instagram.com/advertising_club_madras/');
 });

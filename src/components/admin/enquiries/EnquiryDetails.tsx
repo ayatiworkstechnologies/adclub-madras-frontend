@@ -25,6 +25,21 @@ interface Props {
   onDone: (message: string) => void;
 }
 
+/** How the email to staff about an enquiry went. */
+function emailAlert(item: EnquiryItem): string {
+  const when = item.notify_attempted_at ? formatDateTime(item.notify_attempted_at) : '';
+  switch (item.notify_status) {
+    case 'sent':
+      return `Sent ${when}`;
+    case 'failed':
+      return `Not sent: ${item.notify_error || 'the mail server did not accept it'}. It is tried again automatically, up to five times.`;
+    case 'off':
+      return 'Not sent: email is not set up';
+    default:
+      return 'Sending';
+  }
+}
+
 /** One enquiry, with its status and an internal note. */
 export function EnquiryDetails({ item, open, canManage, canHandleJobs, onClose, onDone }: Props) {
   const [status, setStatus] = useState<EnquiryStatus>(item.status);
@@ -130,6 +145,12 @@ export function EnquiryDetails({ item, open, canManage, canHandleJobs, onClose, 
           <dd>
             {formatDateTime(item.created_at)}, from the {{ pgda: 'PGDA', contact: 'Contact', job: 'Careers' }[item.source]} page
           </dd>
+          {item.notify_status && (
+            <>
+              <dt>Email alert</dt>
+              <dd>{emailAlert(item)}</dd>
+            </>
+          )}
           {item.handled_at && (
             <>
               <dt>Last change</dt>

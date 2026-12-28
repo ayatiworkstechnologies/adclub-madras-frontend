@@ -54,7 +54,8 @@ test('every internal link on the public pages works and none leads to private ar
   expect(links.size).toBeGreaterThan(20);
   const broken: string[] = [];
   for (const href of links) {
-    expect(href, 'link to a private area').not.toMatch(/^\/(admin|login|member\/|member$|cms-preview|set-password)/);
+    // The one exception: the Member Login button leads to the sign-in page (the owner's decision of 23 Dec 2026).
+    if (href !== '/login') expect(href, 'link to a private area').not.toMatch(/^\/(admin|login|member\/|member$|cms-preview|set-password)/);
     const status = (await request.get(href)).status();
     if (status >= 400) broken.push(`${href} ${status}`);
   }
